@@ -8,6 +8,7 @@ import { ArrowUpRight, Mail } from "lucide-react"
 import { FaGithub, FaLinkedin } from "react-icons/fa"
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site"
 import styles from "./Footer.module.css"
+import { BrandLogo } from "./BrandLogo"
 
 /* ── Data ─────────────────────────────────────────────────────────── */
 const FOOTER_LINKS = [
@@ -259,22 +260,14 @@ export function Footer() {
         <div className={styles.footerGrid}>
           {/* Brand col */}
           <div className={styles.brand}>
-            <Link href="/" style={{ textDecoration: "none" }}>
+            <Link href="/" aria-label="Ubaid Dev home" style={{ textDecoration: "none", display: "inline-block" }}>
               <motion.span
                 data-framer-motion
-                style={{
-                  display: "inline-block",
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 600,
-                  fontSize: "1.375rem",
-                  color: "var(--accent-ink)",
-                  letterSpacing: "-0.03em",
-                  marginBottom: "0.625rem",
-                }}
+                style={{ display: "inline-flex", marginBottom: "0.875rem" }}
                 whileHover={{ scale: 1.03 }}
                 transition={{ duration: 0.2 }}
               >
-                ubaid.dev
+                <BrandLogo height={64} />
               </motion.span>
             </Link>
             <p style={{

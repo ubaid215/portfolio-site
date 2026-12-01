@@ -17,6 +17,7 @@ import Link from "next/link"
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react"
 import { Menu, X, ArrowUpRight } from "lucide-react"
 import { ThemeToggle } from "@/components/ThemeToggle"
+import { BrandLogo } from "@/components/layout/BrandLogo"
 
 /* ── Types ───────────────────────────────────────────────────────────── */
 interface NavLink {
@@ -168,21 +169,14 @@ export function Navbar() {
           transition={{ duration: 0.55, ease: EASE_LUXURY }}
         >
           {/* Logo */}
-          <Link href="/" onClick={closeMenu} aria-label="Home">
+          <Link href="/" onClick={closeMenu} aria-label="Ubaid Dev home" style={{ display: "inline-flex", alignItems: "center" }}>
             <motion.span
               data-framer-motion
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 600,
-                fontSize: "1.25rem",
-                color: "var(--accent-ink)",
-                letterSpacing: "-0.03em",
-                userSelect: "none",
-              }}
+              style={{ display: "inline-flex", userSelect: "none" }}
               whileHover={{ scale: 1.03 }}
               transition={{ duration: 0.2, ease: EASE_LUXURY }}
             >
-              ubaid.dev
+              <BrandLogo height={44} priority />
             </motion.span>
           </Link>
 
