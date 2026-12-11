@@ -1,6 +1,7 @@
 /* Skipped by the gate in app/layout.tsx before the first paint. */
 :global(html[data-site-intro="done"]) .intro,
-:global(html[data-site-intro="done"]) .screen { display: none; }
+/* data-leaving: the screen is running its exit after the page was marked done. */
+:global(html[data-site-intro="done"]) .screen:not([data-leaving]) { display: none; }
 
 .intro {
   position: fixed;
@@ -187,14 +188,45 @@
   color: var(--color-parchment);
   font-family: var(--font-body);
   /* Failsafe: if the script never runs, the screen still leaves. */
-  animation: screenFailsafe 1ms linear 4200ms forwards;
+  animation: screenFailsafe 1ms linear 5000ms forwards;
 }
 
+.screen[data-leaving] { pointer-events: none; }
+
 .signature {
+  background: transparent;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+/* Ink ground of the signature screen: its own layer so it can slide away on its own. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-abyss);
+}
+
+/* Text, counter and bar fade as the handoff starts. */
+.fade { transition: opacity 260ms ease; }
+.screen[data-leaving] .fade { opacity: 0; }
+
+/* The mark that flies to the navbar: eases from on-ink colours to the theme's. */
+.handoffMark {
+  --logo-base: #F8F7F4;
+  --logo-jade: #00D9A6;
+  display: flex;
+  line-height: 0;
+  transform-origin: center;
+  will-change: transform;
+}
+/* The colours change at the end of the flight, once the ink backdrop has passed. */
+.screen[data-leaving] .handoffMark :is(path, circle) { transition: fill 320ms ease 560ms; }
+.screen[data-leaving] .handoffMark {
+  --logo-base: var(--fg);
+  --logo-jade: var(--accent);
 }
 
 .corners,

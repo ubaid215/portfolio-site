@@ -10,7 +10,7 @@ export function BrandLogo({ height }: { height: number; priority?: boolean }) {
   const width = Math.round((height * 640) / 374)
   return (
     <span className="brand-logo" style={{ height, width }} role="img" aria-label="Ubaid Dev">
-      <LogoMark size="64%" />
+      <LogoMark size="64%" className="brand-logo-mark" />
       <svg className="brand-logo-word" viewBox="0 0 630 76" aria-hidden focusable="false">
         <text
           x="315"
@@ -23,8 +23,8 @@ export function BrandLogo({ height }: { height: number; priority?: boolean }) {
           fontWeight="700"
           letterSpacing="-2"
         >
-          <tspan fill="var(--fg)">Ubaid</tspan>
-          <tspan fill="var(--accent)"> Dev</tspan>
+          <tspan style={{ fill: "var(--fg)" }}>Ubaid</tspan>
+          <tspan style={{ fill: "var(--accent)" }}> Dev</tspan>
         </text>
       </svg>
     </span>

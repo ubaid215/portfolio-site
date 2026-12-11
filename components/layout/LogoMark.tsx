@@ -22,13 +22,15 @@ import {
  * shape paints in from one end while keeping its real outline.
  */
 
-type Tone = "auto" | "onInk" | "onStone"
+type Tone = "auto" | "onInk" | "onStone" | "vars"
 
 const TONES: Record<Tone, { base: string; jade: string }> = {
   // Follows the site theme: ink #0A0E1A / stone #F8F7F4, jade #009B76 / #00D9A6.
   auto: { base: "var(--fg)", jade: "var(--accent)" },
   onInk: { base: "#F8F7F4", jade: "#00D9A6" },
   onStone: { base: "#0A0E1A", jade: "#009B76" },
+  // Set by a parent through --logo-base / --logo-jade (lets colours transition).
+  vars: { base: "var(--logo-base)", jade: "var(--logo-jade)" },
 }
 
 const EASE_DRAW = [0.65, 0, 0.35, 1] as const
@@ -76,13 +78,13 @@ export function LogoMark({
   if (!draw || reduce) {
     return (
       <svg viewBox={MARK_VIEWBOX} className={className} style={svgStyle} aria-hidden focusable="false">
-        <path d={FRAME} fill={base} />
-        <path d={D_CURVE} fill={base} />
-        {DOTS.map((dot) => <circle key={dot.cx} {...dot} fill={jade} />)}
-        <path d={GLYPH_LT} fill={jade} />
-        <path d={GLYPH_SLASH} fill={jade} />
-        <path d={GLYPH_GT} fill={jade} />
-        <path d={ARROW} fill={jade} className="logo-mark-arrow" />
+        <path d={FRAME} style={{ fill: base }} />
+        <path d={D_CURVE} style={{ fill: base }} />
+        {DOTS.map((dot) => <circle key={dot.cx} {...dot} style={{ fill: jade }} />)}
+        <path d={GLYPH_LT} style={{ fill: jade }} />
+        <path d={GLYPH_SLASH} style={{ fill: jade }} />
+        <path d={GLYPH_GT} style={{ fill: jade }} />
+        <path d={ARROW} style={{ fill: jade }} className="logo-mark-arrow" />
       </svg>
     )
   }
@@ -113,15 +115,14 @@ export function LogoMark({
       </defs>
 
       {/* 1. The frame paints in from its bottom-left corner, up and across. */}
-      <path d={FRAME} fill={base} mask={`url(#${id}-frame)`} />
+      <path d={FRAME} style={{ fill: base }} mask={`url(#${id}-frame)`} />
 
       {/* 2. Window dots pop in one after another. */}
       {DOTS.map((dot, i) => (
         <motion.circle
           key={dot.cx}
           {...dot}
-          fill={jade}
-          style={CENTRED}
+          style={{ ...CENTRED, fill: jade }}
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 520, damping: 15, delay: at(T.dots[i]) }}
@@ -133,8 +134,7 @@ export function LogoMark({
         <motion.path
           key={i}
           d={d}
-          fill={jade}
-          style={CENTRED}
+          style={{ ...CENTRED, fill: jade }}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.09, ease: "easeOut", delay: at(T.glyphs[i]) }}
@@ -142,7 +142,7 @@ export function LogoMark({
       ))}
 
       {/* 4. The D paints from the frame round the bowl to its tail. */}
-      <path d={D_CURVE} fill={base} mask={`url(#${id}-d)`} />
+      <path d={D_CURVE} style={{ fill: base }} mask={`url(#${id}-d)`} />
 
       {/* 5. The arrow shoots up and to the right, overshooting slightly. */}
       <motion.g
@@ -150,7 +150,7 @@ export function LogoMark({
         animate={{ x: 0, y: 0 }}
         transition={{ type: "spring", stiffness: 340, damping: 13, mass: 0.8, delay: at(T.arrow) }}
       >
-        <path d={ARROW} fill={jade} mask={`url(#${id}-arrow)`} />
+        <path d={ARROW} style={{ fill: jade }} mask={`url(#${id}-arrow)`} />
       </motion.g>
     </svg>
   )

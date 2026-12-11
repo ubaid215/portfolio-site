@@ -14,7 +14,10 @@ const EASE_IN_OUT = [0.65, 0, 0.35, 1] as const
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 /** Longest each variant may run before the JS fallback ends it (ms). */
-const FALLBACK_MS = { portrait: 3200, signature: 3400, minimal: 2200 } as const
+const FALLBACK_MS = { portrait: 3200, signature: 3800, minimal: 2200 } as const
+
+/** Pause at 100% so the tagline can be read before the Signature screen leaves (ms). */
+const SIGNATURE_HOLD_MS = 450
 
 export function SiteIntro() {
   if (INTRO_VARIANT === "signature") return <SignatureIntro />
@@ -67,88 +70,145 @@ function useIntroGate(ref: RefObject<HTMLDivElement | null>, active: boolean, en
 
 /* ───────────────────────── A. Signature ───────────────────────── */
 
+/** The navbar's logo mark: where the intro mark lands on exit. */
+const NAV_MARK_SELECTOR = ".site-navbar .brand-logo-mark"
+
 function SignatureIntro() {
   const ref = useRef<HTMLDivElement>(null)
+  const backdropRef = useRef<HTMLDivElement>(null)
+  const markRef = useRef<HTMLDivElement>(null)
+  const leaving = useRef(false)
   const [visible, setVisible] = useState(true)
   const progress = useMotionValue(0)
   const count = useTransform(progress, (v) => Math.round(v * 100))
 
-  // Exit: the page starts its entrance while the screen slides up over it.
+  /*
+   * Exit: the ink backdrop slides up, the text fades, and the mark flies into the
+   * navbar logo's place, shrinking and easing into the theme colours. The page
+   * starts its entrance underneath. Without a visible navbar logo the whole
+   * screen slides up instead.
+   */
   const end = useCallback(() => {
+    if (leaving.current) return
+    leaving.current = true
+    const screen = ref.current
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    // Already hidden by the gate (skipped visit) or by the CSS failsafe.
+    if (!screen || reduce || getComputedStyle(screen).display === "none" || getComputedStyle(screen).visibility === "hidden") {
+      markDone()
+      setVisible(false)
+      return
+    }
+
+    // Keeps the screen shown after the visit is marked done (see the CSS gate).
+    screen.setAttribute("data-leaving", "")
     markDone()
-    setVisible(false)
+
+    const mark = markRef.current
+    const target = document.querySelector(NAV_MARK_SELECTOR)
+    const from = mark?.getBoundingClientRect()
+    const to = target?.getBoundingClientRect()
+    const canFly = mark && from && to && from.width > 0 && to.width > 0 && to.bottom > 0 && to.top < window.innerHeight
+
+    if (!canFly) {
+      animate(screen, { y: "-101%" }, { duration: 0.9, ease: EASE_IN_OUT }).then(() => setVisible(false))
+      return
+    }
+
+    const root = document.documentElement
+    root.dataset.logoHandoff = "flying"
+    if (backdropRef.current) animate(backdropRef.current, { y: "-101%" }, { duration: 0.9, ease: EASE_IN_OUT })
+    animate(
+      mark,
+      {
+        x: to.left + to.width / 2 - (from.left + from.width / 2),
+        y: to.top + to.height / 2 - (from.top + from.height / 2),
+        scale: to.width / from.width,
+      },
+      { duration: 0.9, ease: EASE_IN_OUT },
+    ).then(() => {
+      delete root.dataset.logoHandoff
+      setVisible(false)
+    })
   }, [])
 
   useIntroGate(ref, visible, end, FALLBACK_MS.signature)
 
+  // A remount (or unmount mid-flight) must not leave the navbar logo hidden.
+  useEffect(() => () => { delete document.documentElement.dataset.logoHandoff }, [])
+
   useEffect(() => {
     let controls: ReturnType<typeof animate> | undefined
+    let hold = 0
     // Start on the first frame, like the mark's own animations, so a slow
     // hydration cannot push the counter ahead of the drawing.
     const frame = window.requestAnimationFrame(() => {
       controls = animate(progress, 1, {
-        // The mark settles at ~1.3s; the screen then slides up over 0.9s (~2.3s in all).
-        duration: 1.35,
+        // The mark settles at ~1.5s and the counter reaches 100% at ~1.65s. A short
+        // hold leaves the line readable, then the 0.9s handoff runs (~3s in all).
+        duration: 1.6,
         delay: 0.05,
         ease: EASE_IN_OUT,
-        onComplete: end,
+        onComplete: () => {
+          hold = window.setTimeout(end, SIGNATURE_HOLD_MS)
+        },
       })
     })
     return () => {
       window.cancelAnimationFrame(frame)
+      window.clearTimeout(hold)
       controls?.stop()
     }
   }, [end, progress])
 
+  if (!visible) return null
+
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          key="signature"
-          ref={ref}
-          className={`${styles.screen} ${styles.signature}`}
-          exit={{ y: "-101%", transition: { duration: 0.9, ease: EASE_IN_OUT } }}
-        >
-          <div className={styles.corners} aria-hidden="true">
-            <span>Ubaid Dev</span>
-            <span>Full stack developer</span>
-          </div>
+    <div ref={ref} className={`${styles.screen} ${styles.signature}`}>
+      <div ref={backdropRef} className={styles.backdrop} aria-hidden="true" />
 
-          <div className={styles.lockup} aria-hidden="true">
-            <LogoMark draw delay={0.05} duration={1.1} tone="onInk" size="clamp(4.75rem, 13vw, 8.5rem)" />
-            <div className={styles.mask}>
-              <motion.p
-                className={styles.wordmark}
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ delay: 0.45, duration: 0.75, ease: EASE_OUT }}
-              >
-                Ubaid <span>Dev</span>
-              </motion.p>
-            </div>
-            <motion.p
-              className={styles.tagline}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.55, ease: EASE_OUT }}
-            >
-              Your goals shape what I build.
-            </motion.p>
-          </div>
+      <div className={`${styles.corners} ${styles.fade}`} aria-hidden="true">
+        <span>Ubaid Dev</span>
+        <span>Full stack developer</span>
+      </div>
 
-          <div className={styles.footer}>
-            <button type="button" onClick={end} className={styles.skip}>
-              Skip intro <span aria-hidden="true">↗</span>
-            </button>
-            <span className={styles.counter} aria-hidden="true">
-              <motion.span>{count}</motion.span>
-              <span className={styles.percent}>%</span>
-            </span>
-          </div>
-          <motion.span className={styles.progress} style={{ scaleX: progress }} aria-hidden="true" />
-        </motion.div>
-      )}
-    </AnimatePresence>
+      <div className={styles.lockup} aria-hidden="true">
+        <div ref={markRef} className={styles.handoffMark}>
+          <LogoMark draw delay={0.05} duration={1.3} tone="vars" size="clamp(4.75rem, 13vw, 8.5rem)" />
+        </div>
+        <div className={`${styles.mask} ${styles.fade}`}>
+          <motion.p
+            className={styles.wordmark}
+            initial={{ y: "110%" }}
+            animate={{ y: 0 }}
+            transition={{ delay: 0.5, duration: 0.8, ease: EASE_OUT }}
+          >
+            Ubaid <span>Dev</span>
+          </motion.p>
+        </div>
+        <div className={styles.fade}>
+          <motion.p
+            className={styles.tagline}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 0.6, ease: EASE_OUT }}
+          >
+            Your goals shape what I build.
+          </motion.p>
+        </div>
+      </div>
+
+      <div className={`${styles.footer} ${styles.fade}`}>
+        <button type="button" onClick={end} className={styles.skip}>
+          Skip intro <span aria-hidden="true">↗</span>
+        </button>
+        <span className={styles.counter} aria-hidden="true">
+          <motion.span>{count}</motion.span>
+          <span className={styles.percent}>%</span>
+        </span>
+      </div>
+      <motion.span className={`${styles.progress} ${styles.fade}`} style={{ scaleX: progress }} aria-hidden="true" />
+    </div>
   )
 }
 
@@ -159,6 +219,8 @@ function MinimalIntro() {
   const [visible, setVisible] = useState(true)
 
   const end = useCallback(() => {
+    // Keeps the screen shown during its exit after the visit is marked done.
+    ref.current?.setAttribute("data-leaving", "")
     markDone()
     setVisible(false)
   }, [])
