@@ -167,11 +167,6 @@ function SignatureIntro() {
     <div ref={ref} className={`${styles.screen} ${styles.signature}`}>
       <div ref={backdropRef} className={styles.backdrop} aria-hidden="true" />
 
-      <div className={`${styles.corners} ${styles.fade}`} aria-hidden="true">
-        <span>Ubaid Dev</span>
-        <span>Full stack developer</span>
-      </div>
-
       <div className={styles.lockup} aria-hidden="true">
         <div ref={markRef} className={styles.handoffMark}>
           <LogoMark draw delay={0.05} duration={1.3} tone="vars" size="clamp(4.75rem, 13vw, 8.5rem)" />
@@ -199,9 +194,6 @@ function SignatureIntro() {
       </div>
 
       <div className={`${styles.footer} ${styles.fade}`}>
-        <button type="button" onClick={end} className={styles.skip}>
-          Skip intro <span aria-hidden="true">↗</span>
-        </button>
         <span className={styles.counter} aria-hidden="true">
           <motion.span>{count}</motion.span>
           <span className={styles.percent}>%</span>

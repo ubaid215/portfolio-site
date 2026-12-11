@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, type ReactNode } from "react"
 import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
-import styles from "./HomeMotion.module.css"
 
 export function HomeMotion({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -11,13 +10,6 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     const root = rootRef.current
     if (!root) return
     const media = gsap.matchMedia()
-
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo("[data-reading-progress]", { scaleX: 0 }, {
-        scaleX: 1, ease: "none",
-        scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: 0.25 },
-      })
-    }, root)
 
     media.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.to("[data-hero-portrait]", {
@@ -86,7 +78,6 @@ export function HomeMotion({ children }: { children: ReactNode }) {
 
   return (
     <div ref={rootRef}>
-      <div className={styles.readingProgress} data-reading-progress aria-hidden="true" />
       {children}
     </div>
   )

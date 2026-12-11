@@ -9,7 +9,7 @@
  * - Escape, the backdrop and every link close it; the page cannot scroll behind it.
  */
 
-import { useEffect, useState, useCallback } from "react"
+import { useEffect, useRef, useState, useCallback } from "react"
 import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, useReducedMotion } from "motion/react"
@@ -68,13 +68,25 @@ export function Navbar() {
   const [isOpen,   setIsOpen]   = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active,   setActive]   = useState(0)
+  const [hidden,   setHidden]   = useState(false)
   const reduceMotion = useReducedMotion()
 
   const { scrollY } = useScroll()
+  // Where the current scroll direction started, to tell a nudge from a real scroll.
+  const turnPoint = useRef(0)
 
-  // Past 60px the bar becomes a pill.
+  // Past 60px the bar becomes a pill. Scrolling down tucks it away; scrolling back
+  // up a little (or returning near the top) brings it back.
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 60)
+    const previous = scrollY.getPrevious() ?? latest
+    const goingDown = latest > previous
+    if (goingDown !== latest - turnPoint.current > 0) turnPoint.current = previous
+    const travelled = latest - turnPoint.current
+
+    if (latest < 120) setHidden(false)
+    else if (travelled > 24) setHidden(true)
+    else if (travelled < -12) setHidden(false)
   })
 
   const toggleMenu = useCallback(() => {
@@ -88,17 +100,22 @@ export function Navbar() {
   useEffect(() => {
     if (!isOpen) return
     const root = document.documentElement
-    const previous = root.style.overflow
+    const previous = { overflow: root.style.overflow, gutter: root.style.scrollbarGutter }
+    // Keeps the scrollbar's space so the page does not shift sideways.
+    root.style.scrollbarGutter = "stable"
     root.style.overflow = "hidden"
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setIsOpen(false) }
     window.addEventListener("keydown", onKey)
     return () => {
-      root.style.overflow = previous
+      root.style.overflow = previous.overflow
+      root.style.scrollbarGutter = previous.gutter
       window.removeEventListener("keydown", onKey)
     }
   }, [isOpen])
 
   const card = scrolled || isOpen
+  // Never tucked away while the menu is open.
+  const tucked = hidden && !isOpen
   const morph = reduceMotion ? { duration: 0 } : isOpen ? OPEN_SPRING : CLOSE_TWEEN
 
   return (
@@ -131,6 +148,9 @@ export function Navbar() {
       {/* ── Bar: morphs into the open menu ────────────────────────── */}
       <motion.header
         data-framer-motion
+        data-hidden={tucked}
+        // Keyboard users tabbing into the bar bring it back.
+        onFocusCapture={() => setHidden(false)}
         style={{
           position: "fixed",
           top: 0,
@@ -142,8 +162,11 @@ export function Navbar() {
           pointerEvents: "none",   // let clicks pass through padding
           paddingTop: card ? "0.75rem" : "0",
         }}
-        animate={{ paddingTop: card ? "0.75rem" : "0" }}
-        transition={morph}
+        animate={{ paddingTop: card ? "0.75rem" : "0", y: tucked ? "-130%" : "0%" }}
+        transition={{
+          ...morph,
+          y: reduceMotion ? { duration: 0 } : { duration: tucked ? 0.35 : 0.5, ease: tucked ? [0.4, 0, 1, 1] : EASE_LUXURY },
+        }}
       >
         <motion.nav
           className="site-navbar"
