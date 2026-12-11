@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight, Check } from "lucide-react"
+import { Check } from "lucide-react"
 import { createMetadata, PAGE_SEO } from "@/lib/seo"
 import { BOOKING_URL } from "@/lib/site"
 import styles from "@/components/marketing/Landing.module.css"
@@ -32,8 +32,7 @@ export default function BookPage() {
             </p>
             <div className={styles.actions}>
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={styles.secondary} data-track="book_call_click" data-track-label="book_page_external">
-                Open the calendar in a new tab<ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+                Open the calendar in a new tab              </a>
             </div>
           </div>
           <iframe src={BOOKING_URL} title="Choose a time for a 20-minute call" className={styles.bookFrame} loading="lazy" />

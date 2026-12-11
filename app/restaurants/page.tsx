@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight, BarChart3, Check, ChefHat, ChevronDown, Clock, LayoutGrid, MenuSquare, ShieldCheck, Wallet } from "lucide-react"
+import { BarChart3, Check, ChefHat, ChevronDown, Clock, LayoutGrid, MenuSquare, ShieldCheck, Wallet } from "lucide-react"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { createMetadata, PAGE_SEO, restaurantPageSchema } from "@/lib/seo"
 import styles from "@/components/marketing/Landing.module.css"
@@ -105,8 +105,7 @@ export default function RestaurantsPage() {
         </p>
         <div className={styles.actions}>
           <Link href="/book" className={styles.primary} data-track="book_call_click" data-track-label="restaurants_hero">
-            Book a free 20-minute workflow check<ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
+            Book a free 20-minute workflow check          </Link>
           <Link href="#packages" className={styles.secondary}>See packages and prices</Link>
         </div>
         <ul className={styles.rail}>
@@ -142,8 +141,8 @@ export default function RestaurantsPage() {
               The kitchen marks items ready and the floor sees it instantly.
             </p>
             <div className={styles.actions}>
-              <Link href="/work/restaurant-pos" className={styles.secondary}>Read the case study<ArrowUpRight size={16} aria-hidden="true" /></Link>
-              <Link href="/guides/custom-restaurant-pos-vs-subscription" className={styles.secondary}>Custom vs subscription POS<ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <Link href="/work/restaurant-pos" className={styles.secondary}>Read the case study</Link>
+              <Link href="/guides/custom-restaurant-pos-vs-subscription" className={styles.secondary}>Custom vs subscription POS</Link>
             </div>
           </div>
         </div>
@@ -166,8 +165,7 @@ export default function RestaurantsPage() {
                 {item.features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}
               </ul>
               <Link href="/book" className={"featured" in item ? styles.primary : styles.secondary} data-track="book_call_click" data-track-label={`package_${item.name.toLowerCase().replace(/\s+/g, "_")}`}>
-                Talk about {item.name}<ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
+                Talk about {item.name}              </Link>
             </article>
           ))}
         </div>

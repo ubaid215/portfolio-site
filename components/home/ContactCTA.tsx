@@ -48,7 +48,7 @@ export function ContactCTA() {
         </div>
         <div className={styles.bottom}>
           <p>Whether you&apos;re planning a launch or improving what you already have, let&apos;s turn your goal into a clear plan for the build.</p>
-          <div className={styles.socials}><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn<ArrowUpRight size={17} aria-hidden="true" /></a><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight size={17} aria-hidden="true" /></a><span>PKT / GMT+5</span></div>
+          <div className={styles.socials}><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a><span>PKT / GMT+5</span></div>
         </div>
       </div>
     </section>

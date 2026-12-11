@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { motion, useInView } from "motion/react"
 import { useRef } from "react"
-import { ArrowUpRight, Mail } from "lucide-react"
+import { Mail } from "lucide-react"
 import { FaGithub, FaLinkedin } from "react-icons/fa"
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site"
 import styles from "./Footer.module.css"
@@ -250,7 +250,6 @@ export function Footer() {
                 className="footer-cta-btn"
               >
                 Start a conversation
-                <ArrowUpRight size={15} strokeWidth={2.5} />
               </motion.span>
             </Link>
           </motion.div>

@@ -53,8 +53,7 @@ export default async function ServicePage({ params }: Props) {
         <p className={styles.lead}>{page.lead}</p>
         <div className={styles.actions}>
           <Link href="/book" className={styles.primary} data-track="book_call_click" data-track-label={`service_${page.slug}`}>
-            Book a free 20-minute call<ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
+            Book a free 20-minute call          </Link>
           <Link href="/contact" className={styles.secondary} data-track="service_cta_click" data-track-label={page.slug}>Send the details instead</Link>
         </div>
         <ul className={styles.rail}>
@@ -97,7 +96,7 @@ export default async function ServicePage({ params }: Props) {
                 <div className={styles.proofCopy}>
                   <h3 className={styles.proofTitle}>{project.title}</h3>
                   <p>{note}</p>
-                  <div className={styles.actions}><Link href={`/work/${project.slug}`} className={styles.secondary}>Read the case study<ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+                  <div className={styles.actions}><Link href={`/work/${project.slug}`} className={styles.secondary}>Read the case study</Link></div>
                 </div>
               </div>
             ))}
@@ -122,8 +121,7 @@ export default async function ServicePage({ params }: Props) {
             <p>A free 20-minute call. You leave with the first step and a price, whether or not we work together.</p>
           </div>
           <Link href="/book" className={styles.primary} data-track="book_call_click" data-track-label={`service_${page.slug}_closing`}>
-            Book a call<ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
+            Book a call          </Link>
         </div>
       </section>
     </div>

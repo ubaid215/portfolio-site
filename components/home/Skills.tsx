@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+
 import { TECHNOLOGY_AREAS } from "@/lib/technology"
 import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
 import styles from "./Skills.module.css"
@@ -55,8 +55,7 @@ export function Skills() {
         <div className={styles.closing}>
           <p>A useful product starts with the right problem. The stack follows from there.</p>
           <Link href="/services#ai-automation">
-            Explore AI & automation <ArrowUpRight size={18} strokeWidth={1.6} aria-hidden="true" />
-          </Link>
+            Explore AI & automation          </Link>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDown, ArrowUpRight } from "lucide-react"
+
 import portrait from "../../public/images/portfolio-img.png"
 import { HeroAtmosphere } from "./HeroAtmosphere"
 import styles from "./Hero.module.css"
@@ -41,14 +41,9 @@ export function Hero() {
                 <span>Explore my work</span>
                 <span aria-hidden="true">Explore my work</span>
               </span>
-              <span className={styles.actionIcon} aria-hidden="true">
-                <ArrowUpRight size={18} strokeWidth={1.8} />
-                <ArrowUpRight size={18} strokeWidth={1.8} />
-              </span>
             </Link>
             <Link className={styles.secondaryAction} href="/contact">
               Let&apos;s talk
-              <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -71,10 +66,6 @@ export function Hero() {
           <p>Websites <span aria-hidden="true">/</span> Custom applications</p>
           <Link href="#services">
             Scroll to explore
-            <span className={styles.scrollIcon} aria-hidden="true">
-              <ArrowDown size={16} strokeWidth={1.7} />
-              <ArrowDown size={16} strokeWidth={1.7} />
-            </span>
           </Link>
         </div>
       </div>

@@ -77,8 +77,7 @@ export default async function GuidePage({ params }: Props) {
             <p>A free 20-minute call. You leave with a clear next step and a fixed quote if a build makes sense.</p>
           </div>
           <Link href="/book" className={styles.primary} data-track="book_call_click" data-track-label={`guide_${guide.slug}`}>
-            Book a call<ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
+            Book a call          </Link>
         </div>
       </div>
     </article>

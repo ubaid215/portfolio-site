@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
+
 import Link from "next/link"
 import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
 import styles from "./About.module.css"
@@ -49,7 +49,7 @@ export function About() {
             </div>
             <div className={styles.caption}><span>Problem Solver.</span><span>Invested in your next move.</span></div>
           </div>
-          <div className={styles.location}><span>Faisalabad, Pakistan</span><span>Working worldwide <ArrowUpRight size={15} aria-hidden="true" /></span></div>
+          <div className={styles.location}><span>Faisalabad, Pakistan</span><span>Working worldwide</span></div>
         </div>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>The person behind the work</p>
@@ -64,7 +64,7 @@ export function About() {
               </div>
             ))}
           </div>
-          <Link className={styles.link} href="/contact">A project partner. An extension of your team.<ArrowUpRight size={20} aria-hidden="true" /></Link>
+          <Link className={styles.link} href="/contact">A project partner. An extension of your team.</Link>
         </div>
       </div>
     </section>

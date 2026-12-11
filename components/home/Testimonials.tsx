@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
+
 import { TESTIMONIALS, type Testimonial } from "@/lib/testimonials"
 import styles from "./Testimonials.module.css"
 
@@ -30,7 +30,7 @@ function StoryCard({ story, variant, duplicate }: { story: Testimonial; variant:
           <div><h3 id={duplicate ? undefined : `story-${story.id}`}>{story.name}</h3><p>{story.context}</p></div>
         </div>
         {story.link
-          ? <div className={styles.cardFooter}><Link href={story.link.href} tabIndex={duplicate ? -1 : undefined}>{story.link.label}<ArrowUpRight size={17} aria-hidden="true" /></Link></div>
+          ? <div className={styles.cardFooter}><Link href={story.link.href} tabIndex={duplicate ? -1 : undefined}>{story.link.label}</Link></div>
           : story.product && <div className={styles.cardFooter}><span>Created by Muhammad Ubaidullah</span></div>}
       </div>
     </article>

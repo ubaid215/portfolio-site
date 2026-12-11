@@ -70,8 +70,7 @@ export function FeaturedWork() {
               that bring a business workflow together.
             </p>
             <Link href="/work" className={styles.allWork}>
-              Explore all projects <ArrowUpRight size={18} strokeWidth={1.6} aria-hidden="true" />
-            </Link>
+              Explore all projects            </Link>
           </div>
         </div>
 
@@ -124,12 +123,10 @@ export function FeaturedWork() {
         <div className={styles.closing}>
           <Link href="/restaurants">
             Run a restaurant? See the fixed-price packages
-            <ArrowUpRight size={18} strokeWidth={1.6} aria-hidden="true" />
           </Link>
           <p>Have a different challenge in mind?</p>
           <Link href="/contact">
             Let&apos;s find the right approach
-            <ArrowUpRight size={18} strokeWidth={1.6} aria-hidden="true" />
           </Link>
         </div>
       </div>

@@ -13,7 +13,7 @@ import { useEffect, useRef, useState, useCallback } from "react"
 import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, useReducedMotion } from "motion/react"
-import { ArrowUpRight } from "lucide-react"
+
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { BrandLogo } from "@/components/layout/BrandLogo"
 import workImage from "../../public/images/projects/ecommerce-cover.png"
@@ -226,7 +226,6 @@ export function Navbar() {
                   transition={{ duration: 0.2, ease: EASE_LUXURY }}
                 >
                   Book a call
-                  <ArrowUpRight size={14} strokeWidth={2.5} />
                 </motion.span>
               </Link>
 
@@ -341,7 +340,6 @@ export function Navbar() {
                   >
                     <Link href="/book" onClick={closeMenu} className="navbar-cta" data-track="book_call_click" data-track-label="mobile_menu">
                       Book a call
-                      <ArrowUpRight size={15} strokeWidth={2.5} />
                     </Link>
                   </motion.div>
                 </div>

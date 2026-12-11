@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, FileText, Mail, Search, Sparkles, UserRound } from "lucide-react"
+import { Check, ChevronDown, FileText, Mail, Search, Sparkles, UserRound } from "lucide-react"
 import { ServicesMotion } from "@/components/services/ServicesMotion"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { SERVICE_FAQS } from "@/lib/faqs"
@@ -37,7 +37,7 @@ function RollingText({ text }: { text: string }) {
 }
 
 function TextLink({ href, text }: { href: string; text: string }) {
-  return <Link href={href} className={styles.textLink}><RollingText text={text} /><ArrowUpRight size={18} aria-hidden="true" /></Link>
+  return <Link href={href} className={styles.textLink}><RollingText text={text} /></Link>
 }
 
 function HeadingLine({ children }: { children: string }) {
@@ -50,7 +50,7 @@ function BuildVisual() {
     <figure className={styles.productVisual}>
       <div className={styles.visualBar}><span className={styles.windowDots} aria-hidden="true"><i /><i /><i /></span><span>Commerce, connected</span></div>
       <div className={styles.productImage}><Image src={project.coverImage} alt="The retail platform’s inventory and product management interface" fill sizes="(max-width: 999px) 90vw, 35vw" /></div>
-      <figcaption className={styles.visualCaption}><span>Storefront, products, orders & reporting</span><Link href="/work/ecommerce-platform">View case study<ArrowUpRight size={16} aria-hidden="true" /></Link></figcaption>
+      <figcaption className={styles.visualCaption}><span>Storefront, products, orders & reporting</span><Link href="/work/ecommerce-platform">View case study</Link></figcaption>
     </figure>
   )
 }
@@ -82,7 +82,7 @@ function GrowthVisual() {
       <div className={styles.searchResult}>
         <span className={styles.resultBrand}>Your business</span><span className={styles.resultUrl}>A page built around the right question</span>
         <h3>The service your customer needs.</h3><p>Clear answers. Useful context. An easy way to get in touch.</p>
-        <span className={styles.resultAction}>Make an enquiry<ArrowUpRight size={15} aria-hidden="true" /></span>
+        <span className={styles.resultAction}>Make an enquiry</span>
       </div>
       <ol className={styles.growthJourney}><li>Discovery</li><li>A useful page</li><li>A conversation</li></ol>
       <p className={styles.growthNote}>Search, content, and the customer journey working together.</p>
@@ -102,8 +102,8 @@ export default function ServicesPage() {
           </h1>
           <p className={styles.heroLead}>From your first impression to the systems behind it. I build websites, software, and practical AI workflows—and help people find what you offer.</p>
           <div className={styles.heroActions}>
-            <Link href="/contact" className={styles.primaryAction}><RollingText text="Discuss your project" /><ArrowUpRight size={18} aria-hidden="true" /></Link>
-            <Link href="#services" className={styles.exploreLink}>Explore the services<ArrowDown size={17} aria-hidden="true" /></Link>
+            <Link href="/contact" className={styles.primaryAction}><RollingText text="Discuss your project" /></Link>
+            <Link href="#services" className={styles.exploreLink}>Explore the services</Link>
           </div>
         </div>
         <div className={styles.heroVisual} data-services-hero-visual>
@@ -124,7 +124,7 @@ export default function ServicesPage() {
       <section id="services" className={`${styles.container} ${styles.chapters}`} aria-label="Build, Automate, and Grow services" data-services-stage>
         <div className={styles.chapterNav}>
           <div className={styles.chapterButtons} role="group" aria-label="Service chapters">
-            {CHAPTERS.map((chapter) => <button key={chapter.id} type="button" data-services-chapter-button aria-controls={`services-${chapter.id}`}><span>{chapter.name}</span><ArrowRight size={19} aria-hidden="true" /></button>)}
+            {CHAPTERS.map((chapter) => <button key={chapter.id} type="button" data-services-chapter-button aria-controls={`services-${chapter.id}`}><span>{chapter.name}</span></button>)}
           </div>
           <p className={styles.chapterHint}>The right pieces for what comes next.</p>
           <div className={styles.chapterTrack} aria-hidden="true"><span data-services-progress /></div>

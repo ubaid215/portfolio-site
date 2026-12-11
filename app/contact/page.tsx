@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
-import { ArrowDown, ArrowUpRight, CalendarDays, Check, CheckCircle2, ChevronDown, Copy, LoaderCircle, Mail, MapPin } from "lucide-react"
+import { CalendarDays, Check, CheckCircle2, ChevronDown, Copy, LoaderCircle, Mail, MapPin } from "lucide-react"
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa"
 import { ContactMotion } from "@/components/contact/ContactMotion"
 import { validateContactPayload } from "@/lib/contact-validation"
@@ -77,7 +77,7 @@ export default function ContactPage() {
             <span className={`${styles.titleLine} ${styles.accentLine}`}><span data-contact-line>Let’s build it.</span></span>
           </h1>
           <p className={styles.lead}>A website that earns trust. A product ready to launch. AI that makes work easier. Tell me where you want to go — we’ll work out the next step together.</p>
-          <a href="#enquiry" className={styles.textLink}><RollingText>Tell me about it</RollingText><ArrowDown size={18} aria-hidden="true" /></a>
+          <a href="#enquiry" className={styles.textLink}><RollingText>Tell me about it</RollingText></a>
         </div>
         <div className={styles.connection} aria-hidden="true" data-contact-connection>
           <svg viewBox="0 0 420 340" fill="none" className={styles.connectionLines}>
@@ -102,15 +102,15 @@ export default function ContactPage() {
           <h2 data-contact-reveal>A real conversation.<br />{" "}With the person<br />{" "}doing the work.</h2>
           <p>I’m Muhammad Ubaidullah. You’ll talk directly with me about your goals, your questions, and what it will take to build something useful.</p>
           <div className={styles.emailBlock}>
-            <a className={`${styles.textLink} ${styles.emailLink}`} href={`mailto:${CONTACT_EMAIL}`}><RollingText>{CONTACT_EMAIL}</RollingText><ArrowUpRight size={20} aria-hidden="true" /></a>
+            <a className={`${styles.textLink} ${styles.emailLink}`} href={`mailto:${CONTACT_EMAIL}`}><RollingText>{CONTACT_EMAIL}</RollingText></a>
             <button type="button" className={styles.copyButton} onClick={copyEmail} aria-label={copyStatus === "copied" ? "Email copied" : "Copy email address"}>{copyStatus === "copied" ? <Check size={17} /> : <Copy size={17} />}</button>
             <span role="status" className={styles.copyStatus}>{copyStatus === "copied" ? "Email copied" : copyStatus === "failed" ? "Select the email address to copy it." : ""}</span>
           </div>
           <div className={styles.directLinks}>
-            <a href="/book" className={styles.channel} data-track="book_call_click" data-track-label="contact_aside"><CalendarDays size={20} aria-hidden="true" /><RollingText>Book a free 20-min call</RollingText><ArrowUpRight size={18} aria-hidden="true" /></a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.channel} data-track="contact_method_click" data-track-label="whatsapp"><FaWhatsapp size={20} aria-hidden="true" /><RollingText>Chat on WhatsApp</RollingText><ArrowUpRight size={18} aria-hidden="true" /></a>
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={styles.channel}><FaLinkedin size={19} aria-hidden="true" /><RollingText>Connect on LinkedIn</RollingText><ArrowUpRight size={18} aria-hidden="true" /></a>
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={styles.channel}><FaGithub size={20} aria-hidden="true" /><RollingText>Explore my GitHub</RollingText><ArrowUpRight size={18} aria-hidden="true" /></a>
+            <a href="/book" className={styles.channel} data-track="book_call_click" data-track-label="contact_aside"><CalendarDays size={20} aria-hidden="true" /><RollingText>Book a free 20-min call</RollingText></a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.channel} data-track="contact_method_click" data-track-label="whatsapp"><FaWhatsapp size={20} aria-hidden="true" /><RollingText>Chat on WhatsApp</RollingText></a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={styles.channel}><FaLinkedin size={19} aria-hidden="true" /><RollingText>Connect on LinkedIn</RollingText></a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={styles.channel}><FaGithub size={20} aria-hidden="true" /><RollingText>Explore my GitHub</RollingText></a>
           </div>
           <dl className={styles.details}>
             <div><dt>Response time</dt><dd>I aim to reply within two business days.</dd></div>
@@ -124,7 +124,7 @@ export default function ContactPage() {
               <CheckCircle2 size={46} strokeWidth={1.25} aria-hidden="true" />
               <h2>Thanks for the introduction.</h2>
               <p>Your message has been sent. I’ll review what you shared and aim to reply to <strong>{form.email}</strong> within two business days.</p>
-              <a href="/book" className={styles.textLink} data-track="book_call_click" data-track-label="contact_success"><RollingText>Skip the wait: book a call</RollingText><ArrowUpRight size={18} aria-hidden="true" /></a>
+              <a href="/book" className={styles.textLink} data-track="book_call_click" data-track-label="contact_success"><RollingText>Skip the wait: book a call</RollingText></a>
               <button type="button" className={styles.resetButton} onClick={() => { setSubmitted(false); setForm(EMPTY_FORM) }}>Send another message</button>
             </div>
           ) : (
@@ -140,8 +140,8 @@ export default function ContactPage() {
                 {!isHiring && <fieldset className={styles.budget}><legend>Budget in USD <span>Optional</span></legend><div className={styles.budgetOptions}>{BUDGET_RANGES.map((range) => <label key={range} className={styles.budgetOption}><input type="radio" name="budget" value={range} checked={form.budget === range} onChange={() => update("budget", range)} /><span>{range}<Check size={13} aria-hidden="true" /></span></label>)}</div></fieldset>}
                 <div className={styles.field}><label htmlFor="contact-message">{isHiring ? "Tell me about the role" : "Tell me a little about it"} <span>*</span></label><textarea id="contact-message" name="message" required maxLength={5000} rows={5} value={form.message} onChange={(event) => update("message", event.target.value)} aria-describedby="contact-message-hint" placeholder={isHiring ? "The team, the role, and what you’re looking for…" : "Your goal, what you need, and any timing or links you’d like to share…"} /><p id="contact-message-hint" className={styles.fieldHint}>A rough idea is welcome. You don’t need a finished brief.</p></div>
               </fieldset>
-              {formError && <div ref={resultRef} tabIndex={-1} className={styles.formError} role="alert"><p>{formError}</p><a href={`mailto:${CONTACT_EMAIL}?subject=Portfolio%20enquiry`}>Email me instead <ArrowUpRight size={15} aria-hidden="true" /></a></div>}
-              <button className={styles.submit} type="submit" disabled={loading}>{loading ? <><LoaderCircle size={20} className={styles.spinner} aria-hidden="true" /><span>Sending your message…</span></> : <><RollingText>Send your enquiry</RollingText><span className={styles.submitArrow}><ArrowUpRight size={20} aria-hidden="true" /></span></>}</button>
+              {formError && <div ref={resultRef} tabIndex={-1} className={styles.formError} role="alert"><p>{formError}</p><a href={`mailto:${CONTACT_EMAIL}?subject=Portfolio%20enquiry`}>Email me instead</a></div>}
+              <button className={styles.submit} type="submit" disabled={loading}>{loading ? <><LoaderCircle size={20} className={styles.spinner} aria-hidden="true" /><span>Sending your message…</span></> : <><RollingText>Send your enquiry</RollingText></>}</button>
               <p className={styles.formNote}><Mail size={14} aria-hidden="true" />Straight to my inbox. No commitment to get started.</p>
             </form>
           )}

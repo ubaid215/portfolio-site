@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useCallback, type CSSProperties } from "re
 import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { ArrowDown, ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { PROJECTS, type Project, type ProjectCategory } from "@/lib/projects"
 import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
 import styles from "./page.module.css"
@@ -198,7 +198,7 @@ export default function WorkGallery() {
         </div>
         <div className={styles.heroRail}>
           <div className={styles.collection}><span>{PROJECTS.length.toString().padStart(2, "0")} selected case studies</span><span>2025 — 2026</span></div>
-          <Link href="#projects" className={styles.explore}>Explore the projects<span className={styles.exploreIcon} aria-hidden="true"><ArrowDown size={17} strokeWidth={1.5} /><ArrowDown size={17} strokeWidth={1.5} /></span></Link>
+          <Link href="#projects" className={styles.explore}>Explore the projects</Link>
         </div>
       </section>
 
@@ -237,7 +237,7 @@ export default function WorkGallery() {
           </AnimatePresence>
         </div>
         {filtered.length === 0 && <p className={styles.empty}>No projects in this category yet. Explore all projects to see the full collection.</p>}
-        <div className={styles.closing}><p>Your next project could start here.</p><Link href="/contact">Let&apos;s find the right approach<ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+        <div className={styles.closing}><p>Your next project could start here.</p><Link href="/contact">Let&apos;s find the right approach</Link></div>
       </section>
     </div>
   )

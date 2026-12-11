@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Maximize2, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Maximize2, X } from "lucide-react"
 import type { Project } from "@/lib/projects"
 import { CaseStudyMotion } from "@/components/work/CaseStudyMotion"
 import styles from "./page.module.css"
@@ -70,14 +70,14 @@ export function CaseStudyClient({ project, adjacent }: Props) {
     <CaseStudyMotion className={styles.page} onChapterChange={setActiveChapter}>
       <header className={`${styles.container} ${styles.hero}`}>
         <div className={styles.topline}>
-          <Link href="/work" className={styles.textLink}><ArrowLeft size={18} aria-hidden="true" /><RollingLabel>All projects</RollingLabel></Link>
+          <Link href="/work" className={styles.textLink}><RollingLabel>All projects</RollingLabel></Link>
           <span className={styles.caseNumber}>Case study {project.index}</span>
         </div>
         <div className={styles.heroGrid}>
           <div className={styles.titleMask}><h1 data-case-title>{project.title}</h1></div>
           <div className={styles.introduction} data-case-introduction>
             <p>{project.shortDesc}</p>
-            <a href="#challenge" className={styles.textLink}><RollingLabel>Explore the story</RollingLabel><ArrowDown size={18} aria-hidden="true" /></a>
+            <a href="#challenge" className={styles.textLink}><RollingLabel>Explore the story</RollingLabel></a>
           </div>
         </div>
         <dl className={styles.facts} data-case-facts>
@@ -101,12 +101,11 @@ export function CaseStudyClient({ project, adjacent }: Props) {
               <li key={chapter.id}>
                 <a href={`#${chapter.id}`} aria-current={activeChapter === chapter.id ? "location" : undefined}>
                   <span className={styles.chapterNumber}>{String(index + 1).padStart(2, "0")}</span>
-                  <span>{chapter.label}</span><ArrowUpRight size={16} aria-hidden="true" />
-                </a>
+                  <span>{chapter.label}</span>                </a>
               </li>
             ))}</ol>
           </nav>
-          <Link href="/contact" className={`${styles.textLink} ${styles.asideContact}`}><RollingLabel>Have a project in mind?</RollingLabel><ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Link href="/contact" className={`${styles.textLink} ${styles.asideContact}`}><RollingLabel>Have a project in mind?</RollingLabel></Link>
         </aside>
 
         <div className={styles.narrative}>
@@ -150,7 +149,7 @@ export function CaseStudyClient({ project, adjacent }: Props) {
             </div>
             {project.results && project.results.length > 0 && <dl className={styles.results}>{project.results.map((result) => <div key={result.label}><dt>{result.label}</dt><dd>{result.value}</dd></div>)}</dl>}
             <div className={styles.tools}><h3>Tools behind the experience</h3><ul>{project.stack.map((tool) => <li key={tool}><Check size={14} aria-hidden="true" />{tool}</li>)}</ul></div>
-            <div className={styles.invitation}><p>Working through a similar challenge?</p><Link href="/contact" className={styles.textLink}><RollingLabel>Let’s discuss your project</RollingLabel><ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+            <div className={styles.invitation}><p>Working through a similar challenge?</p><Link href="/contact" className={styles.textLink}><RollingLabel>Let’s discuss your project</RollingLabel></Link></div>
           </section>
         </div>
       </div>
@@ -158,10 +157,10 @@ export function CaseStudyClient({ project, adjacent }: Props) {
       {continuation && <section className={`${styles.container} ${styles.continuation}`} aria-labelledby="continuation-title">
         <h2 id="continuation-title">{adjacent.next ? "Next project" : "Previous project"}</h2>
         <Link href={`/work/${continuation.slug}`} className={styles.nextProject}>
-          <div className={styles.nextCopy}><h3>{continuation.title}</h3><p>{continuation.shortDesc}</p><span className={styles.textLink}><RollingLabel>Explore case study</RollingLabel><ArrowUpRight size={18} aria-hidden="true" /></span></div>
+          <div className={styles.nextCopy}><h3>{continuation.title}</h3><p>{continuation.shortDesc}</p><span className={styles.textLink}><RollingLabel>Explore case study</RollingLabel></span></div>
           <div className={styles.nextImage}><ProjectImage src={continuation.coverImage} alt={`${continuation.title} preview`} sizes="(max-width: 700px) 90vw, 40vw" /><span className={styles.nextArrow}><ArrowUpRight size={28} aria-hidden="true" /></span></div>
         </Link>
-        {adjacent.prev && adjacent.next && <Link href={`/work/${adjacent.prev.slug}`} className={`${styles.textLink} ${styles.previous}`}><ArrowLeft size={18} aria-hidden="true" /><RollingLabel>{`Previous: ${adjacent.prev.title}`}</RollingLabel></Link>}
+        {adjacent.prev && adjacent.next && <Link href={`/work/${adjacent.prev.slug}`} className={`${styles.textLink} ${styles.previous}`}><RollingLabel>{`Previous: ${adjacent.prev.title}`}</RollingLabel></Link>}
       </section>}
 
       <dialog ref={dialogRef} className={styles.viewer} aria-labelledby="case-viewer-title" data-lenis-prevent
@@ -173,7 +172,7 @@ export function CaseStudyClient({ project, adjacent }: Props) {
         }}>
         <div className={styles.viewerHeader}><div><p>{project.title}</p><h2 id="case-viewer-title" aria-live="polite">{currentShot.alt}</h2></div><button type="button" autoFocus onClick={() => setSelectedShot(null)} aria-label="Close screenshot viewer"><X size={22} aria-hidden="true" /></button></div>
         {viewerOpen && <div className={styles.viewerMedia}><ProjectImage key={currentShot.src} src={currentShot.src} alt={currentShot.alt} sizes="95vw" eager /></div>}
-        <div className={styles.viewerFooter}><a href={currentShot.src} target="_blank" rel="noopener noreferrer" className={styles.textLink}>Open original<ArrowUpRight size={16} aria-hidden="true" /></a><div><button type="button" onClick={() => moveShot(-1)} aria-label="Previous screenshot"><ArrowLeft size={20} aria-hidden="true" /></button><span aria-live="polite">{(selectedShot ?? 0) + 1} / {shots.length}</span><button type="button" onClick={() => moveShot(1)} aria-label="Next screenshot"><ArrowRight size={20} aria-hidden="true" /></button></div></div>
+        <div className={styles.viewerFooter}><a href={currentShot.src} target="_blank" rel="noopener noreferrer" className={styles.textLink}>Open original</a><div><button type="button" onClick={() => moveShot(-1)} aria-label="Previous screenshot"><ArrowLeft size={20} aria-hidden="true" /></button><span aria-live="polite">{(selectedShot ?? 0) + 1} / {shots.length}</span><button type="button" onClick={() => moveShot(1)} aria-label="Next screenshot"><ArrowRight size={20} aria-hidden="true" /></button></div></div>
       </dialog>
     </CaseStudyMotion>
   )

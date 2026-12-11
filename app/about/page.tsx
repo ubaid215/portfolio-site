@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react"
+import { ArrowUpRight, Download } from "lucide-react"
 import { AboutMotion } from "@/components/about/AboutMotion"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { PROJECTS } from "@/lib/projects"
@@ -54,7 +54,7 @@ export default function AboutPage() {
             </h1>
             <p className={styles.heroLead}>I build websites, software, and practical AI tools that connect your business with the people it serves.</p>
             <div className={styles.heroActions}>
-              <Link href="/work" className={styles.primaryAction}><RollingText text="See my work" /><ArrowUpRight size={18} aria-hidden="true" /></Link>
+              <Link href="/work" className={styles.primaryAction}><RollingText text="See my work" /></Link>
               <Link href="/Ubaidullah_Resume.pdf" target="_blank" rel="noopener noreferrer" className={styles.resume}><Download size={17} aria-hidden="true" /><span>View résumé</span></Link>
             </div>
           </div>
@@ -70,7 +70,7 @@ export default function AboutPage() {
         </div>
         <div className={styles.heroRail}>
           <p>A project partner. An extension of your team.</p>
-          <Link href="#my-approach" className={styles.textLink}>Get to know my approach<ArrowDown size={17} aria-hidden="true" /></Link>
+          <Link href="#my-approach" className={styles.textLink}>Get to know my approach</Link>
         </div>
       </section>
 
@@ -135,12 +135,12 @@ export default function AboutPage() {
             )
           })}
         </div>
-        <div className={styles.experienceFooter}><p>{PROJECTS.length.toString().padStart(2, "0")} case studies in the collection</p><Link href="/work" className={styles.textLink}><RollingText text="View all projects" /><ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+        <div className={styles.experienceFooter}><p>{PROJECTS.length.toString().padStart(2, "0")} case studies in the collection</p><Link href="/work" className={styles.textLink}><RollingText text="View all projects" /></Link></div>
       </section>
 
       <section className={styles.capabilitiesBand} aria-labelledby="about-capabilities">
         <div className={styles.container}>
-          <div className={styles.capabilityHeader}><h2 id="about-capabilities" className={styles.sectionHeading} data-about-reveal>Where I can help.</h2><Link href="/services" className={styles.textLink}>Explore my services<ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+          <div className={styles.capabilityHeader}><h2 id="about-capabilities" className={styles.sectionHeading} data-about-reveal>Where I can help.</h2><Link href="/services" className={styles.textLink}>Explore my services</Link></div>
           <div className={styles.capabilityList}>
             {CAPABILITIES.map(({ title, detail, tools }) => <article className={styles.capability} key={title}><h3>{title}</h3><p>{detail}</p><p className={styles.tools}>{tools}</p></article>)}
           </div>
@@ -152,7 +152,7 @@ export default function AboutPage() {
           <p className={styles.sectionNote}>How we work together</p>
           <h2 id="about-process" className={styles.sectionHeading} aria-label="A clear path from idea to launch."><HeadingLine>A clear path</HeadingLine><HeadingLine>from idea</HeadingLine><HeadingLine>to launch.</HeadingLine></h2>
           <p>You should know what we&apos;re building, why it matters, and where things stand.</p>
-          <Link href="/contact" className={styles.textLink}><RollingText text="Discuss your project" /><ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <Link href="/contact" className={styles.textLink}><RollingText text="Discuss your project" /></Link>
         </div>
         <div className={styles.processSteps} data-about-process>
           <div className={styles.processTrack} aria-hidden="true"><span data-about-process-progress /></div>
@@ -167,7 +167,7 @@ export default function AboutPage() {
 
       <section className={`${styles.container} ${styles.closing}`} aria-labelledby="about-invitation">
         <div><h2 id="about-invitation">A project in mind? A role to discuss?</h2><p>Tell me where you need support. We can work out the next step together.</p></div>
-        <Link href="/contact" className={styles.primaryAction}><RollingText text="Start a conversation" /><ArrowUpRight size={18} aria-hidden="true" /></Link>
+        <Link href="/contact" className={styles.primaryAction}><RollingText text="Start a conversation" /></Link>
       </section>
     </AboutMotion>
   )

@@ -92,7 +92,6 @@ export function Services({ standalone = false }: { standalone?: boolean }) {
 
           <Link className={styles.contact} href="/contact">
             Let&apos;s map out your project
-            <ArrowUpRight size={19} strokeWidth={1.6} aria-hidden="true" />
           </Link>
           <div className={styles.progressTrack} aria-hidden="true">
             <span data-service-progress />
