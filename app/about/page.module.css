@@ -169,3 +169,8 @@
   .roll > span, .primaryAction, .primaryAction svg, .textLink svg, .textLink::after, .resume svg, .proofArrow, .proofImageDepth img { transition: none; }
   :is(.primaryAction,.textLink,.proofRow):is(:hover,:focus-visible) .roll > span, .primaryAction:is(:hover,:focus-visible) svg, .primaryAction:active, .textLink:is(:hover,:focus-visible) svg, .resume:is(:hover,:focus-visible) svg, .proofRow:is(:hover,:focus-visible) .proofArrow, .proofRow:hover .proofImageDepth img { transform: none; }
 }
+
+/* Safari < 16 (iOS 15) has no overflow: clip; hidden is the closest fallback. */
+@supports not (overflow: clip) {
+  .heroLine, .headingLine { overflow: hidden; }
+}

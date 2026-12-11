@@ -23,3 +23,9 @@
 .link:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 5px; }
 @media (max-width: 800px) { .layout { grid-template-columns: 1fr; gap: 3rem; } .visual { position: relative; top: auto; max-width: 34rem; width: 100%; } .photo { aspect-ratio: 5 / 4; } .heading { font-size: clamp(2.75rem, 6vw, 4rem); } }
 @media (prefers-reduced-motion: reduce) { .link svg { transition: none; } .link:is(:hover, :focus-visible) svg { transform: none; } }
+
+/* Safari < 16 (iOS 15) has no overflow: clip. Below 800px .visual is not sticky,
+   so overflow: hidden is safe there; wider screens rely on the html fallback in globals.css. */
+@supports not (overflow: clip) {
+  @media (max-width: 800px) { .section { overflow: hidden; } }
+}

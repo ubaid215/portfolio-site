@@ -134,3 +134,8 @@
   .exploreIcon svg:last-child { display: none; }
   .explore:is(:hover,:focus-visible) .exploreIcon svg:first-child { transform: none; }
 }
+
+/* Safari < 16 (iOS 15) has no overflow: clip; hidden is the closest fallback. */
+@supports not (overflow: clip) {
+  .titleLine { overflow: hidden; }
+}

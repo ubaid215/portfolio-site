@@ -292,6 +292,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Safari < 16 (iOS 15) has no overflow: clip, so page wrappers that hold sticky
+   elements cannot clip sideways overflow themselves (overflow: hidden there would
+   break position: sticky). Clip it at the viewport instead, which keeps sticky. */
+@supports not (overflow: clip) {
+  html { overflow-x: hidden; }
+}
+
 body {
   font-family: var(--font-body);
   font-size: 1rem;

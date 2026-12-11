@@ -18,7 +18,8 @@
    size is ignored and the card would stretch to its longest unwrapped line. */
 .card { flex: 0 0 auto; width: var(--card-width); min-width: 0; }
 .surface { --card-fg: var(--fg); --card-sub: var(--fg-sub); --card-rule: var(--border-strong); --card-fill: var(--bg); display: flex; flex-direction: column; height: 100%; min-height: 24rem; padding: clamp(1.5rem, 2.5vw, 2.4rem); border-radius: 1rem; background: var(--card-fill); color: var(--card-fg); transition: translate 500ms cubic-bezier(0.16,1,0.3,1); }
-.jade { --card-fill: var(--accent); --card-fg: var(--accent-text); --card-sub: var(--accent-text); --card-rule: color-mix(in srgb, var(--accent-text) 30%, transparent); }
+.jade { --card-fill: var(--accent); --card-fg: var(--accent-text); --card-sub: var(--accent-text); --card-rule: rgba(10, 14, 26, 0.3); }
+@supports (color: color-mix(in srgb, red, red)) { .jade { --card-rule: color-mix(in srgb, var(--accent-text) 30%, transparent); } }
 .ink { --card-fill: var(--color-abyss); --card-fg: var(--color-parchment); --card-sub: #C9C5BC; --card-rule: #4B5563; }
 .story { flex: 1; margin: 0 0 2rem; color: var(--card-fg); font-family: var(--font-display); font-size: clamp(1.25rem, 1.55vw, 1.5rem); line-height: 1.5; letter-spacing: -0.02em; text-wrap: pretty; }
 .person { display: flex; align-items: center; gap: 0.9rem; margin-top: auto; }
@@ -64,3 +65,8 @@
 .quote { quotes: "\201C" "\201D"; }
 .quote::before { content: open-quote; }
 .quote::after { content: close-quote; }
+
+/* Safari < 16 (iOS 15) has no overflow: clip; hidden is the closest fallback. */
+@supports not (overflow: clip) {
+  .section { overflow: hidden; }
+}
