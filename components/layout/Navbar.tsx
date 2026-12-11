@@ -3,34 +3,38 @@
 /**
  * Navbar.tsx
  *
- * Features:
- * - Scroll-aware: floats as full-width → shrinks to centered pill with rounded corners
- * - Mobile: full-screen overlay with staggered link entrance + exit timeline
- * - Theme toggle: seamless AnimatePresence icon swap
- * - Lucide React icons
- * - motion/react v12
- * - Fully typed, zero lint errors
+ * - Scroll-aware: full-width bar that shrinks to a centred pill once the page scrolls.
+ * - Menu: the bar itself morphs into a card and grows down into the menu with a small
+ *   spring bounce. Desktop shows a preview image for the link under the pointer.
+ * - Escape, the backdrop and every link close it; the page cannot scroll behind it.
  */
 
 import { useEffect, useState, useCallback } from "react"
+import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react"
-import { Menu, X, ArrowUpRight } from "lucide-react"
+import { motion, AnimatePresence, useScroll, useMotionValueEvent, useReducedMotion } from "motion/react"
+import { ArrowUpRight } from "lucide-react"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { BrandLogo } from "@/components/layout/BrandLogo"
+import workImage from "../../public/images/projects/ecommerce-cover.png"
+import aboutImage from "../../public/images/about/quiet-studio.webp"
+import servicesImage from "../../public/images/services/connected-craft.webp"
+import guidesImage from "../../public/images/services/connected-signature.webp"
+import contactImage from "../../public/images/professional-img.png"
 
 /* ── Types ───────────────────────────────────────────────────────────── */
 interface NavLink {
   label: string
   href: string
+  image: StaticImageData
 }
 
 const NAV_LINKS: NavLink[] = [
-  { label: "Work",     href: "/work"     },
-  { label: "About",    href: "/about"    },
-  { label: "Services", href: "/services" },
-  { label: "Guides",   href: "/guides"   },
-  { label: "Contact",  href: "/contact"  },
+  { label: "Work",     href: "/work",     image: workImage     },
+  { label: "About",    href: "/about",    image: aboutImage    },
+  { label: "Services", href: "/services", image: servicesImage },
+  { label: "Guides",   href: "/guides",   image: guidesImage   },
+  { label: "Contact",  href: "/contact",  image: contactImage  },
 ]
 
 function AnimatedNavLabel({ label }: { label: string }) {
@@ -42,86 +46,89 @@ function AnimatedNavLabel({ label }: { label: string }) {
   )
 }
 
-/* ── Animation variants ──────────────────────────────────────────────── */
+/* ── Motion ──────────────────────────────────────────────────────────── */
 const EASE_LUXURY = [0.16, 1, 0.3, 1] as const
 
-// Mobile overlay backdrop
-const overlayVariants = {
-  closed: { opacity: 0 },
-  open:   { opacity: 1 },
-}
+/** The morph into the open menu: a spring with a small overshoot. */
+const OPEN_SPRING = { type: "spring", bounce: 0.28, duration: 0.7 } as const
+const CLOSE_TWEEN = { duration: 0.45, ease: EASE_LUXURY } as const
 
-// Mobile overlay container
-const menuVariants = {
-  closed: {
-    clipPath: "inset(0% 0% 100% 0% round 0px)",
-    transition: { duration: 0.5, ease: EASE_LUXURY },
-  },
-  open: {
-    clipPath: "inset(0% 0% 0% 0% round 0px)",
-    transition: { duration: 0.6, ease: EASE_LUXURY },
-  },
-}
-
-// Stagger parent for nav links
 const linkListVariants = {
-  closed: { transition: { staggerChildren: 0.04, staggerDirection: -1 } },
-  open:   { transition: { staggerChildren: 0.07, delayChildren: 0.25 } },
+  closed: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
+  open:   { transition: { staggerChildren: 0.05, delayChildren: 0.12 } },
 }
 
-// Individual link reveal
 const linkItemVariants = {
-  closed: {
-    opacity: 0,
-    y: 32,
-    transition: { duration: 0.3, ease: EASE_LUXURY },
-  },
-  open: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: EASE_LUXURY },
-  },
-}
-
-// Bottom items (toggle + CTA) — slide up slightly after links
-const bottomVariants = {
-  closed: { opacity: 0, y: 16, transition: { duration: 0.25 } },
-  open:   { opacity: 1, y: 0,  transition: { duration: 0.5, delay: 0.45, ease: EASE_LUXURY } },
+  closed: { opacity: 0, y: 18, transition: { duration: 0.2, ease: EASE_LUXURY } },
+  open:   { opacity: 1, y: 0,  transition: { duration: 0.55, ease: EASE_LUXURY } },
 }
 
 /* ── Component ───────────────────────────────────────────────────────── */
 export function Navbar() {
-  const [isOpen,    setIsOpen]    = useState(false)
-  const [scrolled,  setScrolled]  = useState(false)
+  const [isOpen,   setIsOpen]   = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [active,   setActive]   = useState(0)
+  const reduceMotion = useReducedMotion()
 
   const { scrollY } = useScroll()
 
-  // Detect scroll past 60px → switch to pill mode
+  // Past 60px the bar becomes a pill.
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 60)
   })
 
-  // Close menu on resize to desktop
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) setIsOpen(false)
-    }
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
+  const toggleMenu = useCallback(() => {
+    setActive(0)
+    setIsOpen((v) => !v)
   }, [])
+  const closeMenu  = useCallback(() => setIsOpen(false),      [])
 
-  // Lock body scroll when mobile menu is open
+  // While open: Escape closes, and the page behind cannot scroll. The lock goes on
+  // <html> because its overflow-x setting stops body overflow reaching the viewport.
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : ""
-    return () => { document.body.style.overflow = "" }
+    if (!isOpen) return
+    const root = document.documentElement
+    const previous = root.style.overflow
+    root.style.overflow = "hidden"
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setIsOpen(false) }
+    window.addEventListener("keydown", onKey)
+    return () => {
+      root.style.overflow = previous
+      window.removeEventListener("keydown", onKey)
+    }
   }, [isOpen])
 
-  const toggleMenu = useCallback(() => setIsOpen((v) => !v), [])
-  const closeMenu  = useCallback(() => setIsOpen(false),      [])
+  const card = scrolled || isOpen
+  const morph = reduceMotion ? { duration: 0 } : isOpen ? OPEN_SPRING : CLOSE_TWEEN
 
   return (
     <>
-      {/* ── Desktop / Mobile Top Bar ──────────────────────────────── */}
+      {/* ── Backdrop ──────────────────────────────────────────────── */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            key="backdrop"
+            data-framer-motion
+            data-lenis-prevent
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            onClick={closeMenu}
+            aria-hidden="true"
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 199,
+              background: "rgba(10,14,26,0.45)",
+              backdropFilter: "blur(6px)",
+              WebkitBackdropFilter: "blur(6px)",
+            }}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* ── Bar: morphs into the open menu ────────────────────────── */}
       <motion.header
         data-framer-motion
         style={{
@@ -133,328 +140,193 @@ export function Navbar() {
           display: "flex",
           justifyContent: "center",
           pointerEvents: "none",   // let clicks pass through padding
-          paddingTop: scrolled ? "0.75rem" : "0",
+          paddingTop: card ? "0.75rem" : "0",
         }}
-        animate={{ paddingTop: scrolled ? "0.75rem" : "0" }}
-        transition={{ duration: 0.5, ease: EASE_LUXURY }}
+        animate={{ paddingTop: card ? "0.75rem" : "0" }}
+        transition={morph}
       >
         <motion.nav
           className="site-navbar"
           data-scrolled={scrolled}
+          data-open={isOpen}
           data-framer-motion
           aria-label="Main navigation"
           style={{
             display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
+            flexDirection: "column",
             pointerEvents: "auto",
+            overflow: "hidden",
             backdropFilter: "blur(20px) saturate(180%)",
             WebkitBackdropFilter: "blur(20px) saturate(180%)",
-            background: "var(--navbar-bg)",
-            borderBottom: scrolled ? "none" : "1px solid var(--border)",
-            border: scrolled ? "1px solid var(--border-sub)" : "none",
-            borderBottomColor: scrolled ? undefined : "var(--border)",
+            background: isOpen ? "var(--bg)" : "var(--navbar-bg)",
+            border: card ? "1px solid var(--border-sub)" : "none",
+            borderBottom: card ? "1px solid var(--border-sub)" : "1px solid var(--border)",
           }}
           animate={{
-            width:        scrolled ? "min(780px, calc(100vw - 3rem))" : "100%",
-            borderRadius: scrolled ? 9999 : 0,
-            paddingLeft:  scrolled ? "1.25rem" : "var(--navbar-edge-padding, 1.5rem)",
-            paddingRight: scrolled ? "1.25rem" : "var(--navbar-edge-padding, 1.5rem)",
-            paddingTop:   "0.875rem",
-            paddingBottom:"0.875rem",
-            boxShadow:    scrolled
+            width: isOpen
+              ? "min(920px, calc(100vw - 1.5rem))"
+              : scrolled ? "min(780px, calc(100vw - 3rem))" : "100%",
+            borderRadius: isOpen ? 28 : scrolled ? 36 : 0,
+            boxShadow: card
               ? "0 8px 32px rgba(0,0,0,0.18), 0 0 0 1px var(--border-sub)"
-              : "none",
+              : "0 0 0 0 rgba(0,0,0,0)",
           }}
-          transition={{ duration: 0.55, ease: EASE_LUXURY }}
+          transition={morph}
         >
-          {/* Logo */}
-          <Link href="/" onClick={closeMenu} aria-label="Ubaid Dev home" style={{ display: "inline-flex", alignItems: "center" }}>
-            <motion.span
-              data-framer-motion
-              style={{ display: "inline-flex", userSelect: "none" }}
-              whileHover={{ scale: 1.03 }}
-              transition={{ duration: 0.2, ease: EASE_LUXURY }}
-            >
-              <BrandLogo height={44} priority />
-            </motion.span>
-          </Link>
-
-          {/* Desktop links */}
-          <ul
-            style={{
-              display: "none",
-              alignItems: "center",
-              gap: "0.25rem",
-              listStyle: "none",
-              margin: 0,
-              padding: 0,
+          {/* Top row */}
+          <motion.div
+            className="navbar-row"
+            animate={{
+              paddingLeft:  card ? "1.25rem" : "var(--navbar-edge-padding, 1.5rem)",
+              paddingRight: card ? "1.25rem" : "var(--navbar-edge-padding, 1.5rem)",
             }}
-            className="desktop-nav-links"
+            transition={morph}
           >
-            {NAV_LINKS.map(({ label, href }) => (
-              <li key={href}>
-                <Link href={href} className="navbar-link">
-                  <AnimatedNavLabel label={label} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* Right side: Theme toggle + Hire CTA + Hamburger */}
-          <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
-            <ThemeToggle />
-
-            {/* Desktop CTA */}
-            <Link href="/book" className="desktop-cta" data-track="book_call_click" data-track-label="navbar">
+            <Link href="/" onClick={closeMenu} aria-label="Ubaid Dev home" style={{ display: "inline-flex", alignItems: "center" }}>
               <motion.span
                 data-framer-motion
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.35rem",
-                  padding: "0.5rem 1.1rem",
-                  borderRadius: 9999,
-                  background: "var(--accent)",
-                  color: "var(--accent-text)",
-                  fontSize: "0.875rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.01em",
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                }}
-                whileHover={{ scale: 1.04, backgroundColor: "var(--accent-hover)" }}
-                whileTap={{ scale: 0.97 }}
+                style={{ display: "inline-flex", userSelect: "none" }}
+                whileHover={{ scale: 1.03 }}
                 transition={{ duration: 0.2, ease: EASE_LUXURY }}
               >
-                Book a call
-                <ArrowUpRight size={14} strokeWidth={2.5} />
+                <BrandLogo height={44} priority />
               </motion.span>
             </Link>
 
-            {/* Mobile hamburger */}
-            <motion.button
-              data-framer-motion
-              onClick={toggleMenu}
-              aria-label={isOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isOpen}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: 40,
-                height: 40,
-                borderRadius: "var(--radius-md)",
-                background: "var(--bg-card)",
-                border: "1px solid var(--border-sub)",
-                cursor: "pointer",
-                color: "var(--fg-sub)",
-              }}
-              whileHover={{ scale: 1.05, borderColor: "var(--accent)" }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.2, ease: EASE_LUXURY }}
-              className="mobile-hamburger"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {isOpen ? (
-                  <motion.span
-                    key="x"
-                    initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
-                    animate={{ rotate: 0,   opacity: 1, scale: 1 }}
-                    exit={{    rotate:  90, opacity: 0, scale: 0.5 }}
-                    transition={{ duration: 0.25, ease: EASE_LUXURY }}
-                    style={{ display: "flex" }}
+            <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
+              <Link href="/book" className="desktop-cta" onClick={closeMenu} data-track="book_call_click" data-track-label="navbar">
+                <motion.span
+                  data-framer-motion
+                  className="navbar-cta"
+                  whileHover={{ scale: 1.04, backgroundColor: "var(--accent-hover)" }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ duration: 0.2, ease: EASE_LUXURY }}
+                >
+                  Book a call
+                  <ArrowUpRight size={14} strokeWidth={2.5} />
+                </motion.span>
+              </Link>
+
+              {/* One pill: Menu button, a hairline, then the theme toggle */}
+              <div className="navbar-menu-group">
+                <motion.button
+                  type="button"
+                  data-framer-motion
+                  onClick={toggleMenu}
+                  aria-label={isOpen ? "Close menu" : "Open menu"}
+                  aria-expanded={isOpen}
+                  aria-controls="site-menu"
+                  className="navbar-menu-button"
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.2, ease: EASE_LUXURY }}
+                >
+                  <span className="navbar-menu-word" aria-hidden="true">
+                    <span data-on={!isOpen}>Menu</span>
+                    <span data-on={isOpen}>Close</span>
+                  </span>
+                  <span className="navbar-burger" data-open={isOpen} aria-hidden="true">
+                    <span />
+                    <span />
+                  </span>
+                </motion.button>
+                <span className="navbar-menu-divider" aria-hidden="true" />
+                <ThemeToggle variant="bare" />
+              </div>
+            </div>
+          </motion.div>
+
+          {/* The menu the bar grows into */}
+          <AnimatePresence initial={false}>
+            {isOpen && (
+              <motion.div
+                key="menu"
+                id="site-menu"
+                data-framer-motion
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={reduceMotion ? { duration: 0 } : {
+                  height:  isOpen ? OPEN_SPRING : CLOSE_TWEEN,
+                  opacity: { duration: 0.25 },
+                }}
+                style={{ overflow: "hidden" }}
+              >
+                <div className="navbar-panel" data-lenis-prevent>
+                  <motion.ul
+                    className="navbar-panel-links"
+                    variants={linkListVariants}
+                    initial="closed"
+                    animate="open"
+                    exit="closed"
+                    onMouseLeave={() => setActive(0)}
                   >
-                    <X size={18} strokeWidth={2} />
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="menu"
-                    initial={{ rotate: 90, opacity: 0, scale: 0.5 }}
-                    animate={{ rotate: 0,  opacity: 1, scale: 1 }}
-                    exit={{    rotate:-90, opacity: 0, scale: 0.5 }}
-                    transition={{ duration: 0.25, ease: EASE_LUXURY }}
-                    style={{ display: "flex" }}
+                    {NAV_LINKS.map(({ label, href }, i) => (
+                      <motion.li key={href} variants={linkItemVariants}>
+                        <Link
+                          href={href}
+                          onClick={closeMenu}
+                          onMouseEnter={() => setActive(i)}
+                          onFocus={() => setActive(i)}
+                          className="navbar-menu-link"
+                          data-active={active === i}
+                        >
+                          <span className="navbar-menu-label"><AnimatedNavLabel label={label} /></span>
+                        </Link>
+                      </motion.li>
+                    ))}
+                  </motion.ul>
+
+                  {/* Preview of the link under the pointer (desktop) */}
+                  <motion.div
+                    className="navbar-preview"
+                    aria-hidden="true"
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.94 }}
+                    transition={{ duration: 0.5, delay: 0.1, ease: EASE_LUXURY }}
                   >
-                    <Menu size={18} strokeWidth={2} />
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </motion.button>
-          </div>
+                    <div className="navbar-preview-frame">
+                      <AnimatePresence initial={false}>
+                        <motion.div
+                          key={NAV_LINKS[active].href}
+                          className="navbar-preview-image"
+                          initial={{ opacity: 0, scale: 1.06 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.5, ease: EASE_LUXURY }}
+                        >
+                          <Image
+                            src={NAV_LINKS[active].image}
+                            alt=""
+                            fill
+                            sizes="(min-width: 768px) 360px, 0px"
+                            placeholder="blur"
+                            style={{ objectFit: "cover" }}
+                          />
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  </motion.div>
+
+                  {/* Mobile: the call button lives in the menu */}
+                  <motion.div
+                    className="navbar-panel-foot"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4, delay: 0.3, ease: EASE_LUXURY }}
+                  >
+                    <Link href="/book" onClick={closeMenu} className="navbar-cta" data-track="book_call_click" data-track-label="mobile_menu">
+                      Book a call
+                      <ArrowUpRight size={15} strokeWidth={2.5} />
+                    </Link>
+                  </motion.div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.nav>
       </motion.header>
-
-      {/* ── Mobile Full-Screen Overlay ────────────────────────────── */}
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            {/* Backdrop */}
-            <motion.div
-              key="backdrop"
-              data-framer-motion
-              variants={overlayVariants}
-              initial="closed"
-              animate="open"
-              exit="closed"
-              transition={{ duration: 0.35, ease: "easeInOut" }}
-              onClick={closeMenu}
-              style={{
-                position: "fixed",
-                inset: 0,
-                zIndex: 198,
-                background: "rgba(10,14,26,0.4)",
-                backdropFilter: "blur(4px)",
-                WebkitBackdropFilter: "blur(4px)",
-              }}
-            />
-
-            {/* Menu panel */}
-            <motion.div
-              key="menu"
-              data-framer-motion
-              variants={menuVariants}
-              initial="closed"
-              animate="open"
-              exit="closed"
-              // Let the panel scroll itself while smooth scrolling owns the page.
-              data-lenis-prevent
-              style={{
-                position: "fixed",
-                inset: 0,
-                zIndex: 199,
-                background: "var(--bg)",
-                display: "flex",
-                flexDirection: "column",
-                padding: "7rem 2rem 3rem",
-                overflowY: "auto",
-              }}
-            >
-              {/* Accent glow orb — decorative */}
-              <div
-                style={{
-                  position: "absolute",
-                  top: "-10%",
-                  right: "-10%",
-                  width: "40vw",
-                  height: "40vw",
-                  borderRadius: "50%",
-                  background: "var(--accent-muted)",
-                  filter: "blur(60px)",
-                  pointerEvents: "none",
-                }}
-              />
-
-              {/* Nav links */}
-              <motion.ul
-                variants={linkListVariants}
-                initial="closed"
-                animate="open"
-                exit="closed"
-                style={{
-                  listStyle: "none",
-                  padding: 0,
-                  margin: 0,
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  gap: "0.25rem",
-                }}
-              >
-                {NAV_LINKS.map(({ label, href }, i) => (
-                  <motion.li key={href} variants={linkItemVariants}>
-                    <Link
-                      href={href}
-                      onClick={closeMenu}
-                      className="navbar-menu-link"
-                      style={{ display: "block", textDecoration: "none" }}
-                    >
-                      <motion.div
-                        data-framer-motion
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          padding: "1rem 0",
-                          borderBottom: "1px solid var(--border)",
-                          color: "var(--fg)",
-                        }}
-                        whileHover={{ x: 8, color: "var(--accent-ink)" }}
-                        transition={{ duration: 0.2, ease: EASE_LUXURY }}
-                      >
-                        <span style={{
-                          fontFamily: "var(--font-display)",
-                          fontSize: "clamp(2rem, 8vw, 3.5rem)",
-                          fontWeight: 400,
-                          lineHeight: 1.1,
-                          letterSpacing: "-0.02em",
-                        }}>
-                          <AnimatedNavLabel label={label} />
-                        </span>
-                        <span style={{
-                          fontFamily: "var(--font-mono)",
-                          fontSize: "var(--type-meta-size)",
-                          color: "var(--fg-faint)",
-                          letterSpacing: "0.08em",
-                        }}>
-                          0{i + 1}
-                        </span>
-                      </motion.div>
-                    </Link>
-                  </motion.li>
-                ))}
-              </motion.ul>
-
-              {/* Bottom row: theme toggle + CTA */}
-              <motion.div
-                variants={bottomVariants}
-                initial="closed"
-                animate="open"
-                exit="closed"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  paddingTop: "2rem",
-                  gap: "1rem",
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                  <ThemeToggle />
-                  <span style={{ fontSize: "0.8125rem", color: "var(--fg-muted)" }}>
-                    Toggle theme
-                  </span>
-                </div>
-
-                <Link href="/book" onClick={closeMenu} data-track="book_call_click" data-track-label="mobile_menu">
-                  <motion.span
-                    data-framer-motion
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.4rem",
-                      padding: "0.75rem 1.5rem",
-                      borderRadius: 9999,
-                      background: "var(--accent)",
-                      color: "var(--accent-text)",
-                      fontSize: "0.9375rem",
-                      fontWeight: 600,
-                      cursor: "pointer",
-                    }}
-                    whileHover={{ scale: 1.04, backgroundColor: "var(--accent-hover)" }}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ duration: 0.2, ease: EASE_LUXURY }}
-                  >
-                    Book a call
-                    <ArrowUpRight size={15} strokeWidth={2.5} />
-                  </motion.span>
-                </Link>
-              </motion.div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
 
       {/* ── Scoped styles ─────────────────────────────────────────── */}
       <style>{`
@@ -526,16 +398,149 @@ export function Navbar() {
           transform-origin: left;
         }
 
+        .navbar-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding-top: 0.875rem;
+          padding-bottom: 0.875rem;
+        }
+
+        .navbar-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          padding: 0.5rem 1.1rem;
+          border-radius: 9999px;
+          background: var(--accent);
+          color: var(--accent-text);
+          font-size: 0.875rem;
+          font-weight: 600;
+          letter-spacing: 0.01em;
+          white-space: nowrap;
+          text-decoration: none;
+          cursor: pointer;
+        }
+
+        /* Menu button: word rolls between Menu and Close, two bars turn into an X. */
+        .navbar-menu-group {
+          display: inline-flex;
+          align-items: center;
+          height: 42px;
+          padding-right: 3px;
+          border-radius: 9999px;
+          background: var(--bg-card);
+          border: 1px solid var(--border-sub);
+          transition: border-color 300ms ease;
+        }
+        .navbar-menu-group:hover { border-color: var(--accent); }
+        .navbar-menu-divider {
+          flex: none;
+          width: 1px;
+          height: 18px;
+          margin-right: 1px;
+          background: var(--border);
+        }
+
+        .navbar-menu-button {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.6rem;
+          height: 40px;
+          padding: 0 0.8rem 0 1rem;
+          border-radius: 9999px;
+          background: none;
+          border: 0;
+          color: var(--fg);
+          font: 500 0.875rem/1 var(--font-body);
+          cursor: pointer;
+        }
+        .navbar-menu-button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+
+        .navbar-menu-word {
+          position: relative;
+          display: inline-grid;
+          height: 1em;
+          overflow: hidden;
+        }
+        .navbar-menu-word > span {
+          grid-area: 1 / 1;
+          transition: transform 500ms cubic-bezier(0.22, 0.68, 0.2, 1), opacity 300ms ease;
+        }
+        .navbar-menu-word > span[data-on="false"] { transform: translateY(110%); opacity: 0; }
+        .navbar-menu-word > span[data-on="false"]:first-child { transform: translateY(-110%); }
+
+        .navbar-burger {
+          position: relative;
+          width: 16px;
+          height: 10px;
+        }
+        .navbar-burger > span {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 1.5px;
+          border-radius: 2px;
+          background: currentColor;
+          transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1), top 300ms ease;
+        }
+        .navbar-burger > span:first-child { top: 1px; }
+        .navbar-burger > span:last-child { top: 7.5px; }
+        .navbar-burger[data-open="true"] > span:first-child { top: 4.25px; transform: rotate(45deg); }
+        .navbar-burger[data-open="true"] > span:last-child { top: 4.25px; transform: rotate(-45deg); }
+
+        /* The open menu */
+        .navbar-panel {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+          max-height: calc(100dvh - 6.5rem);
+          overflow-y: auto;
+          padding: 0.5rem 1.25rem 1.25rem;
+        }
+        .navbar-panel-links {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
+        .navbar-menu-link {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          padding: 0.7rem 0;
+          border-bottom: 1px solid var(--border);
+          color: var(--fg);
+          text-decoration: none;
+        }
+        .navbar-menu-label {
+          font-family: var(--font-display);
+          font-size: clamp(1.75rem, 6vw, 2.5rem);
+          font-weight: 500;
+          line-height: 1.1;
+          letter-spacing: -0.02em;
+        }
         .navbar-menu-link .navbar-link-label {
           height: 1.1em;
           line-height: 1.1;
         }
-
         .navbar-menu-link::after {
           left: 0;
           right: 0;
-          bottom: 0;
+          bottom: -1px;
         }
+
+        .navbar-preview { display: none; }
+        .navbar-preview-frame {
+          position: relative;
+          aspect-ratio: 4 / 3;
+          border-radius: 18px;
+          overflow: hidden;
+          background: var(--bg-card);
+        }
+        .navbar-preview-image { position: absolute; inset: 0; }
+
+        .navbar-panel-foot { display: flex; }
+        .navbar-panel-foot .navbar-cta { padding: 0.75rem 1.5rem; font-size: 0.9375rem; }
 
         .navbar-link:focus-visible,
         .navbar-menu-link:focus-visible {
@@ -546,7 +551,9 @@ export function Navbar() {
         @media (prefers-reduced-motion: reduce) {
           .navbar-link-label > span,
           .navbar-link::after,
-          .navbar-menu-link::after {
+          .navbar-menu-link::after,
+          .navbar-menu-word > span,
+          .navbar-burger > span {
             transition: none;
           }
           .navbar-link:is(:hover, :focus-visible) .navbar-link-label > span,
@@ -555,33 +562,29 @@ export function Navbar() {
           }
         }
 
-        /* Show desktop links on md+ */
         @media (min-width: 768px) {
           .site-navbar {
             --navbar-edge-padding: clamp(1.5rem, 5vw, 5rem);
             max-width: 1600px;
           }
-          .site-navbar[data-scrolled="false"] {
+          .site-navbar[data-scrolled="false"][data-open="false"] {
             background: transparent !important;
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
           }
-          .desktop-nav-links {
-            display: flex !important;
+          .navbar-panel {
+            grid-template-columns: 1.15fr 1fr;
+            gap: 2.5rem;
+            padding: 0.75rem 1.25rem 1.5rem 1.5rem;
           }
-          .mobile-hamburger {
-            display: none !important;
-          }
+          .navbar-preview { display: block; }
+          .navbar-panel-foot { display: none; }
         }
 
-        /* Hide desktop CTA on mobile (only in navbar — it's in menu too) */
-        .desktop-cta {
-          display: none;
-        }
+        /* The call button sits in the bar from tablet up, in the menu below. */
+        .desktop-cta { display: none; }
         @media (min-width: 768px) {
-          .desktop-cta {
-            display: inline-flex;
-          }
+          .desktop-cta { display: inline-flex; }
         }
       `}</style>
     </>

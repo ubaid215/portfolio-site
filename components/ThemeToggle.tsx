@@ -10,11 +10,17 @@ import { useTheme } from "next-themes"
 import { useSyncExternalStore } from "react"
 import { motion, AnimatePresence } from "motion/react"
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  /** "bare": no box of its own, for use inside another control such as the menu pill. */
+  variant?: "boxed" | "bare"
+}
+
+export function ThemeToggle({ variant = "boxed" }: ThemeToggleProps) {
   const { theme, setTheme } = useTheme()
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false)
 
-  if (!mounted) return <div style={{ width: 40, height: 40 }} />
+  const size = variant === "bare" ? 34 : 40
+  if (!mounted) return <div style={{ width: size, height: size, flexShrink: 0 }} />
 
   const isDark = theme === "dark"
 
@@ -23,12 +29,13 @@ export function ThemeToggle() {
       data-framer-motion
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className={variant === "bare" ? "theme-toggle-bare" : undefined}
       style={{
-        width: 40,
-        height: 40,
-        borderRadius: "var(--radius-md)",
-        background: "var(--bg-card)",
-        border: "1px solid var(--border-sub)",
+        width: size,
+        height: size,
+        borderRadius: variant === "bare" ? 9999 : "var(--radius-md)",
+        background: variant === "bare" ? "transparent" : "var(--bg-card)",
+        border: variant === "bare" ? "1px solid transparent" : "1px solid var(--border-sub)",
         cursor: "pointer",
         display: "flex",
         alignItems: "center",
