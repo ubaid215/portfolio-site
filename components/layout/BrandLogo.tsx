@@ -1,31 +1,32 @@
-import Image from "next/image"
+import { LogoMark } from "./LogoMark"
 
 /**
  * Stacked "UD" mark + "Ubaid Dev" wordmark.
- * Both theme variants render; CSS in globals.css shows the one that
- * matches [data-theme], so there is no flash before hydration.
+ * The mark is SVG and the wordmark is live Space Grotesk text; both colour from
+ * the theme variables, so there is no flash before hydration. The box keeps the
+ * previous PNG's 640:374 footprint, so swapping it in causes no layout shift.
  */
-export function BrandLogo({ height, priority = false }: { height: number; priority?: boolean }) {
+export function BrandLogo({ height }: { height: number; priority?: boolean }) {
   const width = Math.round((height * 640) / 374)
   return (
-    <span className="brand-logo" style={{ height, width }}>
-      <Image
-        src="/logos/ubaid-dev-logo-light.png"
-        alt="Ubaid Dev"
-        width={width}
-        height={height}
-        priority={priority}
-        className="brand-logo-light"
-      />
-      <Image
-        src="/logos/ubaid-dev-logo-dark.png"
-        alt=""
-        aria-hidden
-        width={width}
-        height={height}
-        priority={priority}
-        className="brand-logo-dark"
-      />
+    <span className="brand-logo" style={{ height, width }} role="img" aria-label="Ubaid Dev">
+      <LogoMark size="64%" />
+      <svg className="brand-logo-word" viewBox="0 0 630 76" aria-hidden focusable="false">
+        <text
+          x="315"
+          y="73"
+          textAnchor="middle"
+          textLength="626"
+          lengthAdjust="spacingAndGlyphs"
+          fontFamily="var(--font-display)"
+          fontSize="100"
+          fontWeight="700"
+          letterSpacing="-2"
+        >
+          <tspan fill="var(--fg)">Ubaid</tspan>
+          <tspan fill="var(--accent)"> Dev</tspan>
+        </text>
+      </svg>
     </span>
   )
 }

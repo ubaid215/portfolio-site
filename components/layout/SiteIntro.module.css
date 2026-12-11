@@ -1,5 +1,6 @@
 /* Skipped by the gate in app/layout.tsx before the first paint. */
-:global(html[data-site-intro="done"]) .intro { display: none; }
+:global(html[data-site-intro="done"]) .intro,
+:global(html[data-site-intro="done"]) .screen { display: none; }
 
 .intro {
   position: fixed;
@@ -175,6 +176,143 @@
   }
 }
 
+/* ── Signature and minimal screens (motion/react drives the timeline) ── */
+
+.screen {
+  position: fixed;
+  z-index: 500;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-abyss);
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  /* Failsafe: if the script never runs, the screen still leaves. */
+  animation: screenFailsafe 1ms linear 4200ms forwards;
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.corners,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.corners span { color: rgba(248, 247, 244, 0.56); }
+.corners span:first-child { color: var(--color-parchment); }
+
+.lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 3vh, 2rem);
+}
+
+.mask { overflow: hidden; padding-bottom: 0.08em; }
+
+.wordmark {
+  margin: 0;
+  color: var(--color-parchment);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.wordmark span { color: var(--color-accent); }
+
+.tagline {
+  margin: -0.5rem 0 0;
+  color: rgba(248, 247, 244, 0.72);
+  font-size: clamp(0.95rem, 1.6vw, 1.125rem);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.footer { align-items: flex-end; }
+
+.counter {
+  min-width: 4ch;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  text-align: right;
+}
+
+.percent { color: var(--color-accent); }
+
+.progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.signature .skip { font-size: 0.8125rem; color: rgba(248, 247, 244, 0.72); }
+
+.minimal {
+  display: grid;
+  place-items: center;
+}
+
+.minimalLockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.minimalTrack {
+  display: block;
+  width: clamp(6rem, 12vw, 8.5rem);
+  height: 1px;
+  background: rgba(248, 247, 244, 0.12);
+}
+
+.minimalLine {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left center;
+}
+
+.minimalSkip {
+  position: absolute;
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(1.25rem, 3vw, 2.5rem);
+  margin: 0;
+  font-size: 0.8125rem;
+  color: rgba(248, 247, 244, 0.56);
+}
+
+@keyframes screenFailsafe {
+  to { visibility: hidden; opacity: 0; }
+}
+
+@media (max-width: 700px) {
+  .corners span + span { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .intro { display: none; }
+  .intro,
+  .screen { display: none; }
 }

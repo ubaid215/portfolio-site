@@ -1173,8 +1173,19 @@ html {
    ============================================================ */
 
 /* Brand logo — swap light/dark variant with the theme */
-.brand-logo { display: inline-block; position: relative; line-height: 0; }
-.brand-logo img { display: block; width: 100%; height: 100%; }
-.brand-logo-dark { display: none !important; }
-[data-theme="dark"] .brand-logo-light { display: none !important; }
-[data-theme="dark"] .brand-logo-dark { display: block !important; }
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 0;
+}
+.brand-logo-word { display: block; width: 100%; height: 22%; overflow: visible; }
+
+/* Logo hover: the growth arrow nudges up and to the right (SVG user units). */
+.logo-mark-arrow { transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+:where(a:hover, a:focus-visible) .logo-mark-arrow { transform: translate(34px, -34px); }
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark-arrow { transition: none; }
+  :where(a:hover, a:focus-visible) .logo-mark-arrow { transform: none; }
+}
