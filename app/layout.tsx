@@ -26,9 +26,9 @@ import { Analytics } from "@/components/analytics/Analytics"
 import { SITE_NAME, SITE_URL, siteSchema } from "@/lib/seo"
 import "./globals.css"
 
-// The intro curtain plays once per visit, and only on the homepage. A visitor
+// The intro curtain plays on every homepage load, refreshes included. A visitor
 // arriving from search on a service page or guide sees the content at once.
-const INTRO_GATE = `try{if(location.pathname!=="/"||sessionStorage.getItem("site-intro-seen"))document.documentElement.dataset.siteIntro="done"}catch(e){}`
+const INTRO_GATE = `try{if(location.pathname!=="/")document.documentElement.dataset.siteIntro="done"}catch(e){}`
 
 // Space Grotesk — display font for headings and the wordmark
 const spaceGrotesk = Space_Grotesk({

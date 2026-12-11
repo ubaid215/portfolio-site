@@ -22,10 +22,9 @@ export function SiteIntro() {
   return <PortraitIntro />
 }
 
-/** Marks the intro done for this visit: the page content starts its entrance. */
+/** Marks the intro done for this page load: the page content starts its entrance. */
 function markDone() {
   document.documentElement.dataset.siteIntro = "done"
-  try { sessionStorage.setItem("site-intro-seen", "1") } catch {}
 }
 
 /**
