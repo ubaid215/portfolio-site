@@ -1,4 +1,4 @@
-.section { padding: var(--section-pad-block) var(--section-pad-inline); background: var(--bg-sub); border-top: 1px solid var(--border); overflow: clip; scroll-margin-top: 6rem; }
+.section { padding: var(--section-pad-block) var(--section-pad-inline); background: var(--bg); border-top: 1px solid var(--border); overflow: clip; scroll-margin-top: 6rem; }
 .layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(3rem, 7vw, 7rem); max-width: 1400px; margin-inline: auto; }
 .visual { position: sticky; top: 8rem; }
 .photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-xl); background: var(--bg-card); }

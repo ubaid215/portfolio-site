@@ -8,9 +8,9 @@ import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
 import styles from "./About.module.css"
 
 const VALUES = [
-  { title: "One person, from idea to launch", desc: "Work directly with me on the decisions, design, and development that bring your project to life." },
-  { title: "Your priorities come first", desc: "A clear scope puts time and budget into the features that matter most to your business." },
-  { title: "Progress you can see", desc: "Working demos and clear updates give your team a voice throughout the build." },
+  { title: "You talk to the person who builds it", desc: "No account managers and no hand-offs. The person who answers your message is the one who fixes it." },
+  { title: "Plain language, no jargon", desc: "You hear what changed and what it means for your business, not which framework I used." },
+  { title: "It keeps working after launch", desc: "I stay on to fix, adjust and improve the system as your business changes." },
 ]
 
 export function About() {
@@ -47,15 +47,14 @@ export function About() {
             <div className={styles.image} data-about-image>
               <Image src="/images/professional-img.png" alt="Muhammad Ubaidullah" fill sizes="(max-width: 800px) 90vw, 40vw" />
             </div>
-            <div className={styles.caption}><span>Problem Solver.</span><span>Invested in your next move.</span></div>
           </div>
           <div className={styles.location}><span>Faisalabad, Pakistan</span><span>Working worldwide</span></div>
         </div>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>The person behind the work</p>
-          <h2 id="about-heading" className={styles.heading}>Your goals shape<br />what I build.</h2>
-          <p className={styles.lead}>Hi, I&apos;m <strong>Muhammad Ubaidullah</strong>. I help founders and teams turn their next big idea into a website, a digital product, or a practical AI solution.</p>
-          <p className={styles.description}>From online stores to restaurant systems, every project starts with the same question: what would make this better for the people using it?</p>
+          <p className={styles.eyebrow}>Who builds it</p>
+          <h2 id="about-heading" className={styles.heading} data-split>One developer.<br />The whole system.</h2>
+          <p className={styles.lead} data-reveal>Hi, I&apos;m <strong>Muhammad Ubaidullah</strong>. I build the website, the booking flow, the automations and the dashboard myself, so nothing gets lost between people.</p>
+          <p className={styles.description}>Before I build anything, I ask the same question: where does this business lose customers today, and what is the simplest fix?</p>
           <div className={styles.values} data-about-values>
             {VALUES.map((value) => (
               <div className={styles.value} key={value.title} data-about-value>

@@ -1,0 +1,100 @@
+/* Additions to Landing.module.css for the niche pages. */
+
+.anchor { scroll-margin-top: 5rem; }
+
+/* No 01/02 counters: the step titles already read in order. */
+.plain li::before { content: none; }
+
+/* Doubled class so it outranks the single-column rule in Landing.module.css. */
+@media (min-width: 640px) { .four.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .four.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* The five parts of the system read as one connected line. */
+.system {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.system li {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-bright);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.system h3 {
+  margin: 1rem 0 0.5rem;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: var(--type-card-size);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.system p { margin: 0; color: var(--fg-muted); font-size: 0.9375rem; line-height: 1.6; }
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.side {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.side h3 {
+  margin: 0 0 1.25rem;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.side ul { display: grid; gap: 0.85rem; margin: 0; padding: 0; list-style: none; }
+
+.side li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: var(--fg-sub);
+  line-height: 1.5;
+}
+
+.side li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 0.65rem;
+  height: 2px;
+  background: var(--fg-muted);
+}
+
+.mine {
+  border-color: rgba(14, 124, 97, 0.28);
+  background: var(--accent-tint);
+}
+.mine h3 { color: var(--accent-deep); }
+.mine li { color: var(--fg-sub); }
+.mine li::before { background: var(--accent); }
+
+
+@media (max-width: 1100px) {
+  .system { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Five parts in two columns: let the last one take the full row. */
+  .system li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 800px) { .split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .system { grid-template-columns: minmax(0, 1fr); } }

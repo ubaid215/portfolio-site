@@ -81,8 +81,8 @@ export function Testimonials() {
   return (
     <section id="testimonials" className={styles.section} aria-labelledby="testimonials-title">
       <div className={styles.header}>
-        <h2 id="testimonials-title" className={styles.heading}>The stories<br />behind the work.</h2>
-        <p className={styles.introduction}>Different businesses. Shared ambition. A closer look at the experience around the build.</p>
+        <h2 id="testimonials-title" className={styles.heading} data-split>What changed<br />for them.</h2>
+        <p className={styles.introduction} data-reveal>What each business was dealing with, and what the system does for them now.</p>
       </div>
 
       <div className={styles.line}>

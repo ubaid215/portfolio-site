@@ -14,7 +14,6 @@ import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, useReducedMotion } from "motion/react"
 
-import { ThemeToggle } from "@/components/ThemeToggle"
 import { BrandLogo } from "@/components/layout/BrandLogo"
 import workImage from "../../public/images/projects/ecommerce-cover.png"
 import aboutImage from "../../public/images/about/quiet-studio.webp"
@@ -137,7 +136,7 @@ export function Navbar() {
               position: "fixed",
               inset: 0,
               zIndex: 199,
-              background: "rgba(10,14,26,0.45)",
+              background: "rgba(21,21,20,0.32)",
               backdropFilter: "blur(6px)",
               WebkitBackdropFilter: "blur(6px)",
             }}
@@ -179,9 +178,9 @@ export function Navbar() {
             flexDirection: "column",
             pointerEvents: "auto",
             overflow: "hidden",
-            backdropFilter: "blur(20px) saturate(180%)",
-            WebkitBackdropFilter: "blur(20px) saturate(180%)",
-            background: isOpen ? "var(--bg)" : "var(--navbar-bg)",
+            backdropFilter: "blur(24px) saturate(180%)",
+            WebkitBackdropFilter: "blur(24px) saturate(180%)",
+            backgroundColor: isOpen ? "var(--bg)" : "var(--navbar-bg)",
             border: card ? "1px solid var(--border-sub)" : "none",
             borderBottom: card ? "1px solid var(--border-sub)" : "1px solid var(--border)",
           }}
@@ -191,8 +190,8 @@ export function Navbar() {
               : scrolled ? "min(780px, calc(100vw - 3rem))" : "100%",
             borderRadius: isOpen ? 28 : scrolled ? 36 : 0,
             boxShadow: card
-              ? "0 8px 32px rgba(0,0,0,0.18), 0 0 0 1px var(--border-sub)"
-              : "0 0 0 0 rgba(0,0,0,0)",
+              ? "0 16px 40px -10px rgba(21,21,20,0.16), 0 0 0 1px var(--border-sub)"
+              : "0 0 0 0 rgba(21,21,20,0), 0 0 0 0 rgba(21,21,20,0)",
           }}
           transition={morph}
         >
@@ -221,7 +220,7 @@ export function Navbar() {
                 <motion.span
                   data-framer-motion
                   className="navbar-cta"
-                  whileHover={{ scale: 1.04, backgroundColor: "var(--accent-hover)" }}
+                  whileHover={{ scale: 1.04, backgroundColor: "var(--action-hover)" }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ duration: 0.2, ease: EASE_LUXURY }}
                 >
@@ -229,7 +228,7 @@ export function Navbar() {
                 </motion.span>
               </Link>
 
-              {/* One pill: Menu button, a hairline, then the theme toggle */}
+              {/* One pill: the Menu button */}
               <div className="navbar-menu-group">
                 <motion.button
                   type="button"
@@ -251,8 +250,6 @@ export function Navbar() {
                     <span />
                   </span>
                 </motion.button>
-                <span className="navbar-menu-divider" aria-hidden="true" />
-                <ThemeToggle variant="bare" />
               </div>
             </div>
           </motion.div>
@@ -433,8 +430,8 @@ export function Navbar() {
           gap: 0.35rem;
           padding: 0.5rem 1.1rem;
           border-radius: 9999px;
-          background: var(--accent);
-          color: var(--accent-text);
+          background: var(--action);
+          color: var(--action-text);
           font-size: 0.875rem;
           font-weight: 600;
           letter-spacing: 0.01em;
@@ -450,7 +447,7 @@ export function Navbar() {
           height: 42px;
           padding-right: 3px;
           border-radius: 9999px;
-          background: var(--bg-card);
+          background: var(--navbar-control-bg);
           border: 1px solid var(--border-sub);
           transition: border-color 300ms ease;
         }
@@ -588,11 +585,6 @@ export function Navbar() {
             --navbar-edge-padding: clamp(1.5rem, 5vw, 5rem);
             max-width: 1600px;
           }
-          .site-navbar[data-scrolled="false"][data-open="false"] {
-            background: transparent !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-          }
           .navbar-panel {
             grid-template-columns: 1.15fr 1fr;
             gap: 2.5rem;
@@ -600,6 +592,24 @@ export function Navbar() {
           }
           .navbar-preview { display: block; }
           .navbar-panel-foot { display: none; }
+        }
+
+        /* At the top of the page the bar is clear glass: no fill, blur or rule. */
+        .site-navbar[data-scrolled="false"][data-open="false"] {
+          background: transparent !important;
+          border-color: transparent !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+        }
+
+        /* Once scrolled it becomes a frosted pill with a soft top highlight. */
+        .site-navbar[data-scrolled="true"][data-open="false"] {
+          background-image: linear-gradient(180deg, var(--navbar-sheen), transparent 60%);
+        }
+
+        /* Browsers without backdrop blur get a more opaque fill so text stays readable. */
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+          .site-navbar { --navbar-bg: var(--navbar-bg-solid); }
         }
 
         /* The call button sits in the bar from tablet up, in the menu below. */

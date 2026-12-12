@@ -42,7 +42,35 @@ export interface PageSeo {
  * service + outcome language a buyer actually types when they are ready to hire,
  * and the vertical language the work can honestly support.
  */
-export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact" | "restaurants" | "guides" | "book" | "privacy", PageSeo> = {
+export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact" | "restaurants" | "clinics" | "homeServices" | "guides" | "book" | "privacy", PageSeo> = {
+  clinics: {
+    title: "Patient Enquiry & Booking System for Clinics | Reminders, Reviews, WhatsApp",
+    description:
+      "Stop losing patients to missed calls, slow replies and no-shows. One system that answers, books, reminds and asks for reviews, set up and run for dental, aesthetic and physio clinics.",
+    path: "/clinics",
+    keywords: [
+      "clinic booking system",
+      "dental appointment reminders",
+      "reduce patient no-shows",
+      "missed call text back for clinics",
+      "WhatsApp appointment reminders",
+      "local SEO for clinics",
+    ],
+  },
+  homeServices: {
+    title: "Missed-Call Text Back & Quote Follow-Up for Roofing, HVAC and Plumbing",
+    description:
+      "Answer every call and win more quotes. Missed-call text back, quote capture, automatic follow-ups and review requests, set up and run for home-service businesses.",
+    path: "/home-services",
+    keywords: [
+      "missed call text back",
+      "roofing lead follow up",
+      "HVAC booking system",
+      "plumbing quote follow up",
+      "local SEO for contractors",
+      "home service business automation",
+    ],
+  },
   restaurants: {
     title: "Custom Restaurant POS & Kitchen Display System | Fixed Price",
     description:
@@ -83,11 +111,17 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     keywords: [],
   },
   home: {
-    title: "Full Stack Developer: Websites, Dashboards & AI Automation",
+    title: "Enquiry & Booking Systems for Clinics and Home-Service Businesses",
     description:
-      "Independent full stack developer building business websites, custom dashboards, technical SEO and AI automation that connects the tools you already use.",
+      "Stop losing enquiries to missed calls, slow replies and no-shows. I build and run one system that answers, books, reminds and follows up for clinics, roofing, HVAC and plumbing businesses.",
     path: "/",
     keywords: [
+      "clinic booking system",
+      "missed call text back",
+      "dental appointment reminders",
+      "roofing lead follow up",
+      "HVAC booking system",
+      "local SEO for clinics",
       "full stack developer",
       "freelance web developer",
       "website development for small business",
@@ -766,6 +800,35 @@ export function servicePageSchema(page: {
         { name: page.name, path },
       ]),
       faqSchema(path, page.faqs),
+    ],
+  }
+}
+
+export function nichePageSchema(
+  seo: PageSeo,
+  label: string,
+  audience: string,
+  faqs: readonly { question: string; answer: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${SITE_URL}${seo.path}`,
+        name: seo.title,
+        serviceType: "Enquiry, booking and follow-up system",
+        description: seo.description,
+        url: absoluteUrl(seo.path),
+        provider: { "@id": PERSON_ID },
+        areaServed: "Worldwide",
+        audience: { "@type": "BusinessAudience", audienceType: audience },
+      },
+      breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: label, path: seo.path },
+      ]),
+      faqSchema(seo.path, faqs),
     ],
   }
 }

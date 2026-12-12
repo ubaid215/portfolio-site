@@ -9,8 +9,8 @@
 .heroLine > span { display: block; }
 .heroLead { margin: 1.65rem 0 0; max-width: 39ch; color: var(--fg-sub); font-size: clamp(1rem,1.5vw,1.15rem); line-height: 1.75; }
 .heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
-.primaryAction { display: inline-flex; justify-content: center; align-items: center; gap: 1rem; min-height: var(--cta-min-height); padding: var(--cta-padding); border-radius: var(--radius-full); color: var(--accent-text); background: var(--accent); font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color 500ms ease, transform 600ms var(--about-ease); }
-.primaryAction:hover { background: var(--accent-hover); }
+.primaryAction { display: inline-flex; justify-content: center; align-items: center; gap: 1rem; min-height: var(--cta-min-height); padding: var(--cta-padding); border-radius: var(--radius-full); color: var(--action-text); background: var(--action); font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color 500ms ease, transform 600ms var(--about-ease); }
+.primaryAction:hover { background: var(--action-hover); }
 .primaryAction svg { transition: transform 850ms var(--about-ease); }
 .primaryAction:is(:hover,:focus-visible) svg { transform: rotate(45deg); }
 .primaryAction:active { transform: scale(0.97); }
@@ -58,7 +58,7 @@
 .scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,rgba(5,9,15,0.72),rgba(5,9,15,0.44)); }
 .sceneInner { padding-block: clamp(5rem,10vw,10rem); }
 .sceneNote { margin: 0 0 2.75rem; font-size: 0.875rem; color: rgba(248,247,244,0.8); }
-.sceneHeading { margin: 0; max-width: 22ch; font-family: var(--font-display); font-size: clamp(2.5rem,6.4vw,6.4rem); font-weight: 500; letter-spacing: -0.055em; line-height: 1.05; }
+.sceneHeading { margin: 0; color: var(--color-parchment); max-width: 22ch; font-family: var(--font-display); font-size: clamp(2.5rem,6.4vw,6.4rem); font-weight: 500; letter-spacing: -0.055em; line-height: 1.05; }
 .headingLine { display: block; overflow: clip; padding-block: 0.07em; }
 .headingLine > span { display: block; }
 .sceneCopy { max-width: 45ch; margin: 2rem 0 0; font-size: 1.0625rem; line-height: 1.75; color: rgba(248,247,244,0.9); }
@@ -81,7 +81,7 @@
 .proofRow:hover .proofImageDepth img { transform: scale(1.035); }
 .experienceFooter { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .experienceFooter > p { margin: 0; color: var(--fg-muted); font-size: 0.8125rem; }
-.capabilitiesBand { background: var(--bg-sub); padding-block: clamp(4rem,7vw,7rem); }
+.capabilitiesBand { background: var(--bg); border-top: 1px solid var(--border); padding-block: clamp(4rem,7vw,7rem); }
 .capabilityHeader { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; margin-bottom: 3.25rem; }
 .capabilityList { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3rem; }
 .capability { padding-top: 1.5rem; border-top: 1px solid var(--border-strong); }

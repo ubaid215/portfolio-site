@@ -2,7 +2,91 @@
 
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { SplitText } from "gsap/SplitText"
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger, SplitText)
 
-export { gsap, ScrollTrigger }
+export { gsap, ScrollTrigger, SplitText }
+
+export const MOTION_OK = "(prefers-reduced-motion: no-preference)"
+
+/** Runs `start` once the site intro has handed over (or straight away when it was skipped). */
+export function whenIntroDone(start: () => void): () => void {
+  const root = document.documentElement
+  if (root.dataset.siteIntro !== "playing") {
+    start()
+    return () => {}
+  }
+  let fired = false
+  const fire = () => {
+    if (fired) return
+    fired = true
+    observer.disconnect()
+    window.clearTimeout(fallback)
+    start()
+  }
+  const observer = new MutationObserver(() => { if (root.dataset.siteIntro !== "playing") fire() })
+  observer.observe(root, { attributes: true, attributeFilter: ["data-site-intro"] })
+  const fallback = window.setTimeout(fire, 3600)
+  return () => { observer.disconnect(); window.clearTimeout(fallback) }
+}
+
+/**
+ * Shared scroll motion for any page:
+ * - [data-split]  headings rise line by line from a mask as they enter.
+ * - [data-reveal] blocks fade up; siblings inside [data-reveal-group] stagger.
+ * - [data-scroll-words] text lights up word by word as it is scrolled through.
+ * Call inside gsap.matchMedia(MOTION_OK) so reduced-motion users get static text.
+ */
+export function setupReveals(root: HTMLElement) {
+  const splits: SplitText[] = []
+
+  root.querySelectorAll<HTMLElement>("[data-split]").forEach((element) => {
+    splits.push(SplitText.create(element, {
+      type: "lines",
+      mask: "lines",
+      autoSplit: true,
+      linesClass: "split-line",
+      onSplit: (self) => gsap.from(self.lines, {
+        yPercent: 110,
+        duration: 1.1,
+        ease: "expo.out",
+        stagger: 0.08,
+        scrollTrigger: { trigger: element, start: "top 88%", once: true },
+      }),
+    }))
+  })
+
+  root.querySelectorAll<HTMLElement>("[data-scroll-words]").forEach((element) => {
+    splits.push(SplitText.create(element, {
+      type: "words",
+      autoSplit: true,
+      onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.16 }, {
+        opacity: 1,
+        ease: "none",
+        stagger: 0.1,
+        scrollTrigger: { trigger: element, start: "top 80%", end: "bottom 45%", scrub: true },
+      }),
+    }))
+  })
+
+  const singles = gsap.utils.toArray<HTMLElement>("[data-reveal]", root)
+    .filter((element) => !element.closest("[data-reveal-group]"))
+  singles.forEach((element) => {
+    gsap.from(element, {
+      y: 40, autoAlpha: 0, duration: 1, ease: "power3.out",
+      scrollTrigger: { trigger: element, start: "top 90%", once: true },
+    })
+  })
+
+  root.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => {
+    const items = group.querySelectorAll<HTMLElement>("[data-reveal]")
+    if (!items.length) return
+    gsap.from(items, {
+      y: 48, autoAlpha: 0, duration: 1, ease: "power3.out", stagger: 0.09,
+      scrollTrigger: { trigger: group, start: "top 85%", once: true },
+    })
+  })
+
+  return () => splits.forEach((split) => split.revert())
+}

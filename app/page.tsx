@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import { Hero }        from "@/components/home/Hero"
-import { Services }    from "@/components/home/Services"
+import { Leaks }       from "@/components/home/Leaks"
+import { System }      from "@/components/home/System"
+import { Audience }    from "@/components/home/Audience"
 import { FeaturedWork } from "@/components/home/FeaturedWork"
 import { About }        from "@/components/home/About"
-import { Skills }       from "@/components/home/Skills"
 import { Testimonials } from "@/components/home/Testimonials"
 import { ContactCTA }   from "@/components/home/ContactCTA"
 import { HomeMotion } from "@/components/home/HomeMotion"
@@ -17,11 +18,12 @@ export default function HomePage() {
     <HomeMotion>
       <JsonLd data={homePageSchema} />
       <Hero />
+      <Leaks />
+      <System />
+      <Audience />
       <FeaturedWork />
-      <About />
-      <Services />
-      <Skills />
       <Testimonials />
+      <About />
       <ContactCTA />
     </HomeMotion>
   )

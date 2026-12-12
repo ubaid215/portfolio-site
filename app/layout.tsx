@@ -4,11 +4,10 @@
  * Root layout — wires together:
  * - Geist fonts (built into Next.js)
  * - Space Grotesk via next/font/google
- * - ThemeProvider (next-themes)
  * - globals.css design system
  * - SmoothScroll (Lenis, driven by the GSAP ticker)
  * - Navbar & Footer (persistent across all pages)
- * - suppressHydrationWarning (required for next-themes)
+ * - One light theme only: off-white paper, ink text, jade accent
  * - GA4 (only when NEXT_PUBLIC_GA_ID is set)
  */
 
@@ -16,7 +15,6 @@ import type { Metadata, Viewport } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { Space_Grotesk } from "next/font/google"
-import { ThemeProvider } from "@/components/ThemeProvider"
 import { Navbar } from "@/components/layout/Navbar"
 import { SmoothScroll } from "@/components/layout/SmoothScroll"
 import { Footer } from "@/components/layout/Footer"
@@ -26,9 +24,8 @@ import { Analytics } from "@/components/analytics/Analytics"
 import { SITE_NAME, SITE_URL, siteSchema } from "@/lib/seo"
 import "./globals.css"
 
-// The intro curtain plays on every homepage load, refreshes included. A visitor
-// arriving from search on a service page or guide sees the content at once.
-const INTRO_GATE = `try{if(location.pathname!=="/")document.documentElement.dataset.siteIntro="done"}catch(e){}`
+// The intro curtain plays on every full page load, on every page, refreshes
+// included. Moving between pages inside the site does not replay it.
 
 // Space Grotesk — display font for headings and the wordmark
 const spaceGrotesk = Space_Grotesk({
@@ -101,11 +98,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8F7F4" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A0E1A" },
-  ],
+  colorScheme: "light",
+  themeColor: "#F8F8F6",
 }
 
 interface RootLayoutProps {
@@ -114,9 +108,7 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    // suppressHydrationWarning is REQUIRED for next-themes
-    // It prevents the hydration mismatch warning from the
-    // data-theme attribute being set by the browser before React hydrates.
+    // suppressHydrationWarning: SiteIntro sets data-site-intro on the client.
     <html
       lang="en"
       data-site-intro="playing"
@@ -124,18 +116,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} ${spaceGrotesk.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
-      </head>
       <body className="flex min-h-screen flex-col">
         <JsonLd data={siteSchema} />
-        <ThemeProvider>
-          <SmoothScroll />
-          <SiteIntro />
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </ThemeProvider>
+        <SmoothScroll />
+        <SiteIntro />
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
         <Analytics />
       </body>
     </html>

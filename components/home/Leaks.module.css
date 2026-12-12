@@ -1,0 +1,182 @@
+.section {
+  padding-block: var(--section-pad-block);
+  overflow: hidden;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 6rem;
+}
+
+.container {
+  width: min(100%, 1600px);
+  margin-inline: auto;
+  padding-inline: var(--section-pad-inline);
+}
+
+.eyebrow {
+  margin: 0 0 1.5rem;
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.statement {
+  max-width: 22ch;
+  margin: 0;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.6vw, 6rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+/* Horizontal track. Without the pin (touch, small screens, reduced
+   motion) it is a native swipe strip with snap points. */
+.pin { margin-top: clamp(3rem, 6vw, 5rem); }
+
+.viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.viewport::-webkit-scrollbar { display: none; }
+
+.viewport[data-pinned] { overflow: visible; scroll-snap-type: none; }
+
+.pin:has(.viewport[data-pinned]) {
+  display: flex;
+  align-items: center;
+  height: 100svh;
+  margin-top: 0;
+}
+
+.track {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  width: max-content;
+  margin: 0;
+  padding: 0 var(--section-pad-inline);
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  width: clamp(18.5rem, 32vw, 32rem);
+  min-height: clamp(26rem, 62svh, 36rem);
+  padding: clamp(1.5rem, 2.4vw, 2.25rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  scroll-snap-align: start;
+  scroll-margin-inline: var(--section-pad-inline);
+}
+
+.cardText h3 {
+  margin: 0 0 0.85rem;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.cardText p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Small screen moments */
+.vignette {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: var(--radius-xl);
+  background: var(--bg-sub);
+}
+
+.chip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--fg-muted);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.chip b { color: var(--fg); font-size: 0.875rem; font-weight: 600; }
+.chip span { grid-column: 1; color: var(--fg-muted); font-size: 0.8125rem; }
+
+.chip em {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  color: #E5484D;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chip[data-tone="alert"] { border-left-color: #E5484D; }
+.chip[data-tone="muted"] { opacity: 0.7; }
+
+.search {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  color: var(--fg-sub);
+  font-size: 0.875rem;
+}
+
+/* Closing card: the turn from problem to fix. */
+.endCard {
+  justify-content: flex-end;
+  border-color: transparent;
+  background: var(--accent-feature);
+  box-shadow: var(--shadow-accent-lg);
+}
+
+.endKicker {
+  margin: 0 0 auto;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.endCard h3 {
+  margin: 0;
+  color: var(--accent-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.endLink {
+  align-self: flex-start;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid currentColor;
+  color: var(--accent-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.endLink:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }

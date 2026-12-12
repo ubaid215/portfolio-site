@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }[] = [
     { path: "", priority: 1, changeFrequency: "monthly" },
     { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/clinics", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/home-services", priority: 0.9, changeFrequency: "monthly" },
     { path: "/restaurants", priority: 0.9, changeFrequency: "monthly" },
     ...SERVICE_PAGES.map((page) => ({ path: `/services/${page.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
     { path: "/guides", priority: 0.7, changeFrequency: "weekly" },

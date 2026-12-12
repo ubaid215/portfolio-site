@@ -7,8 +7,8 @@
 .heroLine > span, .headingLine > span { display: block; }
 .heroLead { max-width: 43ch; margin: 1.5rem 0 0; color: var(--fg-sub); font-size: 1.0625rem; line-height: 1.75; }
 .heroActions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.75rem; }
-.primaryAction { display: inline-flex; justify-content: center; align-items: center; gap: 0.8rem; padding: var(--cta-padding); min-height: var(--cta-min-height); border-radius: var(--radius-full); background: var(--accent); color: var(--accent-text); font-size: var(--cta-font-size); font-weight: 500; text-decoration: none; transition: background-color 500ms ease, transform 700ms var(--services-ease); }
-.primaryAction:hover { background: var(--accent-hover); }
+.primaryAction { display: inline-flex; justify-content: center; align-items: center; gap: 0.8rem; padding: var(--cta-padding); min-height: var(--cta-min-height); border-radius: var(--radius-full); background: var(--action); color: var(--action-text); font-size: var(--cta-font-size); font-weight: 500; text-decoration: none; transition: background-color 500ms ease, transform 700ms var(--services-ease); }
+.primaryAction:hover { background: var(--action-hover); }
 .primaryAction:active { transform: scale(0.97); }
 .primaryAction svg, .textLink svg, .exploreLink svg { transition: transform 850ms var(--services-ease); }
 .primaryAction:is(:hover,:focus-visible) svg { transform: rotate(45deg); }
@@ -91,7 +91,7 @@
 .scene::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,rgba(5,9,15,0.82) 0%,rgba(5,9,15,0.5) 45%,rgba(5,9,15,0.16) 100%); }
 .sceneInner { padding-block: clamp(5rem,8vw,8rem); }
 .sceneNote { margin: 0 0 2rem; color: rgba(248,247,244,0.8); font-size: 0.875rem; }
-.sceneHeading { margin: 0; max-width: 18ch; font-family: var(--font-display); font-size: clamp(2.5rem,5.8vw,6rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.055em; }
+.sceneHeading { margin: 0; color: var(--color-parchment); max-width: 18ch; font-family: var(--font-display); font-size: clamp(2.5rem,5.8vw,6rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.055em; }
 .sceneCopy { margin: 1.6rem 0 0; max-width: 43ch; font-size: 1rem; line-height: 1.8; color: rgba(248,247,244,0.9); }
 .sceneSignature { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.2rem; margin-top: 3rem; border-top: 1px solid rgba(248,247,244,0.25); }
 .sceneSignature > span:first-child { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.04em; }
@@ -116,7 +116,7 @@
 .scopeContent li { position: relative; padding-left: 0.75rem; }
 .scopeContent li::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: var(--accent-ink); position: absolute; left: 0; top: 0.75em; }
 .scopeContent .textLink { justify-self: start; }
-.processBand { padding-block: clamp(4rem,7vw,7rem); background: var(--bg-sub); }
+.processBand { padding-block: clamp(4rem,7vw,7rem); background: var(--bg); border-top: 1px solid var(--border); }
 .processTrack { height: 1px; background: var(--border-strong); margin-bottom: 2.5rem; }
 .processTrack > span { display: block; width: 100%; height: 100%; background: var(--accent-ink); transform-origin: left; }
 .processSteps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 2rem; padding: 0; margin: 0; list-style: none; }

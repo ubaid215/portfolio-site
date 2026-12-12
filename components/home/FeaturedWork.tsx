@@ -61,13 +61,13 @@ export function FeaturedWork() {
     <section id="work" ref={sectionRef} className={styles.section} aria-labelledby="work-title">
       <div className={styles.container}>
         <div className={styles.headingRow} data-work-heading>
-          <h2 id="work-title" className={styles.heading}>
-            Selected work.<br />Real workflows.
+          <h2 id="work-title" className={styles.heading} data-split>
+            Systems I&apos;ve already built and shipped.
           </h2>
           <div className={styles.headingAside}>
             <p>
-              A closer look at the interfaces, integrations, and product decisions
-              that bring a business workflow together.
+              Ordering, bookings, stock, payments and WhatsApp automation for real
+              businesses. The same skills now power the enquiry system above.
             </p>
             <Link href="/work" className={styles.allWork}>
               Explore all projects            </Link>
@@ -124,7 +124,7 @@ export function FeaturedWork() {
           <Link href="/restaurants">
             Run a restaurant? See the fixed-price packages
           </Link>
-          <p>Have a different challenge in mind?</p>
+          <p>Need something custom?</p>
           <Link href="/contact">
             Discuss your project
           </Link>

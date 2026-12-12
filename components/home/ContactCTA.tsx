@@ -35,19 +35,19 @@ export function ContactCTA() {
   return (
     <section ref={sectionRef} id="contact" className={styles.section} aria-labelledby="contact-heading">
       <div className={styles.container}>
-        <div className={styles.topline}><p>Let&apos;s work together</p><span><i aria-hidden="true" />Booking new projects</span></div>
+        <div className={styles.topline}><p>Free enquiry audit</p><span><i aria-hidden="true" />Booking new projects</span></div>
         <div className={styles.invitation}>
           <h2 id="contact-heading" className={styles.heading}>
-            <span className={styles.line}><span data-contact-line>Your next chapter.</span></span>
-            <span className={styles.line}><span data-contact-line>Let&apos;s build it.</span></span>
+            <span className={styles.line}><span data-contact-line>Find out where</span></span>
+            <span className={styles.line}><span data-contact-line>customers slip away.</span></span>
           </h2>
-          <Link href="/contact" className={styles.discuss} data-magnetic aria-label="Discuss your project">
+          <Link href="/contact" className={styles.discuss} data-magnetic aria-label="Get a free enquiry audit">
             <span className={styles.arrow} data-contact-arrow><ArrowUpRight strokeWidth={1.1} aria-hidden="true" /></span>
-            <span>Discuss your project</span>
+            <span>Get my free audit</span>
           </Link>
         </div>
         <div className={styles.bottom}>
-          <p>Whether you&apos;re planning a launch or improving what you already have, let&apos;s turn your goal into a clear plan for the build.</p>
+          <p>I check your Google listing, your website and how quickly enquiries get a reply, then send you a short written plan. It&apos;s yours to keep, whether or not you hire me.</p>
           <div className={styles.socials}><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a><span>PKT / GMT+5</span></div>
         </div>
       </div>

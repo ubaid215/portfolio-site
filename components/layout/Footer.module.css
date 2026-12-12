@@ -2,19 +2,7 @@
   position: relative;
   overflow: hidden;
   border-top: 1px solid var(--border);
-  background: var(--bg-sub);
-}
-
-.glow {
-  position: absolute;
-  top: -20%;
-  left: -5%;
-  width: 35vw;
-  height: 35vw;
-  border-radius: 50%;
-  background: var(--accent-muted);
-  filter: blur(80px);
-  pointer-events: none;
+  background: var(--bg);
 }
 
 /* Same wrapper as the homepage sections, so the footer lines up with them. */
@@ -70,8 +58,8 @@
   min-height: var(--cta-min-height);
   padding: var(--cta-padding);
   border-radius: var(--radius-full);
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--action);
+  color: var(--action-text);
   font-size: var(--cta-font-size);
   font-weight: 500;
   text-decoration: none;
@@ -79,7 +67,7 @@
   transition: background-color 0.2s var(--ease-luxury, cubic-bezier(0.16, 1, 0.3, 1)), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cta:hover { background: var(--accent-hover); transform: scale(1.04); }
+.cta:hover { background: var(--action-hover); transform: scale(1.04); }
 .cta:active { transform: scale(0.97); }
 
 /* ── Brand column ── */

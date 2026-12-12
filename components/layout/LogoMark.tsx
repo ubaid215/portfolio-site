@@ -25,10 +25,10 @@ import {
 type Tone = "auto" | "onInk" | "onStone" | "vars"
 
 const TONES: Record<Tone, { base: string; jade: string }> = {
-  // Follows the site theme: ink #0A0E1A / stone #F8F7F4, jade #009B76 / #00D9A6.
+  // Follows the site palette: ink on paper with brand jade.
   auto: { base: "var(--fg)", jade: "var(--accent)" },
   onInk: { base: "#F8F7F4", jade: "#00D9A6" },
-  onStone: { base: "#0A0E1A", jade: "#009B76" },
+  onStone: { base: "#101318", jade: "#0E7C61" },
   // Set by a parent through --logo-base / --logo-jade (lets colours transition).
   vars: { base: "var(--logo-base)", jade: "var(--logo-jade)" },
 }

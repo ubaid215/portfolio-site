@@ -15,6 +15,8 @@ const FOOTER_LINKS = [
   { label: "Work",     href: "/work"     },
   { label: "About",    href: "/about"    },
   { label: "Services", href: "/services" },
+  { label: "Clinics",  href: "/clinics"  },
+  { label: "Home services", href: "/home-services" },
   { label: "Restaurants", href: "/restaurants" },
   { label: "Guides",   href: "/guides"   },
   { label: "Book a call", href: "/book"  },
@@ -81,8 +83,6 @@ export function Footer() {
 
   return (
     <footer ref={ref} className={styles.footer}>
-      {/* Decorative accent glow — top-left */}
-      <div aria-hidden="true" className={styles.glow} />
 
       <div className={styles.container}>
         {/* The homepage already ends with its own contact invitation. */}

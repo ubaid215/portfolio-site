@@ -1,6 +1,6 @@
 .section {
   padding: var(--section-pad-block) var(--section-pad-inline);
-  background: var(--bg-sub);
+  background: var(--bg);
   border-top: 1px solid var(--border-sub);
   scroll-margin-top: 6rem;
 }

@@ -62,9 +62,10 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: var(--bg-sub);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
   color: var(--fg);
-  transition: border-color 300ms ease, background-color 300ms ease;
+  transition: border-color 300ms ease, background-color 300ms ease, box-shadow 300ms ease;
 }
 
 .projectCard:nth-child(even) .projectLink { flex-direction: column-reverse; }
@@ -74,7 +75,7 @@
   min-height: clamp(19rem, 31vw, 27rem);
   overflow: hidden;
   isolation: isolate;
-  background: var(--project-surface);
+  background: var(--bg-sub);
 }
 
 .tags {

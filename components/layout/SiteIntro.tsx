@@ -31,9 +31,10 @@ function markDone() {
 }
 
 /**
- * Shared gate: skips when app/layout.tsx already marked the visit done, when the
- * visitor prefers reduced motion, or when the CSS failsafe has already hidden the
- * screen; ends it on Escape or after the variant's fallback time.
+ * Shared gate: skips when the visit is already marked done (a client-side page
+ * change keeps the root attribute), when the visitor prefers reduced motion, or
+ * when the CSS failsafe has already hidden the screen; ends it on Escape or after
+ * the variant's fallback time.
  */
 function useIntroGate(ref: RefObject<HTMLDivElement | null>, active: boolean, end: () => void, fallbackMs: number) {
   useEffect(() => {
@@ -245,7 +246,7 @@ function MinimalIntro() {
             aria-hidden="true"
             exit={{ scale: 1.12, transition: { duration: 0.35, ease: EASE_OUT } }}
           >
-            <LogoMark draw delay={0.05} duration={0.75} tone="onInk" size="clamp(2.75rem, 6vw, 3.5rem)" />
+            <LogoMark draw delay={0.05} duration={0.75} tone="onStone" size="clamp(2.75rem, 6vw, 3.5rem)" />
             <span className={styles.minimalTrack}>
               <motion.span
                 className={styles.minimalLine}
