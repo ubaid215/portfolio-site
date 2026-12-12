@@ -17,9 +17,9 @@ export default function HomePage() {
     <HomeMotion>
       <JsonLd data={homePageSchema} />
       <Hero />
+      <FeaturedWork />
       <About />
       <Services />
-      <FeaturedWork />
       <Skills />
       <Testimonials />
       <ContactCTA />

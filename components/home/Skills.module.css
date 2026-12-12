@@ -1,5 +1,5 @@
 .section {
-  padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 5vw, 5rem);
+  padding: var(--section-pad-block) var(--section-pad-inline);
   background: var(--bg);
   border-top: 1px solid var(--border);
   scroll-margin-top: 6rem;
@@ -7,7 +7,7 @@
 
 .container { max-width: 1400px; margin-inline: auto; }
 .headingRow { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: end; gap: 2rem 5rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-.heading { max-width: 16ch; margin: 0; color: var(--fg); font-family: var(--font-display); font-size: clamp(2.5rem, 4.8vw, 4.6rem); font-weight: 500; line-height: 1.07; letter-spacing: -0.035em; text-wrap: balance; }
+.heading { max-width: 16ch; margin: 0; color: var(--fg); font-family: var(--font-display); font-size: var(--type-home-section-size); font-weight: 500; line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance; }
 .lead { max-width: 44ch; margin: 0 0 0.2rem; color: var(--fg-sub); font-size: 1rem; line-height: 1.75; }
 .areas { border-top: 1px solid var(--border-strong); }
 .area { position: relative; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: center; gap: 2rem 4rem; padding: clamp(1.75rem, 3vw, 2.5rem) 0; border-bottom: 1px solid var(--border); }
@@ -16,7 +16,7 @@
 .area h3 { margin: 0 0 0.7rem; color: var(--fg); font-family: var(--font-display); font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.025em; }
 .area p { max-width: 48ch; margin: 0; color: var(--fg-muted); font-size: 1rem; line-height: 1.65; }
 .tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
-.tools li { padding: 0.5rem 0.85rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--fg-sub); font-size: 0.9375rem; line-height: 1.4; transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease; }
+.tools li { padding: 0.5rem 0.85rem; border: 1px solid var(--border-strong); border-radius: var(--radius-full); color: var(--fg-sub); font-size: 0.9375rem; line-height: 1.4; transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease; }
 .aiArea .tools li { border-color: var(--accent-ink); color: var(--accent-ink); }
 .tools li:hover, .aiArea .tools li:hover { background: var(--accent); color: var(--accent-text); border-color: transparent; }
 .closing { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding-top: 1.6rem; }

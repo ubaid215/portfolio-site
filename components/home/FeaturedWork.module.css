@@ -1,5 +1,5 @@
 .section {
-  padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 5vw, 5rem);
+  padding: var(--section-pad-block) var(--section-pad-inline);
   background: var(--bg);
   scroll-margin-top: 6rem;
 }
@@ -18,9 +18,9 @@
   margin: 0;
   color: var(--fg);
   font-family: var(--font-display);
-  font-size: clamp(2.7rem, 5.1vw, 5rem);
+  font-size: var(--type-home-section-size);
   font-weight: 500;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: -0.04em;
 }
 
@@ -61,7 +61,7 @@
   height: 100%;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   background: var(--bg-sub);
   color: var(--fg);
   transition: border-color 300ms ease, background-color 300ms ease;
@@ -92,7 +92,7 @@
 .tags span {
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: var(--bg);
   color: var(--fg-sub);
   font-size: 0.75rem;
@@ -106,8 +106,8 @@
   left: 8%;
   width: 106%;
   overflow: hidden;
-  border-radius: 0.55rem;
-  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.28);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
   transform: rotate(-3deg);
 }
 
@@ -160,7 +160,6 @@
 
 @media (max-width: 700px) {
   .headingRow { grid-template-columns: 1fr; gap: 1.25rem; }
-  .heading { font-size: clamp(2.7rem, 9vw, 4rem); }
   .projectGrid { grid-template-columns: 1fr; gap: 1.5rem; }
   .projectCard, .projectCard:nth-child(4n + 2), .projectCard:nth-child(4n + 3) { grid-column: auto; }
   .projectCard:nth-child(even) .projectLink { flex-direction: column; }

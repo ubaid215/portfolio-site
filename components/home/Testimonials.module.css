@@ -1,6 +1,6 @@
-.section { --gutter: clamp(1.5rem, 5vw, 5rem); --fade: clamp(2.5rem, 9vw, 10rem); --card-width: clamp(21rem, 34vw, 29rem); padding: clamp(5rem, 9vw, 8rem) 0; background: var(--bg-sub); overflow: clip; scroll-margin-top: 6rem; }
+.section { --gutter: var(--section-pad-inline); --fade: clamp(2.5rem, 9vw, 10rem); --card-width: clamp(21rem, 34vw, 29rem); padding: var(--section-pad-block) 0; background: var(--bg-sub); overflow: clip; scroll-margin-top: 6rem; }
 .header { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: end; gap: 2rem 5rem; max-width: 1560px; padding-inline: var(--gutter); margin-inline: auto; }
-.heading { max-width: 16ch; margin: 0; color: var(--fg); font-family: var(--font-display); font-size: clamp(2.75rem, 5.7vw, 5.3rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.04em; }
+.heading { max-width: 16ch; margin: 0; color: var(--fg); font-family: var(--font-display); font-size: var(--type-home-section-size); font-weight: 500; line-height: 1.05; letter-spacing: -0.04em; }
 .introduction { max-width: 46ch; margin: 0 0 0.2rem; color: var(--fg-sub); font-size: 1rem; line-height: 1.7; }
 .line { margin-top: clamp(2.5rem, 5vw, 4rem); }
 
@@ -17,7 +17,7 @@
 /* A definite width, not a flex basis: inside a max-content track a flex base
    size is ignored and the card would stretch to its longest unwrapped line. */
 .card { flex: 0 0 auto; width: var(--card-width); min-width: 0; }
-.surface { --card-fg: var(--fg); --card-sub: var(--fg-sub); --card-rule: var(--border-strong); --card-fill: var(--bg); display: flex; flex-direction: column; height: 100%; min-height: 24rem; padding: clamp(1.5rem, 2.5vw, 2.4rem); border-radius: 1rem; background: var(--card-fill); color: var(--card-fg); transition: translate 500ms cubic-bezier(0.16,1,0.3,1); }
+.surface { --card-fg: var(--fg); --card-sub: var(--fg-sub); --card-rule: var(--border-strong); --card-fill: var(--bg); display: flex; flex-direction: column; height: 100%; min-height: 24rem; padding: clamp(1.5rem, 2.5vw, 2.4rem); border-radius: var(--radius-xl); background: var(--card-fill); color: var(--card-fg); transition: translate 500ms cubic-bezier(0.16,1,0.3,1); }
 .jade { --card-fill: var(--accent); --card-fg: var(--accent-text); --card-sub: var(--accent-text); --card-rule: rgba(10, 14, 26, 0.3); }
 @supports (color: color-mix(in srgb, red, red)) { .jade { --card-rule: color-mix(in srgb, var(--accent-text) 30%, transparent); } }
 .ink { --card-fill: var(--color-abyss); --card-fg: var(--color-parchment); --card-sub: #C9C5BC; --card-rule: #4B5563; }
@@ -30,7 +30,7 @@
 .cardFooter a { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; min-height: 2rem; color: var(--card-fg); text-decoration: none; }
 .cardFooter a svg { flex-shrink: 0; transition: transform 350ms ease; }
 .cardFooter a:hover svg { transform: translate(3px,-3px); }
-.productImage { position: relative; height: 9rem; margin: 0 0 1.3rem; overflow: hidden; border-radius: 0.5rem; }
+.productImage { position: relative; height: 9rem; margin: 0 0 1.3rem; overflow: hidden; border-radius: var(--radius-md); }
 .productImage img { object-fit: cover; object-position: top left; }
 .productNote { flex: 1; margin: 0 0 1.5rem; color: var(--card-sub); font-size: 1rem; line-height: 1.6; }
 .cardFooter a:focus-visible { outline: 2px solid var(--card-fg); outline-offset: 4px; }

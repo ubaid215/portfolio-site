@@ -9,7 +9,7 @@
 .heroLine > span { display: block; }
 .heroLead { margin: 1.65rem 0 0; max-width: 39ch; color: var(--fg-sub); font-size: clamp(1rem,1.5vw,1.15rem); line-height: 1.75; }
 .heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
-.primaryAction { display: inline-flex; justify-content: center; align-items: center; gap: 1rem; min-height: 3.2rem; padding: 0.85rem 1.5rem; border-radius: 999px; color: var(--accent-text); background: var(--accent); font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color 500ms ease, transform 600ms var(--about-ease); }
+.primaryAction { display: inline-flex; justify-content: center; align-items: center; gap: 1rem; min-height: var(--cta-min-height); padding: var(--cta-padding); border-radius: var(--radius-full); color: var(--accent-text); background: var(--accent); font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color 500ms ease, transform 600ms var(--about-ease); }
 .primaryAction:hover { background: var(--accent-hover); }
 .primaryAction svg { transition: transform 850ms var(--about-ease); }
 .primaryAction:is(:hover,:focus-visible) svg { transform: rotate(45deg); }
@@ -75,7 +75,7 @@
 .proofAction { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; color: var(--fg); font-size: 0.875rem; }
 .proofArrow { display: grid; place-content: center; width: 2.5rem; height: 2.5rem; flex-shrink: 0; border: 1px solid var(--border-strong); border-radius: 50%; transition: transform 850ms var(--about-ease), color 500ms ease, background-color 600ms ease; }
 .proofRow:is(:hover,:focus-visible) .proofArrow { transform: rotate(45deg); color: var(--accent-text); background: var(--accent); }
-.proofImageFrame { position: relative; overflow: hidden; aspect-ratio: 1.55; border-radius: 0.6rem; background: var(--bg-sub); }
+.proofImageFrame { position: relative; overflow: hidden; aspect-ratio: 1.55; border-radius: var(--radius-md); background: var(--bg-sub); }
 .proofImageDepth { position: absolute; inset: -4% 0; }
 .proofImageDepth img { object-fit: cover; object-position: top left; transition: transform 1100ms var(--about-ease); }
 .proofRow:hover .proofImageDepth img { transform: scale(1.035); }

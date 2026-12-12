@@ -43,7 +43,7 @@ export function ContactCTA() {
           </h2>
           <Link href="/contact" className={styles.discuss} data-magnetic aria-label="Discuss your project">
             <span className={styles.arrow} data-contact-arrow><ArrowUpRight strokeWidth={1.1} aria-hidden="true" /></span>
-            <span>Let&apos;s talk</span>
+            <span>Discuss your project</span>
           </Link>
         </div>
         <div className={styles.bottom}>

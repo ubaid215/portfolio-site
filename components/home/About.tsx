@@ -57,14 +57,13 @@ export function About() {
           <p className={styles.lead}>Hi, I&apos;m <strong>Muhammad Ubaidullah</strong>. I help founders and teams turn their next big idea into a website, a digital product, or a practical AI solution.</p>
           <p className={styles.description}>From online stores to restaurant systems, every project starts with the same question: what would make this better for the people using it?</p>
           <div className={styles.values} data-about-values>
-            {VALUES.map((value, index) => (
+            {VALUES.map((value) => (
               <div className={styles.value} key={value.title} data-about-value>
-                <span className={styles.number}>0{index + 1}</span>
                 <div><h3>{value.title}</h3><p>{value.desc}</p></div>
               </div>
             ))}
           </div>
-          <Link className={styles.link} href="/contact">A project partner. An extension of your team.</Link>
+          <Link className={styles.link} href="/contact">Start a conversation</Link>
         </div>
       </div>
     </section>

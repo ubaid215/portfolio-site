@@ -36,36 +36,7 @@ const EASE_LUXURY = [0.16, 1, 0.3, 1] as const
 function FooterNavLink({ label, href }: { label: string; href: string }) {
   return (
     <Link href={href} className={styles.navLink}>
-      <motion.span
-        data-framer-motion
-        style={{
-          position: "relative",
-          display: "inline-block",
-          fontSize: "0.9rem",
-          color: "var(--fg-muted)",
-          cursor: "pointer",
-          paddingBottom: "2px",
-        }}
-        whileHover={{ color: "var(--fg)" }}
-        transition={{ duration: 0.2 }}
-      >
-        {label}
-        <motion.span
-          data-framer-motion
-          style={{
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: "1px",
-            background: "var(--accent)",
-            originX: 0,
-            scaleX: 0,
-          }}
-          whileHover={{ scaleX: 1 }}
-          transition={{ duration: 0.3, ease: EASE_LUXURY }}
-        />
-      </motion.span>
+      <span className={styles.navLabel}>{label}</span>
     </Link>
   )
 }
@@ -76,7 +47,7 @@ function SocialButton({
 }: {
   href: string
   label: string
-  Icon: React.ComponentType<{ size?: number }> 
+  Icon: React.ComponentType<{ size?: number }>
   delay: number
 }) {
   return (
@@ -89,26 +60,10 @@ function SocialButton({
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      whileHover={{
-        scale: 1.08,
-        borderColor: "var(--accent)",
-        color: "var(--accent-ink)",
-      }}
+      whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.95 }}
       transition={{ duration: 0.5, delay, ease: EASE_LUXURY }}
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        borderRadius: "var(--radius-md)",
-        background: "var(--bg-card)",
-        border: "1px solid var(--border)",
-        color: "var(--fg-muted)",
-        cursor: "pointer",
-        textDecoration: "none",
-        flexShrink: 0,
-      }}
-      className={`${styles.socialButton} social-btn`}
+      className={styles.socialButton}
     >
       <span className={styles.socialIcon} aria-hidden="true"><Icon size={16} /></span>
       <span className={styles.socialLabel}>{label}</span>
@@ -125,211 +80,73 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <>
-      <footer
-        ref={ref}
-        style={{
-          position: "relative",
-          overflow: "hidden",
-          borderTop: "1px solid var(--border)",
-          background: "var(--bg-sub)",
-        }}
-      >
+    <footer ref={ref} className={styles.footer}>
       {/* Decorative accent glow — top-left */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          top: "-20%",
-          left: "-5%",
-          width: "35vw",
-          height: "35vw",
-          borderRadius: "50%",
-          background: "var(--accent-muted)",
-          filter: "blur(80px)",
-          pointerEvents: "none",
-        }}
-      />
+      <div aria-hidden="true" className={styles.glow} />
 
-      <div
-        style={{
-          maxWidth: 1200,
-          margin: "0 auto",
-          padding: "0 1.5rem",
-          position: "relative",
-          zIndex: 1,
-        }}
-      >
-
+      <div className={styles.container}>
         {/* The homepage already ends with its own contact invitation. */}
-        {pathname !== "/" && <div
-          style={{
-            paddingTop: "clamp(3rem, 8vw, 5rem)",
-            paddingBottom: "clamp(2rem, 5vw, 3.5rem)",
-            borderBottom: "1px solid var(--border)",
-          }}
-        >
-          {/* Eyebrow */}
-          <motion.p
-            data-framer-motion
-            initial={{ opacity: 0, y: 16 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: EASE_LUXURY }}
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "var(--type-meta-size)",
-              fontWeight: 500,
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              color: "var(--accent-ink)",
-              marginBottom: "1rem",
-            }}
-          >
-            Have something in mind?
-          </motion.p>
-
-          {/* Large display headline */}
-          <div style={{ overflow: "hidden" }}>
-            <motion.h2
-              className="type-page"
+        {pathname !== "/" && (
+          <div className={styles.invite}>
+            <motion.p
               data-framer-motion
-              initial={{ y: "105%" }}
-              animate={isInView ? { y: "0%" } : {}}
-              transition={{ duration: 0.8, ease: EASE_LUXURY }}
-              style={{
-                color: "var(--fg)",
-                marginBottom: "1.5rem",
-              }}
+              className={styles.inviteEyebrow}
+              initial={{ opacity: 0, y: 16 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, ease: EASE_LUXURY }}
             >
-              Good work starts with a conversation.
-            </motion.h2>
-          </div>
+              Have something in mind?
+            </motion.p>
 
-          {/* Sub-copy + CTA row */}
-          <motion.div
-            data-framer-motion
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.25, ease: EASE_LUXURY }}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "1rem",
-            }}
-          >
-            <p style={{
-              fontSize: "clamp(0.9rem, 2vw, 1.0625rem)",
-              color: "var(--fg-muted)",
-              lineHeight: 1.6,
-              maxWidth: "36ch",
-              margin: 0,
-            }}>
-              Share your idea or your biggest challenge. Let&apos;s see where I can help.
-            </p>
-
-            <Link href="/contact" style={{ textDecoration: "none", flexShrink: 0 }}>
-              <motion.span
+            <div className={styles.inviteHeadingClip}>
+              <motion.h2
+                className={`type-page ${styles.inviteHeading}`}
                 data-framer-motion
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.4rem",
-                  padding: "0.75rem 1.5rem",
-                  borderRadius: 9999,
-                  background: "var(--accent)",
-                  color: "var(--accent-text)",
-                  fontSize: "0.9375rem",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                }}
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.2, ease: EASE_LUXURY }}
-                className="footer-cta-btn"
+                initial={{ y: "105%" }}
+                animate={isInView ? { y: "0%" } : {}}
+                transition={{ duration: 0.8, ease: EASE_LUXURY }}
               >
-                Start a conversation
-              </motion.span>
-            </Link>
-          </motion.div>
-        </div>}
+                Good work starts with a conversation.
+              </motion.h2>
+            </div>
+
+            <motion.div
+              data-framer-motion
+              className={styles.inviteRow}
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.25, ease: EASE_LUXURY }}
+            >
+              <p className={styles.inviteCopy}>
+                Share your idea or your biggest challenge. Let&apos;s see where I can help.
+              </p>
+              <Link href="/contact" className={styles.cta}>Start a conversation</Link>
+            </motion.div>
+          </div>
+        )}
 
         {/* ── Middle: Nav + Social ────────────────────────────────── */}
         <div className={styles.footerGrid}>
           {/* Brand col */}
           <div className={styles.brand}>
-            <Link href="/" aria-label="Ubaid Dev home" style={{ textDecoration: "none", display: "inline-block" }}>
-              <motion.span
-                data-framer-motion
-                style={{ display: "inline-flex", marginBottom: "0.875rem" }}
-                whileHover={{ scale: 1.03 }}
-                transition={{ duration: 0.2 }}
-              >
-                <BrandLogo height={64} />
-              </motion.span>
+            <Link href="/" aria-label="Ubaid Dev home" className={styles.logoLink}>
+              <BrandLogo height={64} />
             </Link>
-            <p style={{
-              fontSize: "0.8125rem",
-              color: "var(--fg-muted)",
-              lineHeight: 1.6,
-              maxWidth: "22ch",
-              margin: 0,
-            }}>
+            <p className={styles.tagline}>
               Independent developer.<br />
               Websites, products &amp; AI.
             </p>
 
             {/* Availability badge */}
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                marginTop: "1rem",
-                padding: "0.3rem 0.75rem",
-                borderRadius: 9999,
-                background: "var(--accent-muted)",
-                border: "1px solid rgba(0,217,166,0.20)",
-              }}
-            >
-              <span
-                style={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: "50%",
-                  background: "var(--accent)",
-                  display: "inline-block",
-                  animation: "pulse 2s ease infinite",
-                }}
-              />
-              <span style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "var(--type-meta-size)",
-                fontWeight: 500,
-                letterSpacing: "0.06em",
-                color: "var(--accent-ink)",
-                textTransform: "uppercase",
-              }}>
-                Booking projects
-              </span>
+            <div className={styles.badge}>
+              <span className={styles.badgeDot} />
+              <span className={styles.badgeLabel}>Booking projects</span>
             </div>
           </div>
 
           {/* Nav links col */}
           <div>
-            <p style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "var(--type-meta-size)",
-              fontWeight: 500,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: "var(--fg-faint)",
-              marginBottom: "1rem",
-              margin: "0 0 1rem",
-            }}>
-              Navigation
-            </p>
+            <p className={styles.columnLabel}>Navigation</p>
             <ul className={styles.navigationList}>
               {FOOTER_LINKS.map(({ label, href }) => (
                 <li key={href}>
@@ -341,26 +158,10 @@ export function Footer() {
 
           {/* Social col */}
           <div>
-            <p style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "var(--type-meta-size)",
-              fontWeight: 500,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: "var(--fg-faint)",
-              margin: "0 0 1rem",
-            }}>
-              Connect
-            </p>
+            <p className={styles.columnLabel}>Connect</p>
             <div className={styles.socialList}>
               {SOCIAL_LINKS.map(({ label, href, icon: Icon }, i) => (
-                <SocialButton
-                  key={label}
-                  href={href}
-                  label={label}
-                  Icon={Icon}
-                  delay={0.3 + i * 0.07}
-                />
+                <SocialButton key={label} href={href} label={label} Icon={Icon} delay={0.3 + i * 0.07} />
               ))}
             </div>
           </div>
@@ -368,52 +169,13 @@ export function Footer() {
 
         {/* ── Bottom: copyright row ───────────────────────────────── */}
         <div className={styles.bottomRow}>
-          <p style={{
-            fontSize: "0.8125rem",
-            color: "var(--fg-faint)",
-            margin: 0,
-            lineHeight: 1.6,
-          }}>
-            © {year} Muhammad Ubaidullah. All rights reserved.
-          </p>
-
-          <p style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "var(--type-meta-size)",
-            color: "var(--fg-faint)",
-            margin: 0,
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            gap: "0.35rem",
-          }}>
+          <p className={styles.copyright}>© {year} Muhammad Ubaidullah. All rights reserved.</p>
+          <p className={styles.credit}>
             Designed &amp; built by
-            <span style={{ color: "var(--accent-ink)", fontStyle: "normal" }}>
-              ubaid.dev
-            </span>
+            <span className={styles.creditName}>ubaid.dev</span>
           </p>
         </div>
-
       </div>
     </footer>
-
-    <style>{`
-      /* Social icon buttons — bg on hover via CSS (Motion can't animate CSS vars for bg) */
-      .social-btn {
-        transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .social-btn:hover {
-        background-color: var(--accent-muted);
-      }
-
-      /* Footer CTA button — brightens on hover */
-      .footer-cta-btn {
-        transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .footer-cta-btn:hover {
-        background-color: var(--accent-hover);
-      }
-    `}</style>
-    </>
   )
 }

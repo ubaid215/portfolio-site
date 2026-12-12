@@ -91,7 +91,7 @@ export function Services({ standalone = false }: { standalone?: boolean }) {
           </div>
 
           <Link className={styles.contact} href="/contact">
-            Let&apos;s map out your project
+            Discuss your project
           </Link>
           <div className={styles.progressTrack} aria-hidden="true">
             <span data-service-progress />

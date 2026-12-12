@@ -21,7 +21,7 @@
 .facts dt { font-size: .85rem; color: var(--fg-muted); margin-bottom: .5rem; }
 .facts dd { font-size: 1rem; line-height: 1.5; }
 .cover { margin: 0; }
-.coverButton { display: block; position: relative; width: 100%; aspect-ratio: 16 / 8.5; background: var(--bg-sub); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+.coverButton { display: block; position: relative; width: 100%; aspect-ratio: 16 / 8.5; background: var(--bg-sub); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; cursor: zoom-in; }
 .coverImage { position: absolute; inset: 5% 4%; display: block; }
 .coverImage img, .screenImage img, .nextImage img, .viewerMedia img { object-fit: contain; }
 .inspect { position: absolute; right: 1.25rem; bottom: 1.25rem; display: flex; align-items: center; gap: .5rem; padding: .65rem .85rem; border-radius: var(--radius-md); background: var(--bg); color: var(--fg); font-size: var(--type-caption-size); border: 1px solid var(--border-strong); transition: color 600ms, border-color 600ms; }
@@ -55,7 +55,7 @@
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
 .screen { margin: 0; min-width: 0; }
 .wideScreen { grid-column: 1 / -1; }
-.screen button { width: 100%; position: relative; display: block; aspect-ratio: 4 / 3; background: var(--bg-sub); border: 1px solid var(--border); border-radius: 8px; cursor: zoom-in; overflow: hidden; }
+.screen button { width: 100%; position: relative; display: block; aspect-ratio: 4 / 3; background: var(--bg-sub); border: 1px solid var(--border); border-radius: var(--radius-md); cursor: zoom-in; overflow: hidden; }
 .wideScreen button { aspect-ratio: 16 / 10; }
 .screenImage { position: absolute; inset: 5%; }
 .screenAction { position: absolute; right: .85rem; bottom: .85rem; background: var(--bg); border: 1px solid var(--border-strong); color: var(--fg); width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--radius-md); transition: color 600ms, transform 950ms cubic-bezier(.16, 1, .3, 1); }
@@ -80,7 +80,7 @@
 .nextCopy h3 { font-family: var(--font-display); font-size: var(--type-case-size); font-weight: 500; line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
 .nextCopy p { max-width: 45ch; font-size: 1rem; line-height: 1.7; margin-top: 1.5rem; color: var(--fg-muted); }
 .nextCopy .textLink { margin-top: 1.5rem; }
-.nextImage { position: relative; aspect-ratio: 16 / 11; background: var(--bg-sub); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+.nextImage { position: relative; aspect-ratio: 16 / 11; background: var(--bg-sub); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); }
 .nextImage img { padding: 5%; transition: transform 950ms cubic-bezier(.16, 1, .3, 1); }
 .nextArrow { position: absolute; right: 1rem; bottom: 1rem; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--border-strong); color: var(--fg); transition: transform 950ms cubic-bezier(.16, 1, .3, 1), color 600ms; }
 .nextProject:hover .nextArrow { transform: rotate(45deg); color: var(--accent-ink); }
@@ -89,7 +89,7 @@
 .previous .roll { height: auto; overflow: visible; }
 .previous .rollInner > span:last-child { display: none; }
 .previous:hover .rollInner { transform: none; }
-.viewer { width: min(1440px, calc(100% - 3rem)); max-height: calc(100dvh - 3rem); margin: auto; padding: 0; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg); color: var(--fg); overflow: auto; }
+.viewer { width: min(1440px, calc(100% - 3rem)); max-height: calc(100dvh - 3rem); margin: auto; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--bg); color: var(--fg); overflow: auto; }
 .viewer::backdrop { background: rgba(0, 0, 0, .8); }
 .viewerHeader { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.25rem 1.5rem; }
 .viewerHeader p { color: var(--fg-muted); font-size: var(--type-caption-size); margin-bottom: .25rem; }

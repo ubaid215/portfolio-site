@@ -126,7 +126,7 @@ export function FeaturedWork() {
           </Link>
           <p>Have a different challenge in mind?</p>
           <Link href="/contact">
-            Let&apos;s find the right approach
+            Discuss your project
           </Link>
         </div>
       </div>

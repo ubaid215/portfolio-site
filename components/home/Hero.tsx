@@ -38,12 +38,12 @@ export function Hero() {
           <div className={styles.actions}>
             <Link className={styles.primaryAction} href="/work" data-magnetic>
               <span className={styles.actionLabel}>
-                <span>Explore my work</span>
-                <span aria-hidden="true">Explore my work</span>
+                <span>See my work</span>
+                <span aria-hidden="true">See my work</span>
               </span>
             </Link>
             <Link className={styles.secondaryAction} href="/contact">
-              Let&apos;s talk
+              Discuss your project
             </Link>
           </div>
         </div>
