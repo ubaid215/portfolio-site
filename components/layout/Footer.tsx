@@ -80,7 +80,7 @@ export function Footer() {
               <Link href="/" aria-label="Ubaid Dev home" className={styles.logoLink}>
                 <BrandLogo height={56} />
               </Link>
-              <p className={styles.tagline}>Websites, local SEO and business systems for clinics and home-service businesses.</p>
+              <p className={styles.tagline}>Websites, SEO &amp; AI search and business systems for clinics and home-service businesses.</p>
               <ul className={styles.socials} aria-label="Elsewhere">
                 {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
                   <li key={label}>

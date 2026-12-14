@@ -10,7 +10,7 @@ import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL } from "@/lib/sit
 import styles from "./page.module.css"
 
 const PROJECT_TYPES = [
-  "Free visibility audit", "Website design", "Brand design", "Local SEO & Google profile",
+  "Free visibility audit", "Website design", "Brand design", "SEO, AI search & Google profile",
   "Restaurant system", "SaaS / Product MVP", "Operations System", "Internal Dashboard",
   "AI Automation", "Generative AI", "Digital Marketing",
   "Team / Hiring opportunity", "Other / Not sure yet",

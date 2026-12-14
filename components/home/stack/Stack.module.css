@@ -406,10 +406,12 @@
   overflow: hidden;
   border-radius: 1.25rem;
   background: var(--bg-sub);
+  /* A small, soft shadow lifts the mockup off the page. */
+  box-shadow: 0 0.125rem 0.25rem rgba(28, 25, 23, 0.04), 0 0.75rem 1.75rem -0.5rem rgba(28, 25, 23, 0.14);
 }
 
 .shotImage { position: absolute; inset: 0 -4%; display: block; }
-.shotImage img { object-fit: cover; object-position: center top; }
+.shotImage img { object-fit: cover; object-position: center; }
 .shot:first-child .shotImage img { object-position: center; }
 .shotMedia img { transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1); }
 .shot:hover .shotMedia img,
