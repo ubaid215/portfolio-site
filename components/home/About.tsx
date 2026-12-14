@@ -3,15 +3,15 @@
 import { useEffect, useRef } from "react"
 import Image from "next/image"
 
-import Link from "next/link"
 import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
 import { JourneyLine, JourneyPoint } from "./stack/JourneyLine"
+import { Pill } from "./stack/Pill"
 import styles from "./About.module.css"
 
-/* Only what the process above doesn't already say. */
 const VALUES = [
-  { title: "You talk to the person who builds it", desc: "No account managers. Whoever answers your message is the one who fixes it." },
-  { title: "Plain language, no jargon", desc: "You hear what changed and what it means for your business." },
+  { title: "One point of contact. From start to finish.", desc: "Your ideas, decisions, and feedback go directly to the person doing the work. Nothing gets lost between departments or passed around between teams." },
+  { title: "Technology explained in business terms.", desc: "No confusing technical jargon or unnecessary complexity. You'll understand what's being built, why it matters, and how it helps your business." },
+  { title: "Built around your business, not a template.", desc: "Every project starts with understanding how your business works, what your customers need, and where technology can make a real difference." },
 ]
 
 export function About() {
@@ -50,12 +50,11 @@ export function About() {
               <Image src="/images/professional-img.png" alt="Muhammad Ubaidullah" fill sizes="(max-width: 800px) 90vw, 40vw" />
             </div>
           </div>
-          <div className={styles.location}><span>Faisalabad, Pakistan</span><span>Working worldwide</span></div>
         </div>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>Who builds it</p>
-          <h2 id="about-heading" className={styles.heading} data-split>One person.<br />Brand, website, SEO.</h2>
-          <p className={styles.lead} data-reveal>Hi, I&apos;m <strong>Muhammad Ubaidullah</strong>. I design the brand, build the website and set up local SEO myself, so nothing gets lost in hand-offs.</p>
+          <h2 id="about-heading" className={styles.heading} data-split>Direct access to the person behind the work.</h2>
+          <p className={styles.lead} data-reveal>I&apos;m <strong>Muhammad Ubaidullah</strong> — a developer and digital systems partner focused on helping businesses attract customers, improve their operations, and make better use of technology.</p>
+          <p className={styles.description}>From the first strategy discussion to the final launch, you work directly with the person designing, building, and delivering your project. No layers of account managers. No unnecessary hand-offs.</p>
           <div className={styles.values}>
             {VALUES.map((value) => (
               <div className={styles.value} key={value.title}>
@@ -63,7 +62,7 @@ export function About() {
               </div>
             ))}
           </div>
-          <Link className={styles.link} href="/contact">Start a conversation</Link>
+          <div className={styles.cta}><Pill href="/contact">Let&apos;s talk about your project</Pill></div>
         </div>
       </div>
     </section>
