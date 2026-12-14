@@ -2,178 +2,122 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { motion, useInView } from "motion/react"
-import { useRef } from "react"
 import { Mail } from "lucide-react"
 import { FaGithub, FaLinkedin } from "react-icons/fa"
+import { Pill } from "@/components/home/stack/Pill"
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site"
-import styles from "./Footer.module.css"
 import { BrandLogo } from "./BrandLogo"
+import styles from "./Footer.module.css"
 
-/* ── Data ─────────────────────────────────────────────────────────── */
-const FOOTER_LINKS = [
-  { label: "Work",     href: "/work"     },
-  { label: "About",    href: "/about"    },
-  { label: "Services", href: "/services" },
-  { label: "Clinics",  href: "/clinics"  },
-  { label: "Home services", href: "/home-services" },
-  { label: "Restaurants", href: "/restaurants" },
-  { label: "Guides",   href: "/guides"   },
-  { label: "Book a call", href: "/book"  },
-  { label: "Contact",  href: "/contact"  },
-  { label: "Privacy",  href: "/privacy"  },
+/* Grouped by what a visitor is looking for, a handful of links each, so
+   every column can be scanned at a glance. */
+const COLUMNS = [
+  {
+    title: "Explore",
+    links: [
+      { label: "Work", href: "/work" },
+      { label: "Services", href: "/services" },
+      { label: "About", href: "/about" },
+      { label: "Guides", href: "/guides" },
+    ],
+  },
+  {
+    title: "Who I help",
+    links: [
+      { label: "Clinics", href: "/clinics" },
+      { label: "Home services", href: "/home-services" },
+      { label: "Restaurants", href: "/restaurants" },
+    ],
+  },
+  {
+    title: "Get in touch",
+    links: [
+      { label: "Book a call", href: "/book" },
+      { label: "Contact", href: "/contact" },
+      { label: "Privacy", href: "/privacy" },
+    ],
+  },
 ]
 
 const SOCIAL_LINKS = [
-  { label: "GitHub",   href: GITHUB_URL, icon: FaGithub },
+  { label: "GitHub", href: GITHUB_URL, icon: FaGithub },
   { label: "LinkedIn", href: LINKEDIN_URL, icon: FaLinkedin },
-  { label: "Email",    href: `mailto:${CONTACT_EMAIL}`, icon: Mail },
+  { label: "Email", href: `mailto:${CONTACT_EMAIL}`, icon: Mail },
 ]
 
-const EASE_LUXURY = [0.16, 1, 0.3, 1] as const
+/* Pages that are themselves the way to get in touch skip the invitation. */
+const NO_INVITE = ["/contact", "/book"]
 
-/* ── Sub-components ────────────────────────────────────────────────── */
-
-// Hover-reveal underline link
-function FooterNavLink({ label, href }: { label: string; href: string }) {
-  return (
-    <Link href={href} className={styles.navLink}>
-      <span className={styles.navLabel}>{label}</span>
-    </Link>
-  )
-}
-
-// Social icon button
-function SocialButton({
-  href, label, Icon, delay,
-}: {
-  href: string
-  label: string
-  Icon: React.ComponentType<{ size?: number }>
-  delay: number
-}) {
-  return (
-    <motion.a
-      data-framer-motion
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      whileHover={{ scale: 1.08 }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ duration: 0.5, delay, ease: EASE_LUXURY }}
-      className={styles.socialButton}
-    >
-      <span className={styles.socialIcon} aria-hidden="true"><Icon size={16} /></span>
-      <span className={styles.socialLabel}>{label}</span>
-    </motion.a>
-  )
-}
-
-/* ── Main Footer ──────────────────────────────────────────────────── */
 export function Footer() {
   const pathname = usePathname()
-  const ref = useRef<HTMLElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-80px" })
-
   const year = new Date().getFullYear()
+  const invite = !NO_INVITE.includes(pathname)
 
   return (
-    <footer ref={ref} className={styles.footer}>
+    <footer className={styles.footer}>
+      {/* The closing invitation: one clear next step, on porcelain, with
+          the footer's jade glowing up beneath it. */}
+      {invite && (
+        <section className={styles.invite} aria-labelledby="footer-invite-heading">
+          <p className={styles.inviteTag}>Let&apos;s work together</p>
+          <h2 id="footer-invite-heading" className={styles.inviteHeading}>
+            Ready to bring in <span>more customers</span>?
+          </h2>
+          <p className={styles.inviteCopy}>
+            Tell me about your business. You&apos;ll get a clear plan and a fixed price before any work starts.
+          </p>
+          <div className={styles.inviteActions}>
+            <Pill href="/book">Book a free call</Pill>
+            <Link href="/contact" className={styles.inviteLink}>Send a message</Link>
+          </div>
+        </section>
+      )}
 
-      <div className={styles.container}>
-        {/* The homepage already ends with its own contact invitation. */}
-        {pathname !== "/" && (
-          <div className={styles.invite}>
-            <motion.p
-              data-framer-motion
-              className={styles.inviteEyebrow}
-              initial={{ opacity: 0, y: 16 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, ease: EASE_LUXURY }}
-            >
-              Have something in mind?
-            </motion.p>
-
-            <div className={styles.inviteHeadingClip}>
-              <motion.h2
-                className={`type-page ${styles.inviteHeading}`}
-                data-framer-motion
-                initial={{ y: "105%" }}
-                animate={isInView ? { y: "0%" } : {}}
-                transition={{ duration: 0.8, ease: EASE_LUXURY }}
-              >
-                Good work starts with a conversation.
-              </motion.h2>
+      <div className={`${styles.ground} ${invite ? "" : styles.groundPlain}`}>
+        <div className={styles.container}>
+          <div className={styles.grid}>
+            <div className={styles.brand}>
+              <Link href="/" aria-label="Ubaid Dev home" className={styles.logoLink}>
+                <BrandLogo height={56} />
+              </Link>
+              <p className={styles.tagline}>Websites, local SEO and business systems for clinics and home-service businesses.</p>
+              <ul className={styles.socials} aria-label="Elsewhere">
+                {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+                  <li key={label}>
+                    <a href={href} className={styles.social} aria-label={label} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                      <Icon size={16} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <motion.div
-              data-framer-motion
-              className={styles.inviteRow}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.25, ease: EASE_LUXURY }}
-            >
-              <p className={styles.inviteCopy}>
-                Share your idea or your biggest challenge. Let&apos;s see where I can help.
-              </p>
-              <Link href="/contact" className={styles.cta}>Start a conversation</Link>
-            </motion.div>
-          </div>
-        )}
-
-        {/* ── Middle: Nav + Social ────────────────────────────────── */}
-        <div className={styles.footerGrid}>
-          {/* Brand col */}
-          <div className={styles.brand}>
-            <Link href="/" aria-label="Ubaid Dev home" className={styles.logoLink}>
-              <BrandLogo height={64} />
-            </Link>
-            <p className={styles.tagline}>
-              Independent developer.<br />
-              Websites, products &amp; AI.
-            </p>
-
-            {/* Availability badge */}
-            <div className={styles.badge}>
-              <span className={styles.badgeDot} />
-              <span className={styles.badgeLabel}>Booking projects</span>
-            </div>
-          </div>
-
-          {/* Nav links col */}
-          <div>
-            <p className={styles.columnLabel}>Navigation</p>
-            <ul className={styles.navigationList}>
-              {FOOTER_LINKS.map(({ label, href }) => (
-                <li key={href}>
-                  <FooterNavLink label={label} href={href} />
-                </li>
+            <nav className={styles.columns} aria-label="Footer">
+              {COLUMNS.map((column) => (
+                <div key={column.title} className={styles.column}>
+                  <p className={styles.columnTitle}>{column.title}</p>
+                  <ul>
+                    {column.links.map((link) => (
+                      <li key={link.href}><Link href={link.href} className={styles.link}>{link.label}</Link></li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </nav>
           </div>
 
-          {/* Social col */}
-          <div>
-            <p className={styles.columnLabel}>Connect</p>
-            <div className={styles.socialList}>
-              {SOCIAL_LINKS.map(({ label, href, icon: Icon }, i) => (
-                <SocialButton key={label} href={href} label={label} Icon={Icon} delay={0.3 + i * 0.07} />
-              ))}
-            </div>
+          <div className={styles.bottom}>
+            <p>© {year} Muhammad Ubaidullah. All rights reserved.</p>
+            <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>{CONTACT_EMAIL}</a>
           </div>
         </div>
 
-        {/* ── Bottom: copyright row ───────────────────────────────── */}
-        <div className={styles.bottomRow}>
-          <p className={styles.copyright}>© {year} Muhammad Ubaidullah. All rights reserved.</p>
-          <p className={styles.credit}>
-            Designed &amp; built by
-            <span className={styles.creditName}>ubaid.dev</span>
-          </p>
+        {/* The name, set large and cut by the bottom edge. Decorative: the
+            logo above already names the site. */}
+        <div className={styles.wordmark} aria-hidden="true">
+          <svg viewBox="0 0 1000 170" preserveAspectRatio="xMidYMin meet">
+            <text x="500" y="160" fontSize="218" textAnchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs">Ubaid Dev</text>
+          </svg>
         </div>
       </div>
     </footer>

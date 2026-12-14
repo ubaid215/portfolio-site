@@ -7,6 +7,7 @@ import { PROJECTS } from "@/lib/projects"
 import { TESTIMONIALS } from "@/lib/testimonials"
 import { AsciiField } from "./AsciiField"
 import { JourneyLine, JourneyPoint } from "./JourneyLine"
+import { Arrow, Pill } from "./Pill"
 import { RotatingHeadline } from "./RotatingHeadline"
 import s from "./Stack.module.css"
 
@@ -24,28 +25,6 @@ function Stop() {
 
 function Label({ children }: { children: ReactNode }) {
   return <p className={s.label}><span className={s.labelDot} aria-hidden="true" />{children}</p>
-}
-
-/* A diagonal arrow. The pill holds two: on hover one leaves to the top
-   right while the other arrives from the bottom left. */
-function Arrow() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
-    </svg>
-  )
-}
-
-function Pill({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <Link href={href} className={s.pill}>
-      <span>{children}</span>
-      <i className={s.pillIcon} aria-hidden="true">
-        <Arrow />
-        <Arrow />
-      </i>
-    </Link>
-  )
 }
 
 /* An underlined link. On hover or focus its letters roll over one after
@@ -178,7 +157,6 @@ export function StackServices() {
     <div id="services" className={s.block}>
       <div className={s.head}>
         <div>
-          <Label>Services</Label>
           <h2 className={s.title} data-split>Found, chosen<br />and easy to run<Stop /></h2>
         </div>
         <div className={s.aside} data-reveal>
@@ -240,7 +218,6 @@ export function StackWork() {
     <div id="work" className={`${s.block} ${s.blockWide}`}>
       <div className={s.head}>
         <div>
-          <Label>Recent work</Label>
           <h2 className={s.title} data-split>Websites and systems<br />I designed and built<Stop /></h2>
         </div>
         <div className={s.aside} data-reveal>
@@ -298,7 +275,6 @@ export function StackJourney() {
       <div className={`${s.block} ${s.journeyProcess}`} data-process>
         <JourneyPoint className={s.journeyStart} />
         <div className={s.journeyIntro}>
-          <Label>How it works</Label>
           <h2 className={s.title} data-split>From first conversation to launch<br />— one clear process<Stop /></h2>
           <p data-reveal>A straightforward six-step process, one point of contact, and a fixed project price agreed upfront. No guesswork, no unnecessary complexity.</p>
           <div data-reveal><TextLink href="/contact">Start with the free audit</TextLink></div>

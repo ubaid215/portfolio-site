@@ -729,6 +729,11 @@
 
 @media (max-width: 767px) {
   .panel { margin-top: -1.5rem; border-radius: 1.5rem 1.5rem 0 0; }
+  /* Phones: the hero takes the height of its content, not the whole
+     screen, and panels start their content sooner. */
+  .hero { min-height: 0; padding: 8rem var(--section-pad-inline) 4.5rem; }
+  .heroPanel { padding-bottom: 0; }
+  .block { padding-block: 4.5rem; }
   .shot { flex-basis: 82vw; }
   .galleryCursor { display: none; }
   /* Phones: the steps stack and the line runs straight down their badges. */
