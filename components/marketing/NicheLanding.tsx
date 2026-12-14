@@ -26,7 +26,7 @@ export function NicheLanding({ page }: { page: NichePage }) {
         <p className={styles.lead}>{page.lead}</p>
         <div className={styles.actions}>
           <Link href="/contact" className={styles.primary} data-track="audit_click" data-track-label={`${track}_hero`}>
-            Get a free enquiry audit
+            Get a free visibility audit
           </Link>
           <Link href="#system" className={styles.secondary}>See how it works</Link>
         </div>
@@ -88,18 +88,19 @@ export function NicheLanding({ page }: { page: NichePage }) {
         <div className={styles.proof}>
           <div className={styles.proofImage} data-reveal>
             <Image
-              src="/images/projects/donation-dashboard/cover.png"
-              alt="A delivered dashboard with automated WhatsApp messaging"
+              src="/images/home/palan-01-laptop-and-phone.webp"
+              alt="The Palan IT Consultants website on a laptop and a phone"
               fill
               sizes="(max-width: 999px) 90vw, 50vw"
             />
           </div>
           <div className={styles.proofCopy}>
-            <p className={styles.eyebrow}>Proven building blocks</p>
+            <p className={styles.eyebrow}>Recent work</p>
             <h2 id={`${page.slug}-proof`} className={styles.sectionTitle} data-split>{page.proofTitle}</h2>
             <p>{page.proofBody}</p>
             <div className={styles.actions}>
-              <Link href="/work/donation-dashboard" className={styles.secondary}>WhatsApp automation case study</Link>
+              <a href="https://www.palanitconsultants.com.au/" className={styles.secondary} target="_blank" rel="noopener noreferrer">Visit the Palan website</a>
+              <Link href="/work/tax-websites" className={styles.secondary}>Tax firm websites</Link>
               <Link href="/work" className={styles.secondary}>All projects</Link>
             </div>
           </div>

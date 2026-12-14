@@ -11,9 +11,9 @@ import { PROJECTS } from "@/lib/projects"
 import styles from "./page.module.css"
 
 const CHAPTERS = [
-  { id: "build", name: "Build", title: "A first impression. A working product.", description: "Give your customers a clear experience and your team the software behind it. From a business website to the product you want to launch.", services: [SERVICE_OFFERINGS[0], SERVICE_OFFERINGS[1]], link: "/work", cta: "Explore the work" },
-  { id: "automate", name: "Automate", title: "Connect your tools. Give your team time.", description: "Use AI inside a useful workflow. Connect the repetitive steps, keep the context moving, and make room for your team to review the decisions.", services: [SERVICE_OFFERINGS[2], SERVICE_OFFERINGS[3]], link: "#service-scope", cta: "Explore AI capabilities" },
-  { id: "grow", name: "Grow", title: "Be found. Give people a reason to stay.", description: "Bring search, content, and the experience on your website into the same conversation. Help the right people understand your offer and take the next step.", services: [SERVICE_OFFERINGS[4], SERVICE_OFFERINGS[5]], link: "#service-scope", cta: "Explore growth capabilities" },
+  { id: "build", name: "Build", title: "A brand and website people trust.", description: "A clear brand and a fast website that turns a visit into a call, a booking or a quote request. When you need more, I build the software behind it too.", services: [SERVICE_OFFERINGS[0], SERVICE_OFFERINGS[1]], link: "/work", cta: "Explore the work" },
+  { id: "grow", name: "Grow", title: "Be found by the people nearby.", description: "Local SEO, a complete Google Business Profile and pages built around what people search for, so the right customers find you and take the next step.", services: [SERVICE_OFFERINGS[4], SERVICE_OFFERINGS[5]], link: "#service-scope", cta: "Explore growth capabilities" },
+  { id: "automate", name: "Automate", title: "Add the tools when you need them.", description: "Booking, follow-ups and AI workflows can come later, connected to your website and the tools you already use, with your team reviewing the decisions.", services: [SERVICE_OFFERINGS[2], SERVICE_OFFERINGS[3]], link: "#service-scope", cta: "Explore AI capabilities" },
 ]
 
 const PROCESS = [
@@ -24,8 +24,8 @@ const PROCESS = [
 ]
 
 const BUDGETS = [
-  { name: "Restaurant POS & kitchen systems", price: "From $1,490", timing: "3–6 weeks" },
   { name: "Business websites", price: "From $900", timing: "2–5 weeks" },
+  { name: "Restaurant POS & kitchen systems", price: "From $1,490", timing: "3–6 weeks" },
   { name: "Dashboards & internal tools", price: "From $900", timing: "3–7 weeks" },
   { name: "Booking & operations systems", price: "From $1,200", timing: "4–8 weeks" },
   { name: "SaaS & product MVPs", price: "From $2,500", timing: "6–14 weeks" },
@@ -96,11 +96,11 @@ export default function ServicesPage() {
       <JsonLd data={servicesPageSchema(SERVICE_FAQS)} />
       <section className={`${styles.container} ${styles.hero}`} aria-labelledby="services-heading">
         <div className={styles.heroCopy}>
-          <p className={styles.heroNote}>A development partner for your next move.</p>
-          <h1 id="services-heading" className={styles.heroHeading} aria-label="Build what your business needs next.">
-            <span className={styles.heroLine}><span>Build what</span></span><span className={styles.heroLine}><span>your business</span></span><span className={styles.heroLine}><span>needs next.</span></span>
+          <p className={styles.heroNote}>Websites, brand design and local SEO.</p>
+          <h1 id="services-heading" className={styles.heroHeading} aria-label="Get found. Look trusted. Get chosen.">
+            <span className={styles.heroLine}><span>Get found.</span></span><span className={styles.heroLine}><span>Look trusted.</span></span><span className={styles.heroLine}><span>Get chosen.</span></span>
           </h1>
-          <p className={styles.heroLead}>From your first impression to the systems behind it. I build websites, software, and practical AI workflows—and help people find what you offer.</p>
+          <p className={styles.heroLead}>I design your brand, build your website and set up your local SEO, so the people searching nearby find you and choose you. When you need more, I build the software and automation behind it too.</p>
           <div className={styles.heroActions}>
             <Link href="/contact" className={styles.primaryAction}><RollingText text="Discuss your project" /></Link>
             <Link href="#services" className={styles.exploreLink}>Explore the services</Link>
@@ -109,19 +109,19 @@ export default function ServicesPage() {
         <div className={styles.heroVisual} data-services-hero-visual>
           <svg className={styles.heroConnection} viewBox="0 0 600 600" fill="none" aria-hidden="true"><path d="M80 120 H370 Q450 120 450 200 V385 Q450 460 365 460 H130" /></svg>
           <figure className={styles.heroProduct} data-services-hero-card>
-            <div className={styles.heroProductLabel}><span>Commerce</span><span>Products, stock & orders</span></div>
-            <div className={styles.heroMainImage}><Image src="/images/projects/ecommerce-platform/cover.png" alt="A real product management interface from the e-commerce platform" fill loading="eager" sizes="(max-width: 999px) 85vw, 42vw" /></div>
+            <div className={styles.heroProductLabel}><span>Palan IT Consultants</span><span>Website design & build</span></div>
+            <div className={styles.heroMainImage}><Image src="/images/home/palan-05-home-browser.webp" alt="The Palan IT Consultants website home page" fill loading="eager" sizes="(max-width: 999px) 85vw, 42vw" /></div>
           </figure>
           <figure className={styles.heroAccounting} data-services-hero-card>
             <div className={styles.heroProductLabel}><span>Finaccont</span><span>Accounting software</span></div>
             <div className={styles.heroSmallImage}><Image src="/images/projects/finaccont/cover.png" alt="Finaccont accounting software interface" fill loading="eager" sizes="(max-width: 999px) 60vw, 25vw" /></div>
           </figure>
-          <p className={styles.heroVisualNote}>Real interfaces. Connected business workflows.</p>
+          <p className={styles.heroVisualNote}>Real websites and software I designed and built.</p>
         </div>
-        <div className={styles.heroRail}><p>For founders, business owners, and product teams.</p><span>Build. Automate. Grow.</span></div>
+        <div className={styles.heroRail}><p>For clinics, trades and local businesses.</p><span>Brand. Website. Local SEO.</span></div>
       </section>
 
-      <section id="services" className={`${styles.container} ${styles.chapters}`} aria-label="Build, Automate, and Grow services" data-services-stage>
+      <section id="services" className={`${styles.container} ${styles.chapters}`} aria-label="Build, Grow, and Automate services" data-services-stage>
         <div className={styles.chapterNav}>
           <div className={styles.chapterButtons} role="group" aria-label="Service chapters">
             {CHAPTERS.map((chapter) => <button key={chapter.id} type="button" data-services-chapter-button aria-controls={`services-${chapter.id}`}><span>{chapter.name}</span></button>)}

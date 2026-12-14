@@ -1,13 +1,13 @@
 import type { Metadata } from "next"
-import { Hero }        from "@/components/home/Hero"
-import { Leaks }       from "@/components/home/Leaks"
-import { System }      from "@/components/home/System"
-import { Audience }    from "@/components/home/Audience"
-import { FeaturedWork } from "@/components/home/FeaturedWork"
-import { About }        from "@/components/home/About"
-import { Testimonials } from "@/components/home/Testimonials"
-import { ContactCTA }   from "@/components/home/ContactCTA"
-import { HomeMotion } from "@/components/home/HomeMotion"
+import {
+  Panel,
+  StackHero,
+  StackServices,
+  StackWork,
+  StackJourney,
+} from "@/components/home/stack/StackSections"
+import { StackMotion } from "@/components/home/stack/StackMotion"
+import { About } from "@/components/home/About"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { createMetadata, homePageSchema, PAGE_SEO } from "@/lib/seo"
 
@@ -15,16 +15,16 @@ export const metadata: Metadata = createMetadata(PAGE_SEO.home)
 
 export default function HomePage() {
   return (
-    <HomeMotion>
+    <StackMotion>
       <JsonLd data={homePageSchema} />
-      <Hero />
-      <Leaks />
-      <System />
-      <Audience />
-      <FeaturedWork />
-      <Testimonials />
-      <About />
-      <ContactCTA />
-    </HomeMotion>
+      {/* A deck of panels that slide over each other, alternating porcelain and
+          ink. The story: the promise, what I do, the work, how it works (its
+          line runs on into who builds it, joined flush). */}
+      <StackHero />
+      <Panel tone="ink" label="What I do"><StackServices /></Panel>
+      <Panel tone="paper" label="Recent work"><StackWork /></Panel>
+      <Panel tone="ink" label="How it works" flow><StackJourney /></Panel>
+      <Panel tone="paper" label="Who builds it" flow><About /></Panel>
+    </StackMotion>
   )
 }

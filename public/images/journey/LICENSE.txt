@@ -1,0 +1,3 @@
+Step illustrations: unDraw (https://undraw.co) by Katerina Limpitsouni,
+via https://github.com/balazser/undraw-svg-collection (MIT License).
+Accent recoloured to the site jade.

@@ -17,6 +17,7 @@ import { GeistMono } from "geist/font/mono"
 import { Space_Grotesk } from "next/font/google"
 import { Navbar } from "@/components/layout/Navbar"
 import { SmoothScroll } from "@/components/layout/SmoothScroll"
+import { PageTransition } from "@/components/layout/PageTransition"
 import { Footer } from "@/components/layout/Footer"
 import { SiteIntro } from "@/components/layout/SiteIntro"
 import { JsonLd } from "@/components/seo/JsonLd"
@@ -119,6 +120,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body className="flex min-h-screen flex-col">
         <JsonLd data={siteSchema} />
         <SmoothScroll />
+        <PageTransition />
         <SiteIntro />
         <Navbar />
         <main className="flex-1">{children}</main>
