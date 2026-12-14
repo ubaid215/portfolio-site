@@ -108,7 +108,9 @@
   filter: blur(1.5rem);
   pointer-events: none;
 }
-.groundPlain::before { display: none; }
+/* Pages without the invitation (/contact, /book) keep the same dome; the
+   space above makes room for it to rise into. */
+.groundPlain { margin-top: calc(var(--dome) + 2rem); }
 
 .container {
   position: relative;
