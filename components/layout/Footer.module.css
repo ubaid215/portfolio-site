@@ -130,7 +130,7 @@
 .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
 .logoLink { display: inline-flex; border-radius: 0.5rem; }
 .logoLink:focus-visible { outline: 0.125rem solid #FFFFFF; outline-offset: 0.375rem; }
-.tagline { max-width: 22rem; margin: 0; color: rgba(255, 255, 255, 0.8); font-size: 1rem; line-height: 1.6; }
+.tagline { max-width: 24rem; margin: 0; color: rgba(255, 255, 255, 0.8); font-size: 1.125rem; line-height: 1.6; }
 
 .socials { display: flex; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
 /* 2.75rem: a comfortable target for a thumb. */
@@ -149,13 +149,13 @@
 
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
 .column ul { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
-.columnTitle { margin: 0 0 1rem; color: #FFFFFF; font-size: 0.875rem; font-weight: 600; }
+.columnTitle { margin: 0 0 1rem; color: #FFFFFF; font-size: 1rem; font-weight: 600; }
 /* Padded so each link is an easy target, without looking spaced out. */
 .link {
   display: inline-block;
   padding-block: 0.35rem;
   color: rgba(255, 255, 255, 0.72);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   text-decoration: none;
   transition: color 250ms ease;
 }
@@ -170,7 +170,7 @@
   margin-top: clamp(4rem, 7vw, 6.5rem);
   padding-top: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
 }
 .bottom p { margin: 0; color: rgba(255, 255, 255, 0.72); }
 .email { color: rgba(255, 255, 255, 0.72); text-decoration: none; }

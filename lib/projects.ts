@@ -27,6 +27,7 @@ export interface Project {
   accentColor: string     // per-project accent override
   mockupColor: string     // bg color for screenshot placeholders
   coverImage: string      // card cover — /public/projects/{slug}/cover.png
+  mockupImage?: string    // the same work shown on devices, for showcase cards
   screenshots: {
     src: string           // /public/images/projects/{slug}/screen-1.png …
     alt: string
@@ -68,6 +69,7 @@ export const PROJECTS: Project[] = [
     accentColor: "#00D9A6",
     mockupColor: "#111827",
     coverImage: "/images/projects/ecommerce-platform/cover.png",
+    mockupImage: "/images/mockups/ecommerce-platform.webp",
     screenshots: [
       { src: "/images/projects/ecommerce-platform/screen-1.png", alt: "Dashboard overview", span: true },
       { src: "/images/projects/ecommerce-platform/screen-2.png", alt: "Product CMS", span: false },
@@ -108,6 +110,7 @@ export const PROJECTS: Project[] = [
     accentColor: "#00D9A6",
     mockupColor: "#1C2333",
     coverImage: "/images/projects/school-management/cover.png",
+    mockupImage: "/images/mockups/school-management.webp",
     screenshots: [
       { src: "/images/projects/school-management/screen-1.png", alt: "Admin dashboard", span: true },
       { src: "/images/projects/school-management/screen-2.png", alt: "Teacher portal — student overview", span: false },
@@ -148,6 +151,7 @@ export const PROJECTS: Project[] = [
     accentColor: "#00D9A6",
     mockupColor: "#1C1010",
     coverImage: "/images/projects/restaurant-pos/cover.png",
+    mockupImage: "/images/mockups/restaurant-pos.webp",
     screenshots: [
       { src: "/images/projects/restaurant-pos/screen-1.png", alt: "POS order view", span: true },
       { src: "/images/projects/restaurant-pos/screen-2.png", alt: "Restaurant menu", span: false },
@@ -227,6 +231,7 @@ export const PROJECTS: Project[] = [
     accentColor: "#00D9A6",
     mockupColor: "#12151F",
     coverImage: "/images/projects/tax-websites/cover.png",
+    mockupImage: "/images/mockups/tax-websites.webp",
     screenshots: [
       { src: "/images/projects/tax-websites/screen-1.png", alt: "Homepage hero", span: true },
       { src: "/images/projects/tax-websites/screen-2.png", alt: "Firm vision and approach", span: false },

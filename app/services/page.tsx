@@ -12,7 +12,7 @@ import styles from "./page.module.css"
 
 const CHAPTERS = [
   { id: "build", name: "Build", title: "A brand and website people trust.", description: "A clear brand and a fast website that turns a visit into a call, a booking or a quote request. When you need more, I build the software behind it too.", services: [SERVICE_OFFERINGS[0], SERVICE_OFFERINGS[1]], link: "/work", cta: "Explore the work" },
-  { id: "grow", name: "Grow", title: "Be found by the people nearby.", description: "Local SEO, a complete Google Business Profile and pages built around what people search for, so the right customers find you and take the next step.", services: [SERVICE_OFFERINGS[4], SERVICE_OFFERINGS[5]], link: "#service-scope", cta: "Explore growth capabilities" },
+  { id: "grow", name: "Grow", title: "Be found by the people nearby.", description: "SEO and AI search: a complete Google Business Profile and pages built around what people search for, so the right customers find you on Google and in AI answers, and take the next step.", services: [SERVICE_OFFERINGS[4], SERVICE_OFFERINGS[5]], link: "#service-scope", cta: "Explore growth capabilities" },
   { id: "automate", name: "Automate", title: "Add the tools when you need them.", description: "Booking, follow-ups and AI workflows can come later, connected to your website and the tools you already use, with your team reviewing the decisions.", services: [SERVICE_OFFERINGS[2], SERVICE_OFFERINGS[3]], link: "#service-scope", cta: "Explore AI capabilities" },
 ]
 
@@ -96,11 +96,11 @@ export default function ServicesPage() {
       <JsonLd data={servicesPageSchema(SERVICE_FAQS)} />
       <section className={`${styles.container} ${styles.hero}`} aria-labelledby="services-heading">
         <div className={styles.heroCopy}>
-          <p className={styles.heroNote}>Websites, brand design and local SEO.</p>
+          <p className={styles.heroNote}>Websites, brand design, SEO &amp; AI search.</p>
           <h1 id="services-heading" className={styles.heroHeading} aria-label="Get found. Look trusted. Get chosen.">
             <span className={styles.heroLine}><span>Get found.</span></span><span className={styles.heroLine}><span>Look trusted.</span></span><span className={styles.heroLine}><span>Get chosen.</span></span>
           </h1>
-          <p className={styles.heroLead}>I design your brand, build your website and set up your local SEO, so the people searching nearby find you and choose you. When you need more, I build the software and automation behind it too.</p>
+          <p className={styles.heroLead}>I design your brand, build your website and set up your SEO for Google and AI search, so the people looking for you find you and choose you. When you need more, I build the software and automation behind it too.</p>
           <div className={styles.heroActions}>
             <Link href="/contact" className={styles.primaryAction}><RollingText text="Discuss your project" /></Link>
             <Link href="#services" className={styles.exploreLink}>Explore the services</Link>
@@ -118,7 +118,7 @@ export default function ServicesPage() {
           </figure>
           <p className={styles.heroVisualNote}>Real websites and software I designed and built.</p>
         </div>
-        <div className={styles.heroRail}><p>For clinics, trades and local businesses.</p><span>Brand. Website. Local SEO.</span></div>
+        <div className={styles.heroRail}><p>For clinics, trades and local businesses.</p><span>Brand. Website. SEO &amp; AI search.</span></div>
       </section>
 
       <section id="services" className={`${styles.container} ${styles.chapters}`} aria-label="Build, Grow, and Automate services" data-services-stage>

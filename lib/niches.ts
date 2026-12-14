@@ -51,8 +51,8 @@ export const NICHES: Record<NichePage["slug"], NichePage> = {
     eyebrow: "For dental, aesthetic, skin and physio clinics",
     title: "Look like the clinic patients trust.",
     lead:
-      "Before they ever call, patients search nearby, compare a few clinics and judge them on their website, photos and reviews. I design your brand, build your website and set up your local SEO, so your clinic is the one they find and choose.",
-    rail: ["Brand design", "Clinic website", "Local SEO and Google profile"],
+      "Before they ever call, patients search nearby, compare a few clinics and judge them on their website, photos and reviews. I design your brand, build your website and set up your SEO for Google and AI search, so your clinic is the one they find and choose.",
+    rail: ["Brand design", "Clinic website", "SEO, AI search and Google profile"],
     problemsTitle: "Why good clinics get passed over.",
     problemsIntro:
       "The care you give doesn't show up in a search result. What patients see first is your listing, your website and your reviews.",
@@ -77,7 +77,7 @@ export const NICHES: Record<NichePage["slug"], NichePage> = {
       "Design and build your clinic website",
       "Set up and complete your Google Business Profile",
       "Write the structure for treatment and area pages",
-      "Look after the site and your local SEO after launch",
+      "Look after the site and your SEO after launch",
     ],
     proofTitle: "Websites already working for real businesses.",
     proofBody:
@@ -90,7 +90,7 @@ export const NICHES: Record<NichePage["slug"], NichePage> = {
     ],
     faqs: [
       { question: "I already have a logo. Do I need a new brand?", answer: "Not always. If your logo works, I build on it with consistent colours, type and photo style. If it's holding you back, I'll say so in the audit and explain why." },
-      { question: "What does local SEO actually include?", answer: "A complete Google Business Profile, a page for each treatment and area you serve, the titles and structure search engines read, and a simple way to collect reviews." },
+      { question: "What does SEO and AI search actually include?", answer: "A complete Google Business Profile, a page for each treatment and area you serve, the titles and structure Google and AI assistants like ChatGPT read, and a simple way to collect reviews." },
       { question: "Can you add online booking?", answer: "Yes, as an add-on. It can link to the booking software you already use, or send requests to your team to confirm." },
       { question: "Can you work with a clinic outside Pakistan?", answer: "Yes. I work remotely with clients worldwide. The audit, design reviews and handover all happen over video calls, with overlap hours agreed at the start." },
       { question: "How much does it cost?", answer: "It depends on what your clinic needs, so you get a fixed written quote after the free audit. There is no hourly billing." },
@@ -104,8 +104,8 @@ export const NICHES: Record<NichePage["slug"], NichePage> = {
     eyebrow: "For roofing, HVAC, plumbing and electrical businesses",
     title: "Be the name they call first.",
     lead:
-      "A homeowner with a problem searches nearby, looks at a few companies and calls the one that looks most reliable. I design your brand, build your website and set up your local SEO, so that company is yours.",
-    rail: ["Brand design", "Website with service pages", "Local SEO and Google profile"],
+      "A homeowner with a problem searches nearby, looks at a few companies and calls the one that looks most reliable. I design your brand, build your website and set up your SEO for Google and AI search, so that company is yours.",
+    rail: ["Brand design", "Website with service pages", "SEO, AI search and Google profile"],
     problemsTitle: "Why good trades get passed over.",
     problemsIntro:
       "Your work speaks for itself once you're on site. Before that, homeowners judge you on your listing, your website and your reviews.",
@@ -130,7 +130,7 @@ export const NICHES: Record<NichePage["slug"], NichePage> = {
       "Design and build your website and quote request form",
       "Set up and complete your Google Business Profile",
       "Write the structure for service and area pages",
-      "Look after the site and your local SEO after launch",
+      "Look after the site and your SEO after launch",
     ],
     proofTitle: "Websites already working for real businesses.",
     proofBody:
@@ -143,7 +143,7 @@ export const NICHES: Record<NichePage["slug"], NichePage> = {
     ],
     faqs: [
       { question: "I already have a logo. Do I need a new brand?", answer: "Not always. If your logo works, I build on it with consistent colours and type for your van, uniforms and website. If it's holding you back, I'll say so in the audit." },
-      { question: "What does local SEO actually include?", answer: "A complete Google Business Profile, a page for each service and area you cover, the titles and structure search engines read, and a simple way to collect reviews." },
+      { question: "What does SEO and AI search actually include?", answer: "A complete Google Business Profile, a page for each service and area you cover, the titles and structure Google and AI assistants like ChatGPT read, and a simple way to collect reviews." },
       { question: "Do you run Google Ads?", answer: "No. I focus on how you show up in local search and how your website turns visits into calls. If you run ads, a better site makes every click worth more." },
       { question: "Can you work with a business in the US or UK?", answer: "Yes. I work remotely with clients worldwide. The audit, design reviews and handover happen over video calls, with overlap hours agreed at the start." },
       { question: "How much does it cost?", answer: "It depends on what your business needs, so you get a fixed written quote after the free audit. There is no hourly billing." },

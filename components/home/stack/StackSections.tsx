@@ -135,7 +135,7 @@ const SERVICE_ICONS: Record<string, ReactNode> = {
 
 const SERVICES = [
   { id: "websites", title: "Websites", tag: "Turn visits into enquiries", body: "Designed and built to load fast on a phone and make the next step obvious: call, book or ask for a quote.", includes: ["Logo & brand", "Design & build", "Phone first", "Booking & quote forms"], href: "/services#services-build" },
-  { id: "seo", title: "Local SEO", tag: "Show up when they search", body: "A complete Google profile, a page for every service and area you cover, and a simple way to collect reviews.", includes: ["Google Business Profile", "Service & area pages", "Reviews"], href: "/services#services-grow" },
+  { id: "seo", title: "SEO & AI search", tag: "Show up when they search", body: "Found on Google and in AI answers like ChatGPT: a complete Google profile, a page for every service and area you cover, and a simple way to collect reviews.", includes: ["Google Business Profile", "Service & area pages", "AI-ready content", "Reviews"], href: "/services#services-grow" },
   { id: "dashboards", title: "Dashboards", tag: "See it all on one screen", body: "Sales, bookings, stock and staff in one place, so you stop chasing numbers across five spreadsheets.", includes: ["Live numbers", "Reports", "Staff access"], href: "/services#services-automate" },
   { id: "pos", title: "POS systems", tag: "Sell faster at the counter", body: "A till made for how you sell: quick checkout, stock that updates itself and end-of-day totals that add up.", includes: ["Checkout", "Stock", "Receipts", "Daily reports"], href: "/services#services-automate" },
 ]
@@ -207,10 +207,10 @@ export function StackServices() {
    you scroll (see StackMotion); on phones, and with reduced motion, it is a
    row you swipe. */
 const WORK = [
-  { name: "Palan IT Consultants", kind: "Brand and website for an IT consultancy in Canberra", image: "/images/home/palan-01-laptop-and-phone.webp", href: "https://www.palanitconsultants.com.au/", external: true },
-  { name: "Tax Praxis", kind: "A tax firm website built to turn visits into enquiries", image: "/images/projects/tax-websites/cover.png", href: "/work/tax-websites", external: false },
-  { name: "Restaurant POS", kind: "Ordering, a kitchen screen and daily takings in one system", image: "/images/projects/restaurant-pos/cover.png", href: "/work/restaurant-pos", external: false },
-  { name: "School management", kind: "Attendance, fees and grades for staff, students and parents", image: "/images/projects/school-management/cover.png", href: "/work/school-management", external: false },
+  { name: "Palan IT Consultants", kind: "Brand and website for an IT consultancy in Canberra", image: "/images/mockups/palan-it.webp", href: "https://www.palanitconsultants.com.au/", external: true },
+  { name: "Tax Praxis", kind: "A tax firm website built to turn visits into enquiries", image: "/images/mockups/tax-websites.webp", href: "/work/tax-websites", external: false },
+  { name: "Restaurant POS", kind: "Ordering, a kitchen screen and daily takings in one system", image: "/images/mockups/restaurant-pos.webp", href: "/work/restaurant-pos", external: false },
+  { name: "School management", kind: "Attendance, fees and grades for staff, students and parents", image: "/images/mockups/school-management.webp", href: "/work/school-management", external: false },
 ]
 
 export function StackWork() {

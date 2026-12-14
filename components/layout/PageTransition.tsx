@@ -15,7 +15,7 @@ const HOP = CustomEase.create("pageHop", "0.9, 0, 0.1, 1")
 const PAGE_HOOKS: Record<string, string> = {
   "/": "Get found. Look trusted. Get chosen.",
   "/work": "Websites and brands built to be chosen.",
-  "/services": "Website, brand and local SEO, done together.",
+  "/services": "Website, brand, SEO and AI search, done together.",
   "/about": "Meet the person who builds it.",
   "/contact": "Let\u2019s get you found locally.",
   "/book": "Let\u2019s talk it through.",
