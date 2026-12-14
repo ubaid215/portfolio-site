@@ -1,0 +1,752 @@
+/* Stacked-panel homepage. Each panel sets its own colours through the --p-*
+   variables, and everything inside reads them, so a section looks right on
+   ink, porcelain or jade. Global headings and paragraphs carry the ink
+   colour, so text here always sets its colour explicitly. */
+
+.deck { overflow-x: clip; }
+
+/* ── Panels ───────────────────────────────────────────────────────────── */
+
+.panelSlot { display: contents; }
+
+.panel {
+  --p-bg: var(--bg);
+  --p-fg: var(--fg);
+  --p-sub: var(--fg-sub);
+  --p-muted: var(--fg-muted);
+  --p-line: rgba(21, 21, 20, 0.12);
+  --p-card: #FFFFFF;
+  --p-pill-bg: #151514;
+  --p-pill-fg: #FFFFFF;
+  --p-dot: var(--accent-bright);
+  position: relative;
+  margin-top: -2rem;
+  border-radius: 2rem 2rem 0 0;
+  background: var(--p-bg);
+  color: var(--p-fg);
+}
+
+
+.panel_ink {
+  --p-bg: #151514;
+  --p-fg: #FFFFFF;
+  --p-sub: rgba(255, 255, 255, 0.72);
+  --p-muted: rgba(255, 255, 255, 0.5);
+  --p-line: rgba(255, 255, 255, 0.12);
+  --p-card: rgba(255, 255, 255, 0.05);
+  --p-pill-bg: #FFFFFF;
+  --p-pill-fg: #151514;
+}
+
+.panel_jade {
+  --p-bg: var(--accent-feature);
+  --p-fg: #FFFFFF;
+  --p-sub: rgba(255, 255, 255, 0.85);
+  --p-muted: rgba(255, 255, 255, 0.65);
+  --p-line: rgba(255, 255, 255, 0.2);
+  --p-pill-bg: #FFFFFF;
+  --p-pill-fg: var(--accent-feature);
+  --p-dot: #FFFFFF;
+}
+
+/* Joined flush to the panel before it: no overlap and no slide-over. */
+.panel.panelFlow { margin-top: 0; border-radius: 0; }
+
+.panelInner { position: relative; transform-origin: 50% 0; }
+
+/* Darkens the panel as the next one slides over it (StackMotion). */
+.panelInner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+  opacity: var(--cover, 0);
+  pointer-events: none;
+}
+
+.block {
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: clamp(6rem, 11vw, 9.5rem) var(--section-pad-inline);
+}
+
+/* Full width: no max width, only the page's side padding. */
+.blockWide { max-width: none; }
+
+/* ── Type and small parts ─────────────────────────────────────────────── */
+
+.stop { color: var(--accent-bright); }
+.panel_jade .stop { color: #FFFFFF; }
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  color: var(--p-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.labelDot { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--p-dot); }
+
+.title,
+.heroTitle,
+.wallTitle,
+.whyTitle,
+.ctaTitle {
+  margin: 1.5rem 0 0;
+  color: var(--p-fg);
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.title { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.aside p { margin: 0 0 1.5rem; color: var(--p-sub); font-size: 1.0625rem; line-height: 1.6; }
+
+.pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 0.45rem 0.45rem 0.45rem 1.4rem;
+  border-radius: 999px;
+  background: var(--p-pill-bg);
+  color: var(--p-pill-fg);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 400ms ease;
+}
+
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--action-hover);
+  transform: translateY(101%);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pill:hover { color: #FFFFFF; }
+.pill:hover::before { transform: none; }
+.pill:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 4px; }
+
+.pillIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--accent-feature);
+  color: #FFFFFF;
+  transition: background-color 400ms ease;
+}
+
+.pillIcon svg {
+  grid-area: 1 / 1;
+  width: 1rem;
+  height: 1rem;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pillIcon svg + svg { transform: translate(-150%, 150%); }
+.pill:hover .pillIcon { background: rgba(255, 255, 255, 0.18); }
+.pill:hover .pillIcon svg:first-child { transform: translate(150%, -150%); }
+.pill:hover .pillIcon svg + svg { transform: none; }
+.panel_jade .pill:hover { color: var(--accent-feature); }
+.panel_jade .pill::before { background: var(--jade-100); }
+
+/* Padding grows the tap area to about 2.75rem (44px) without moving the text. */
+.textLink { position: relative; display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; color: var(--p-fg); font-size: 0.9375rem; font-weight: 500; text-decoration: none; }
+
+.textLink::before,
+.textLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: calc(0.75rem - 0.3em);
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.textLink::after { background: var(--accent-bright); transform: scaleX(0); transform-origin: left; }
+.textLink:hover::before { transform: scaleX(0); }
+.textLink:hover::after { transform: scaleX(1); transition-delay: 150ms; }
+.panel_jade .textLink::after { background: #FFFFFF; }
+
+/* Letter roll: each letter has a twin waiting below; on hover the first
+   tips back and away while the twin rolls up into place. */
+.roll { display: inline-flex; }
+.rollChar { position: relative; display: inline-block; perspective: 8em; }
+.rollChar > span {
+  display: inline-block;
+  transform-origin: 50% 50% -0.4em;
+  backface-visibility: hidden;
+  transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1), opacity 450ms ease;
+  transition-delay: calc(var(--i) * 18ms);
+}
+.rollChar > span + span { position: absolute; top: 0; left: 0; opacity: 0; transform: translateY(40%) rotateX(-90deg); }
+.textLink:hover .rollChar > span:first-child,
+.textLink:focus-visible .rollChar > span:first-child { opacity: 0; transform: translateY(-40%) rotateX(90deg); }
+.textLink:hover .rollChar > span + span,
+.textLink:focus-visible .rollChar > span + span { opacity: 1; transform: none; }
+.textLink:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 0.5em; border-radius: 0.25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rollChar > span { transition: none; }
+}
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.75rem; margin-top: 2.25rem; }
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+
+.heroPanel { margin-top: 0; padding-bottom: 2rem; border-radius: 0; }
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 5rem var(--section-pad-inline) 9rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+.ascii {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-mono);
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 94%, transparent 100%);
+}
+
+/* Each phrase is a mask its words rise inside. The padding keeps
+   descenders from being clipped. */
+.phrase { display: inline-block; overflow: clip; padding-bottom: 0.12em; margin-bottom: -0.12em; white-space: nowrap; vertical-align: top; }
+.phrase > span { display: inline-block; }
+
+.heroText { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+
+.heroTitle { font-size: clamp(2.25rem, 5.6vw, 5.25rem); line-height: 1.12; }
+
+/* The changing words. The first option sits in the flow; the others wait
+   on top of it. Once animated, every option leaves the flow and the slot is
+   sized to the word it shows. A soft jade wash marks what changes. */
+.rotator {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.08em 0.1em;
+  overflow: clip;
+  border-radius: 0.1em;
+  background: rgb(15 135 99 / 0.12);
+  color: var(--jade-700);
+  white-space: nowrap;
+  vertical-align: top;
+}
+.rotator[data-live]::before { content: "\200B"; }
+.rotatorWord { display: inline-block; white-space: nowrap; perspective: 8em; }
+.rotatorWord:not([data-active]),
+.rotator[data-live] .rotatorWord { position: absolute; top: 0; left: 0.08em; }
+.rotatorWord:not([data-active]) { visibility: hidden; }
+.rotatorChar { display: inline-block; transform-origin: 50% 50% -0.4em; backface-visibility: hidden; will-change: transform; }
+
+.heroLead { max-width: 34rem; margin: 1.5rem 0 0; color: var(--p-sub); font-size: 1.125rem; line-height: 1.6; }
+
+.hero .actions { justify-content: center; margin-top: 2.5rem; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroTitle,
+  .hero [data-hero-fade] { visibility: hidden; animation: heroFallback 0s 6s forwards; }
+}
+
+@keyframes heroFallback { to { visibility: visible; } }
+
+/* ── Services ─────────────────────────────────────────────────────────── */
+
+.serviceList { position: relative; margin: 0; padding: 0; border-top: 1px solid var(--p-line); list-style: none; }
+.serviceList li { border-bottom: 1px solid var(--p-line); }
+
+.serviceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.25rem 0.25rem;
+  color: var(--p-fg);
+  text-decoration: none;
+}
+
+.serviceName {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.serviceName > span { display: flex; flex-direction: column; gap: 0.5rem; }
+.serviceName small { color: var(--p-muted); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.serviceBody { color: var(--p-sub); font-size: 0.9375rem; line-height: 1.6; }
+
+/* The icon redraws its lines on hover, in jade. */
+.serviceIcon { flex: none; width: 0.9em; height: 0.9em; color: var(--p-muted); transition: color 400ms ease; }
+.serviceIcon * { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.serviceRow:hover .serviceIcon,
+.serviceRow:focus-visible .serviceIcon { color: var(--accent-bright); }
+.serviceRow:hover .serviceIcon *,
+.serviceRow:focus-visible .serviceIcon * { animation: drawLine 900ms cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes drawLine { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.serviceTags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.serviceTags span { padding: 0.3rem 0.75rem; border: 1px solid var(--p-line); border-radius: 999px; color: var(--p-sub); font-size: 0.75rem; }
+
+/* Arrow button: on hover the arrow leaves up and right while a second one
+   comes in from the bottom left, and the circle fills with jade. */
+.serviceButton {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--p-line);
+  border-radius: 50%;
+  transition: background-color 400ms ease, border-color 400ms ease, transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.serviceButton svg { grid-area: 1 / 1; width: 1.1rem; height: 1.1rem; transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1); }
+.serviceButton svg + svg { transform: translate(-160%, 160%); }
+.serviceRow:hover .serviceName,
+.serviceRow:focus-visible .serviceName { transform: translateX(1rem); }
+.serviceRow:hover .serviceButton,
+.serviceRow:focus-visible .serviceButton { border-color: var(--accent-feature); background: var(--accent-feature); transform: rotate(45deg); }
+.serviceRow:hover .serviceButton svg:first-child,
+.serviceRow:focus-visible .serviceButton svg:first-child { transform: translate(160%, -160%); }
+.serviceRow:hover .serviceButton svg + svg,
+.serviceRow:focus-visible .serviceButton svg + svg { transform: none; }
+.serviceRow:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 4px; }
+
+/* Hover photo for the services: landscape, and pointer-only (see StackMotion). */
+.audiencePreview.servicePreview { width: 18rem; height: 12rem; margin: -6rem 0 0 -9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceRow:hover .serviceIcon *,
+  .serviceRow:focus-visible .serviceIcon * { animation: none; }
+}
+
+/* ── Work gallery ─────────────────────────────────────────────────────── */
+
+/* One row of equal landscape cards, edge to edge. By default it is a row
+   you swipe, snapping to each card. On wide screens with motion allowed,
+   StackMotion sets [data-pinned]: the row then sticks to the screen while
+   the page scroll moves it sideways. */
+.workScroller { position: relative; margin-inline: calc(-1 * var(--section-pad-inline)); }
+
+.workSticky { position: relative; }
+
+.workTrack {
+  position: relative;
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  padding-inline: var(--section-pad-inline);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--section-pad-inline);
+  scrollbar-width: none;
+}
+
+.workTrack::-webkit-scrollbar { display: none; }
+
+.shot {
+  position: relative;
+  display: block;
+  flex: 0 0 min(40vw, calc((100svh - 20rem) * 1.6));
+  color: var(--p-fg);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+/* Every image fills its card. The image layer is a little wider than the
+   card so it can drift against the row's movement without showing an edge. */
+.shotMedia {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--bg-sub);
+}
+
+.shotImage { position: absolute; inset: 0 -4%; display: block; }
+.shotImage img { object-fit: cover; object-position: center top; }
+.shot:first-child .shotImage img { object-position: center; }
+.shotMedia img { transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1); }
+.shot:hover .shotMedia img,
+.shot:focus-visible .shotMedia img { transform: scale(1.03); }
+.shot:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 6px; border-radius: 1.25rem; }
+
+.shotName { display: block; margin-top: 1.25rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.04em; }
+.shotKind { display: block; margin-top: 0.35rem; color: var(--p-muted); font-size: 0.9375rem; }
+
+.workScroller[data-pinned] .workSticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.workScroller[data-pinned] .workTrack { overflow: visible; scroll-snap-type: none; will-change: transform; }
+
+.galleryMore { display: flex; justify-content: center; margin-top: 2.5rem; }
+
+.galleryCursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: -2.75rem 0 0 -2.75rem;
+  border-radius: 50%;
+  background: #151514;
+  color: #FFFFFF;
+  font-size: 0.8125rem;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.4;
+  transition: opacity 300ms ease, scale 500ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.galleryCursor[data-active] { opacity: 1; scale: 1; }
+
+/* ── Statement and range ──────────────────────────────────────────────── */
+
+.rangeHead { margin-bottom: clamp(4rem, 8vw, 6rem); }
+
+.statement {
+  max-width: 64rem;
+  margin: 1.75rem 0 0;
+  color: var(--p-fg);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.range {
+  margin: 0;
+  color: var(--p-fg);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+}
+
+.rangeDot { display: inline-block; width: 0.18em; height: 0.18em; margin: 0 0.25em 0.18em 0.3em; border-radius: 50%; background: var(--accent-bright); vertical-align: middle; }
+
+/* ── Journey: the line that draws itself through the process ─────────── */
+
+.journey { position: relative; }
+
+/* The line sits behind the text; badges cover it where it passes. */
+.journeyLine { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.journey > .block { position: relative; z-index: 1; }
+
+.journeyGlow,
+.journeyPath { fill: none; stroke: var(--jade-400); stroke-linecap: round; stroke-linejoin: round; }
+.journeyGlow { stroke-opacity: 0.16; stroke-width: 1.5rem; }
+.journeyPath { stroke-width: 0.4rem; }
+
+/* A soft light at the tip while the line is drawing. */
+.journeyHead { r: 0.55rem; fill: var(--jade-200); opacity: 0; filter: drop-shadow(0 0 0.6rem var(--jade-400)); transition: opacity 300ms ease; }
+.journey[data-drawing] .journeyHead { opacity: 1; }
+
+/* Points the line passes through. */
+.journeyPoint { position: absolute; width: 0; height: 0; pointer-events: none; }
+.journeyProcess { position: relative; }
+.journeyStart { top: 0; left: 50%; }
+.journeyEnd { bottom: 0; left: 50%; }
+
+.journeyIntro { max-width: min(34rem, 42%); margin-bottom: clamp(5rem, 10vw, 8rem); }
+.journeyIntro p { margin: 1.75rem 0 1.5rem; color: var(--p-sub); font-size: 1.0625rem; line-height: 1.6; }
+
+.journeySteps { display: grid; gap: clamp(6rem, 13vw, 12rem); margin: 0; padding: 0 0 clamp(6rem, 12vw, 10rem); list-style: none; }
+
+/* The steps zigzag across the panel; the line swings between them. */
+.journeyStep {
+  --x: 0%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  width: min(32rem, 100%);
+  margin-left: min(var(--x), calc(100% - 32rem));
+}
+/* Right-hand steps sit against the right edge and left-hand ones against
+   the left (the width cap keeps them inside), so the line has room to
+   swing wide between them. */
+.journeyStep:nth-child(1) { --x: 100%; }
+.journeyStep:nth-child(2) { --x: 0%; }
+.journeyStep:nth-child(3) { --x: 88%; }
+.journeyStep:nth-child(4) { --x: 4%; }
+.journeyStep:nth-child(5) { --x: 100%; }
+.journeyStep:nth-child(6) { --x: 2%; }
+
+/* Steps on the left keep their text on the left of the badge, so the line
+   always leaves a badge on the side with no text. */
+.journeyStep:nth-child(even) { grid-template-columns: minmax(0, 1fr) auto; text-align: right; }
+.journeyStep:nth-child(even) .journeyBadge { order: 2; }
+
+/* A small porcelain card holding the step's illustration; the line runs
+   behind it, through its centre. */
+.journeyBadge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 10rem;
+  height: 7.5rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  background: var(--bg);
+  transition: border-color 500ms ease, opacity 450ms ease, scale 700ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.journeyBadge img { position: absolute; inset: 0.75rem; width: calc(100% - 1.5rem); height: calc(100% - 1.5rem); object-fit: contain; }
+
+.journeyText { padding-top: 0.35rem; transition: opacity 600ms ease 150ms, translate 700ms cubic-bezier(0.22, 1, 0.36, 1) 150ms; }
+.stepKicker { color: var(--p-muted); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.journeyText h3 { margin: 0.75rem 0 0; color: var(--p-fg); font-family: var(--font-display); font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+.journeyText p { margin: 0.9rem 0 0; color: var(--p-sub); font-size: 0.9375rem; line-height: 1.6; }
+
+/* While the line draws, steps wait dimmed until it reaches them. */
+/* The text stays hidden too, and follows its card in a moment later. */
+.journey[data-animate] .journeyStep:not([data-reached]) .journeyText { opacity: 0; translate: 0 1.5rem; transition-delay: 0ms; }
+/* A step's card stays hidden until the line reaches it, then pops in. */
+.journey[data-animate] .journeyStep:not([data-reached]) .journeyBadge { opacity: 0; scale: 0.6; }
+.journeyStep[data-reached] .journeyBadge,
+.journey:not([data-animate]) .journeyBadge { border-color: var(--jade-400); }
+
+/* ── Why ──────────────────────────────────────────────────────────────── */
+
+.why {
+  position: relative;
+  min-height: 110svh;
+  padding: clamp(7rem, 12vw, 10rem) var(--section-pad-inline);
+  overflow: hidden;
+}
+
+.whyPhoto { position: absolute; width: clamp(9rem, 15vw, 15rem); aspect-ratio: 3 / 4; overflow: hidden; margin: 0; border-radius: 1.5rem; }
+.whyPhoto img { object-fit: cover; }
+.whyLeft { top: 14%; left: 2%; }
+.whyRight { right: 2%; bottom: 12%; }
+
+.whyCenter { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; max-width: 44rem; margin-inline: auto; text-align: center; }
+.whyTitle { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+
+.principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; margin: 4rem 0 0; padding: 0; list-style: none; text-align: left; }
+.principles h3 { margin: 0; padding-top: 1rem; border-top: 1px solid var(--p-line); color: var(--p-fg); font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; letter-spacing: -0.04em; }
+.principles p { margin: 0.5rem 0 0; color: var(--p-sub); font-size: 0.9375rem; line-height: 1.6; }
+
+/* ── Who I help ───────────────────────────────────────────────────────── */
+
+.audience { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2.5rem; }
+
+.audienceList { position: relative; margin: 0; padding: 0; border-top: 1px solid var(--p-line); list-style: none; }
+.audienceRow { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--p-line); }
+
+.audienceRow a { position: relative; display: flex; align-items: center; gap: 1.25rem; padding: 1.5rem 0.5rem; color: var(--p-fg); text-decoration: none; }
+
+.audienceRow a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #151514;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.audienceName { flex: 1; font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2.35rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1.1; transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), color 400ms ease; }
+.audienceNote { color: var(--p-muted); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 400ms ease; }
+
+.audienceRow a:hover::before,
+.audienceRow a:focus-visible::before { transform: none; }
+.audienceRow a:hover .audienceName,
+.audienceRow a:focus-visible .audienceName { color: #FFFFFF; transform: translateX(1rem); }
+.audienceRow a:hover .audienceNote,
+.audienceRow a:focus-visible .audienceNote { color: var(--accent-bright); }
+.audienceRow a:focus-visible { outline: none; }
+
+.audiencePreview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 12rem;
+  height: 15rem;
+  margin: -7.5rem 0 0 -6rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 30px 60px -20px rgba(21, 21, 20, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  scale: 0.6;
+  rotate: -10deg;
+  transition: opacity 350ms ease, scale 500ms cubic-bezier(0.22, 1, 0.36, 1), rotate 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.audiencePreview[data-active] { opacity: 1; scale: 1; rotate: -3deg; }
+.audiencePreview span { position: absolute; inset: 0; opacity: 0; transition: opacity 500ms ease; }
+.audiencePreview span[data-active] { opacity: 1; }
+.audiencePreview img { object-fit: cover; }
+
+/* ── Jade wall ────────────────────────────────────────────────────────── */
+
+.wallBlock {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.wallText { position: relative; z-index: 1; padding: clamp(6rem, 10vw, 8rem) 0 clamp(6rem, 10vw, 8rem) max(var(--section-pad-inline), calc((100vw - 1360px) / 2 + var(--section-pad-inline))); }
+.wallText p { max-width: 26rem; margin: 1.5rem 0 2rem; color: var(--p-sub); font-size: 1.0625rem; line-height: 1.6; }
+.wallTitle { font-size: clamp(2.4rem, 5vw, 4.75rem); }
+
+.wall { position: relative; align-self: stretch; overflow: hidden; }
+
+.wallPlane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(3, 16rem);
+  gap: 1rem;
+  transform: translate(-45%, -50%) perspective(1600px) rotateX(24deg) rotateZ(-14deg);
+}
+
+.wallColumn { display: grid; gap: 1rem; align-content: start; }
+.wallColumn:nth-child(2) { margin-top: -6rem; }
+
+.wallTile { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0.9rem; background: var(--jade-800); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5); }
+.wallTile img { object-fit: cover; object-position: top; }
+
+/* ── Client stories ───────────────────────────────────────────────────── */
+
+.clientRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+
+.clientCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border: 1px solid var(--p-line);
+  border-radius: 1.5rem;
+  background: var(--p-card);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), border-color 400ms ease;
+}
+
+.clientCard:hover { transform: translateY(-6px); border-color: var(--accent-bright); }
+.clientContext { color: var(--p-muted); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.clientCard h3 { margin: 1.5rem 0 0.75rem; color: var(--p-fg); font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; letter-spacing: -0.045em; }
+.clientCard p,
+.clientCard blockquote { flex: 1; margin: 0 0 1.75rem; color: var(--p-sub); font-size: 0.9375rem; line-height: 1.6; }
+.clientCard .textLink { align-self: flex-start; font-size: 0.875rem; }
+.clientNote { color: var(--p-muted); font-size: 0.875rem; }
+
+/* ── Closing ──────────────────────────────────────────────────────────── */
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: clamp(7rem, 13vw, 11rem) var(--section-pad-inline);
+  text-align: center;
+}
+
+.ctaTitle { font-size: clamp(2.8rem, 7vw, 6.5rem); line-height: 0.95; }
+.cta > p { max-width: 34rem; margin: 2rem 0 0; color: var(--p-sub); font-size: 1.125rem; line-height: 1.6; }
+.cta .actions { justify-content: center; }
+
+/* ── Smaller screens ──────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .head,
+  .audience,
+  .wallBlock { grid-template-columns: minmax(0, 1fr); }
+  .serviceRow { grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.5rem; }
+  .serviceBody,
+  .serviceTags { grid-column: 1 / -1; }
+  .serviceButton { grid-row: 1; grid-column: 2; }
+  .serviceName { font-size: clamp(1.75rem, 7vw, 2.25rem); }
+  .clientRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wallText { padding: 6rem var(--section-pad-inline) 2rem; }
+  .wall { height: 60svh; }
+  .wallPlane { transform: translate(-50%, -50%) perspective(1600px) rotateX(24deg) rotateZ(-14deg); }
+}
+
+@media (max-width: 767px) {
+  .panel { margin-top: -1.5rem; border-radius: 1.5rem 1.5rem 0 0; }
+  .shot { flex-basis: 82vw; }
+  .galleryCursor { display: none; }
+  /* Phones: the steps stack and the line runs straight down their badges. */
+  .journeyStart { display: none; }
+  .journeyIntro { max-width: none; }
+  .journeyStep,
+  .journeyStep:nth-child(even) { width: 100%; margin-left: 0; gap: 1rem; grid-template-columns: auto minmax(0, 1fr); text-align: left; }
+  .journeyStep:nth-child(even) .journeyBadge { order: 0; }
+  .journeyBadge { width: 6.5rem; height: 5rem; border-radius: 0.75rem; }
+  .journeyBadge img { inset: 0.5rem; width: calc(100% - 1rem); height: calc(100% - 1rem); }
+  .journeyEnd { left: calc(var(--section-pad-inline) + 3.25rem); }
+  .journeyGlow { stroke-width: 1rem; }
+  .journeyPath { stroke-width: 0.3rem; }
+  .why { min-height: 0; }
+  .whyPhoto { position: relative; display: inline-block; width: 46%; margin-bottom: 2.5rem; top: auto; left: auto; right: auto; bottom: auto; }
+  .whyRight { margin-left: 8%; }
+  .principles { grid-template-columns: minmax(0, 1fr); }
+  .clientRow { grid-template-columns: minmax(0, 1fr); }
+  .audienceNote { display: none; }
+  .audiencePreview { display: none; }
+}

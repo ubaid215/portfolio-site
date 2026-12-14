@@ -36,6 +36,8 @@ export function whenIntroDone(start: () => void): () => void {
  * - [data-split]  headings rise line by line from a mask as they enter.
  * - [data-reveal] blocks fade up; siblings inside [data-reveal-group] stagger.
  * - [data-scroll-words] text lights up word by word as it is scrolled through.
+ * - [data-parallax] drifts at its own speed while scrolling.
+ * - [data-reveal-clip] media unmasks from a rounded window as it enters.
  * Call inside gsap.matchMedia(MOTION_OK) so reduced-motion users get static text.
  */
 export function setupReveals(root: HTMLElement) {
@@ -85,6 +87,29 @@ export function setupReveals(root: HTMLElement) {
     gsap.from(items, {
       y: 48, autoAlpha: 0, duration: 1, ease: "power3.out", stagger: 0.09,
       scrollTrigger: { trigger: group, start: "top 85%", once: true },
+    })
+  })
+
+  /* [data-parallax="0.2"]: drifts against the scroll; bigger numbers move more,
+     negative numbers move with the scroll. */
+  root.querySelectorAll<HTMLElement>("[data-parallax]").forEach((element) => {
+    const speed = Number(element.dataset.parallax) || 0.15
+    gsap.fromTo(element, { yPercent: speed * 100 }, {
+      yPercent: -speed * 100,
+      ease: "none",
+      scrollTrigger: { trigger: element, start: "top bottom", end: "bottom top", scrub: 0.5 },
+    })
+  })
+
+  /* [data-reveal-clip]: a media block unmasks upward from a rounded window. */
+  root.querySelectorAll<HTMLElement>("[data-reveal-clip]").forEach((element) => {
+    gsap.fromTo(element, { clipPath: "inset(18% 10% 18% 10% round 28px)", scale: 0.96 }, {
+      clipPath: "inset(0% 0% 0% 0% round 0px)",
+      scale: 1,
+      duration: 1.4,
+      ease: "expo.out",
+      clearProps: "clipPath,scale",
+      scrollTrigger: { trigger: element, start: "top 85%", once: true },
     })
   })
 

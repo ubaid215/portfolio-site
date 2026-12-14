@@ -144,6 +144,9 @@ function SignatureIntro() {
     // Start on the first frame, like the mark's own animations, so a slow
     // hydration cannot push the counter ahead of the drawing.
     const frame = window.requestAnimationFrame(() => {
+      // Shows the counter only once it moves: before the script runs (a
+      // slow dev compile, say) the screen stays blank, not frozen at 0%.
+      ref.current?.setAttribute("data-counting", "")
       controls = animate(progress, 1, {
         // The mark settles at ~1.5s and the counter reaches 100% at ~1.65s. A short
         // hold leaves the line readable, then the 0.9s handoff runs (~3s in all).

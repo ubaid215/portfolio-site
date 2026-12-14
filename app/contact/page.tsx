@@ -10,8 +10,9 @@ import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL } from "@/lib/sit
 import styles from "./page.module.css"
 
 const PROJECT_TYPES = [
-  "Restaurant system", "Website / Frontend", "SaaS / Product MVP", "Operations System", "Internal Dashboard",
-  "AI Automation", "Generative AI", "SEO", "Digital Marketing",
+  "Free visibility audit", "Website design", "Brand design", "Local SEO & Google profile",
+  "Restaurant system", "SaaS / Product MVP", "Operations System", "Internal Dashboard",
+  "AI Automation", "Generative AI", "Digital Marketing",
   "Team / Hiring opportunity", "Other / Not sure yet",
 ]
 const BUDGET_RANGES = ["Under $2,500", "$2,500 – $5,000", "$5,000 – $15,000", "$15,000+", "Not sure yet"]
@@ -76,7 +77,7 @@ export default function ContactPage() {
             <span className={styles.titleLine}><span data-contact-line>Your next chapter.</span></span>
             <span className={`${styles.titleLine} ${styles.accentLine}`}><span data-contact-line>Let’s build it.</span></span>
           </h1>
-          <p className={styles.lead}>A website that earns trust. A product ready to launch. AI that makes work easier. Tell me where you want to go — we’ll work out the next step together.</p>
+          <p className={styles.lead}>A brand people trust. A website that wins the call. A Google presence that gets you found. Ask for a free visibility audit, or tell me what you need — we’ll work out the next step together.</p>
           <a href="#enquiry" className={styles.textLink}><RollingText>Tell me about it</RollingText></a>
         </div>
         <div className={styles.connection} aria-hidden="true" data-contact-connection>

@@ -1,0 +1,32 @@
+/* A jade band that opens into a full cover; the destination name sits in
+   the middle in white display type. --clip is animated from script. */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  height: 100dvh;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--accent-feature);
+  clip-path: var(--clip, polygon(0% 45%, 0% 45%, 0% 55%, 0% 55%));
+  will-change: clip-path;
+}
+
+.title {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0.3em 0;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.6vw, 2.5rem);
+  padding-inline: 1.5rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-align: center;
+  transform: translateY(-50%);
+}

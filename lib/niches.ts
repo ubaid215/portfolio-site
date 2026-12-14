@@ -1,14 +1,15 @@
 import type { LucideIcon } from "lucide-react"
 import {
-  BellRing, CalendarCheck, CalendarX, ClipboardList, Inbox, MessagesSquare,
-  PhoneMissed, Search, Star, ThumbsUp,
+  BellRing, EyeOff, FileText, ImageOff, MapPin, MonitorSmartphone,
+  Palette, SearchX, Star, ThumbsUp,
 } from "lucide-react"
 
 /*
- * Two niche landing pages share one promise (easier: the owner explains the
- * business once, and the system does the chasing) in two vocabularies.
+ * Two niche landing pages share one promise (get found, look trusted, get
+ * chosen: brand, website and local SEO built together) in two vocabularies.
+ * Booking and follow-up tools are an optional add-on, never the headline.
  * No timelines and no prices here on purpose: every project starts with the
- * free enquiry audit and ends with a fixed written quote.
+ * free visibility audit and ends with a fixed written quote.
  */
 
 export interface NichePage {
@@ -36,7 +37,7 @@ export interface NichePage {
 
 const SHARED_PROMISES = [
   { title: "Fixed quote", detail: "A written scope and one price before any work starts. No hourly meter." },
-  { title: "Nothing to manage", detail: "I set it up, connect your channels, train your team and look after it." },
+  { title: "Nothing to manage", detail: "I design, build and set up everything, then look after it after launch." },
   { title: "You own it", detail: "Your website, your accounts, your data. Nothing locked to me." },
   { title: "One person", detail: "The person who answers your message is the one who built and fixes it." },
 ]
@@ -48,106 +49,106 @@ export const NICHES: Record<NichePage["slug"], NichePage> = {
     slug: "clinics",
     label: "Clinics",
     eyebrow: "For dental, aesthetic, skin and physio clinics",
-    title: "Fill the chair. Cut the no-shows.",
+    title: "Look like the clinic patients trust.",
     lead:
-      "Patients call while you're treating someone, message at midnight and forget their appointment. I build one system that answers, books, reminds and brings them back, and I run it for you.",
-    rail: ["Every call and message answered", "Reminders patients actually read", "Set up and run for you"],
-    problemsTitle: "Where patients slip away.",
+      "Before they ever call, patients search nearby, compare a few clinics and judge them on their website, photos and reviews. I design your brand, build your website and set up your local SEO, so your clinic is the one they find and choose.",
+    rail: ["Brand design", "Clinic website", "Local SEO and Google profile"],
+    problemsTitle: "Why good clinics get passed over.",
     problemsIntro:
-      "None of these show up on a report. They show up as an empty chair, a quiet Tuesday and a competitor with more reviews.",
+      "The care you give doesn't show up in a search result. What patients see first is your listing, your website and your reviews.",
     problems: [
-      { icon: PhoneMissed, title: "Calls go unanswered during treatment", detail: "Reception is busy or you're with a patient. The caller books with the next clinic that picks up." },
-      { icon: MessagesSquare, title: "WhatsApp and Instagram pile up", detail: "Price questions and booking requests arrive overnight. By the time someone replies, the patient has moved on." },
-      { icon: CalendarX, title: "No-shows and late cancellations", detail: "A reminder never went out, so the slot sits empty and nobody fills it." },
-      { icon: Star, title: "Happy patients never leave a review", detail: "Nobody asks at the right moment, so your Google rating undersells the care you give." },
+      { icon: SearchX, title: "Hard to find nearby", detail: "Your clinic doesn't appear when someone searches for a treatment near them, so they never see you at all." },
+      { icon: EyeOff, title: "A brand that undersells you", detail: "An old logo, mismatched colours and stock photos make a modern clinic look tired next to the one down the road." },
+      { icon: MonitorSmartphone, title: "A website that's hard to use on a phone", detail: "Treatments, prices and how to book are buried or slow to load, so patients go back to the search results." },
+      { icon: Star, title: "Few reviews, thin Google profile", detail: "Missing photos, services and reviews make your profile look less trustworthy than the clinic really is." },
     ],
-    systemTitle: "One system from first message to next visit.",
-    systemIntro: "Each part works on its own. Together they make sure no patient falls through a gap between tools.",
+    systemTitle: "Everything a patient sees before they choose you.",
+    systemIntro: "Designed and built together, so your brand, website and Google presence tell the same story.",
     system: [
-      { icon: Search, title: "Get found", detail: "A fast clinic website and a complete Google Business Profile, so nearby patients choose you." },
-      { icon: Inbox, title: "Answer every enquiry", detail: "Calls, WhatsApp, Instagram and web forms in one inbox. Missed calls get an instant text back." },
-      { icon: CalendarCheck, title: "Book online", detail: "Patients pick a time or request one, and the booking reaches your team without retyping." },
-      { icon: BellRing, title: "Remind and recall", detail: "Automatic reminders before visits, and recall messages when check-ups or follow-ups are due." },
-      { icon: ThumbsUp, title: "Earn the review", detail: "After a good visit, patients get a short message with a link to your Google profile." },
+      { icon: Palette, title: "A brand that earns trust", detail: "Logo, colours, type and photo style that feel calm, clean and professional everywhere you appear." },
+      { icon: MonitorSmartphone, title: "A clinic website that converts", detail: "Fast and clear on a phone, with treatment pages that answer first questions and make booking easy." },
+      { icon: MapPin, title: "Show up on Google", detail: "A complete Google Business Profile with the right categories, treatments, photos and updates." },
+      { icon: FileText, title: "Treatment pages that rank", detail: "A page for each treatment and area, with the titles, structure and links that help you appear in local searches." },
+      { icon: ThumbsUp, title: "Reviews, plus optional booking tools", detail: "An easy way to ask happy patients for a review. Online booking and reminders can be added when you need them." },
     ],
-    yourPart: ["One conversation about how your clinic runs", "Approve the plan", "Use it, and tell me what to improve"],
+    yourPart: ["One conversation about your clinic and your patients", "Approve the brand direction and the plan", "Review the site before launch, and tell me what to improve"],
     myPart: [
-      "Build the website and set up your Google profile",
-      "Connect your phone line, WhatsApp, Instagram and forms",
-      "Set up booking, reminders, recalls and review requests",
-      "Train your reception team in plain language",
-      "Keep it running and improve it after launch",
+      "Design your brand: logo, colours, type and photo style",
+      "Design and build your clinic website",
+      "Set up and complete your Google Business Profile",
+      "Write the structure for treatment and area pages",
+      "Look after the site and your local SEO after launch",
     ],
-    proofTitle: "The parts are already running for other businesses.",
+    proofTitle: "Websites already working for real businesses.",
     proofBody:
-      "I've built automated WhatsApp messaging on the official Meta Business API, parent notifications for a school system, and real-time dashboards that update the moment something changes. Your clinic's system is built from the same proven pieces.",
+      "I designed and built the website for Palan IT Consultants, and SEO-first websites for two tax firms: clear service pages, fast on a phone and structured to be found. Your clinic's site is built the same way.",
     steps: [
-      { title: "Free enquiry audit", detail: "I check your Google profile and website, then call and message your clinic the way a new patient would. You get a short written report, whether or not you hire me." },
-      { title: "Fixed written quote", detail: "The parts your clinic needs, what each one does and one price. No surprises later." },
-      { title: "Build and connect", detail: "I set everything up around your existing booking routine, and you test it before patients see it." },
-      { title: "Launch, train and look after it", detail: "Your team gets a training call, and I stay on to fix, adjust and improve it." },
+      { title: "Free visibility audit", detail: "I look at your Google profile, website and brand the way a new patient would. You get a short written report, whether or not you hire me." },
+      { title: "Fixed written quote", detail: "What your clinic needs, what each part does and one price. No surprises later." },
+      { title: "Design and build", detail: "Brand first, then the website and Google profile, and you review each step before anything goes live." },
+      { title: "Launch and look after it", detail: "Your site goes live, and I stay on to update it and keep improving how you show up in search." },
     ],
     faqs: [
-      { question: "Does this replace my practice management software?", answer: "No. It works alongside it. Where your software allows connections, bookings flow into it automatically. Where it doesn't, booking requests land in one inbox for your team to confirm." },
-      { question: "What about patient privacy?", answer: "The system handles appointments and contact details, not clinical notes or medical records. Messages and data live in accounts you own, and we choose providers that meet the privacy rules in your country during scoping." },
-      { question: "Does WhatsApp messaging use the official API?", answer: "Yes. Reminders and replies go through the official WhatsApp Business Platform under your clinic's verified business name, not a personal number." },
-      { question: "Can you work with a clinic outside Pakistan?", answer: "Yes. I work remotely with clients worldwide. The audit, setup and team training all happen over video calls, with overlap hours agreed at the start." },
-      { question: "How much does it cost?", answer: "It depends on which channels and parts your clinic needs, so you get a fixed written quote after the free audit. There is no hourly billing." },
+      { question: "I already have a logo. Do I need a new brand?", answer: "Not always. If your logo works, I build on it with consistent colours, type and photo style. If it's holding you back, I'll say so in the audit and explain why." },
+      { question: "What does local SEO actually include?", answer: "A complete Google Business Profile, a page for each treatment and area you serve, the titles and structure search engines read, and a simple way to collect reviews." },
+      { question: "Can you add online booking?", answer: "Yes, as an add-on. It can link to the booking software you already use, or send requests to your team to confirm." },
+      { question: "Can you work with a clinic outside Pakistan?", answer: "Yes. I work remotely with clients worldwide. The audit, design reviews and handover all happen over video calls, with overlap hours agreed at the start." },
+      { question: "How much does it cost?", answer: "It depends on what your clinic needs, so you get a fixed written quote after the free audit. There is no hourly billing." },
     ],
-    closingTitle: "Find out where your clinic loses patients.",
+    closingTitle: "See how your clinic looks to new patients.",
     closingBody: "Free, no obligation. You keep the written audit, whether or not we work together.",
   },
   "home-services": {
     slug: "home-services",
     label: "Home services",
     eyebrow: "For roofing, HVAC, plumbing and electrical businesses",
-    title: "Answer every call. Win more quotes.",
+    title: "Be the name they call first.",
     lead:
-      "You're on a roof or under a sink when the phone rings. I build one system that texts missed callers back, captures the job details, chases quotes and asks for reviews, and I run it for you.",
-    rail: ["Missed calls texted back", "Quotes followed up for you", "Set up and run for you"],
-    problemsTitle: "Where jobs slip away.",
+      "A homeowner with a problem searches nearby, looks at a few companies and calls the one that looks most reliable. I design your brand, build your website and set up your local SEO, so that company is yours.",
+    rail: ["Brand design", "Website with service pages", "Local SEO and Google profile"],
+    problemsTitle: "Why good trades get passed over.",
     problemsIntro:
-      "A homeowner with a leaking roof calls three companies. The one that answers first often gets the job.",
+      "Your work speaks for itself once you're on site. Before that, homeowners judge you on your listing, your website and your reviews.",
     problems: [
-      { icon: PhoneMissed, title: "Missed calls while you're on a job", detail: "The call goes to voicemail. Many people don't leave a message; they call the next number on Google." },
-      { icon: ClipboardList, title: "Quote requests with half the details", detail: "No photos, no address, no idea of the job size, so you waste a visit or a phone call finding out." },
-      { icon: MessagesSquare, title: "Quotes go quiet", detail: "You send the price and never hear back. Nobody follows up, so the job goes to someone who did." },
+      { icon: SearchX, title: "Not showing up in your area", detail: "Homeowners search for your service in their town and see your competitors, not you." },
+      { icon: EyeOff, title: "A brand that doesn't look established", detail: "A different look on your van, your website and your quotes makes a solid business look small." },
+      { icon: ImageOff, title: "A website that doesn't show your work", detail: "No photos of real jobs, no clear service list and no easy way to ask for a quote." },
       { icon: Star, title: "Great work, few reviews", detail: "Customers are happy but never asked, so your Google profile looks thinner than the business really is." },
     ],
-    systemTitle: "One system from first call to five-star review.",
-    systemIntro: "Each part works on its own. Together they make sure no job falls through a gap between tools.",
+    systemTitle: "Everything a homeowner sees before they call.",
+    systemIntro: "Designed and built together, so your brand, website and Google presence all say you're the reliable choice.",
     system: [
-      { icon: Search, title: "Get found locally", detail: "A fast website with service-area pages and a complete Google Business Profile for the towns you cover." },
-      { icon: PhoneMissed, title: "Text back missed calls", detail: "Every missed call gets an instant text so the customer waits for you instead of calling a competitor." },
-      { icon: ClipboardList, title: "Capture the job", detail: "Quote requests collect photos, address and job details up front, so you can price before you visit." },
-      { icon: BellRing, title: "Chase the quote", detail: "Polite automatic follow-ups after a quote, and reminders before booked visits." },
-      { icon: ThumbsUp, title: "Earn the review", detail: "When the job is done, customers get a short message with a link to your Google profile." },
+      { icon: Palette, title: "A brand that looks reliable", detail: "Logo, colours and type that work on your van, uniforms, quotes and website." },
+      { icon: MonitorSmartphone, title: "A website that wins the call", detail: "Fast on a phone, with your services, real job photos and a simple quote request form." },
+      { icon: MapPin, title: "Show up on Google", detail: "A complete Google Business Profile for the towns you cover, with services, photos and updates." },
+      { icon: FileText, title: "Service and area pages that rank", detail: "A page for each service and area, with the titles, structure and links that help you appear in local searches." },
+      { icon: BellRing, title: "Reviews, plus optional follow-up tools", detail: "An easy way to ask happy customers for a review. Quote follow-ups and missed-call texts can be added when you need them." },
     ],
-    yourPart: ["One conversation about how your jobs come in", "Approve the plan", "Use it, and tell me what to improve"],
+    yourPart: ["One conversation about your business and the areas you cover", "Approve the brand direction and the plan", "Send a few job photos, and review the site before launch"],
     myPart: [
-      "Build the website, service-area pages and Google profile",
-      "Connect your phone line, texting, forms and inbox",
-      "Set up missed-call text back, quote follow-ups and review requests",
-      "Train you and your office team in plain language",
-      "Keep it running and improve it after launch",
+      "Design your brand: logo, colours and type for van, uniform and web",
+      "Design and build your website and quote request form",
+      "Set up and complete your Google Business Profile",
+      "Write the structure for service and area pages",
+      "Look after the site and your local SEO after launch",
     ],
-    proofTitle: "The parts are already running for other businesses.",
+    proofTitle: "Websites already working for real businesses.",
     proofBody:
-      "I've built automated messaging on the official Meta Business API, order and stock systems that update in real time, and dashboards that show an owner the numbers without a spreadsheet. Your system is built from the same proven pieces.",
+      "I designed and built the website for Palan IT Consultants, and SEO-first websites for two tax firms: clear service pages, fast on a phone and structured to be found. Your site is built the same way.",
     steps: [
-      { title: "Free missed-job audit", detail: "I check your Google profile and website, then call and request a quote the way a homeowner would. You get a short written report, whether or not you hire me." },
-      { title: "Fixed written quote", detail: "The parts your business needs, what each one does and one price. No surprises later." },
-      { title: "Build and connect", detail: "I set everything up around how you already take jobs, and you test it before customers see it." },
-      { title: "Launch, train and look after it", detail: "You get a training call, and I stay on to fix, adjust and improve it." },
+      { title: "Free visibility audit", detail: "I look at your Google profile, website and brand the way a homeowner would. You get a short written report, whether or not you hire me." },
+      { title: "Fixed written quote", detail: "What your business needs, what each part does and one price. No surprises later." },
+      { title: "Design and build", detail: "Brand first, then the website and Google profile, and you review each step before anything goes live." },
+      { title: "Launch and look after it", detail: "Your site goes live, and I stay on to update it and keep improving how you show up in search." },
     ],
     faqs: [
-      { question: "Does it work with my job management software?", answer: "Where your software allows connections, new enquiries and jobs flow into it automatically. If you don't use one yet, the system can be your simple job inbox to start with." },
-      { question: "Is business texting allowed where I work?", answer: "Yes, when it's set up properly. In the US, business texting has to be registered (A2P 10DLC), and I handle that registration as part of the setup so your messages get delivered." },
-      { question: "Do you run Google Ads?", answer: "No. I make sure the calls and enquiries you already get turn into booked jobs, and that you show up well in local search. If you run ads, this makes every click worth more." },
-      { question: "Can you work with a business in the US or UK?", answer: "Yes. I work remotely with clients worldwide. The audit, setup and training happen over video calls, with overlap hours agreed at the start." },
-      { question: "How much does it cost?", answer: "It depends on which channels and parts you need, so you get a fixed written quote after the free audit. There is no hourly billing." },
+      { question: "I already have a logo. Do I need a new brand?", answer: "Not always. If your logo works, I build on it with consistent colours and type for your van, uniforms and website. If it's holding you back, I'll say so in the audit." },
+      { question: "What does local SEO actually include?", answer: "A complete Google Business Profile, a page for each service and area you cover, the titles and structure search engines read, and a simple way to collect reviews." },
+      { question: "Do you run Google Ads?", answer: "No. I focus on how you show up in local search and how your website turns visits into calls. If you run ads, a better site makes every click worth more." },
+      { question: "Can you work with a business in the US or UK?", answer: "Yes. I work remotely with clients worldwide. The audit, design reviews and handover happen over video calls, with overlap hours agreed at the start." },
+      { question: "How much does it cost?", answer: "It depends on what your business needs, so you get a fixed written quote after the free audit. There is no hourly billing." },
     ],
-    closingTitle: "Find out how many jobs you're missing.",
+    closingTitle: "See how your business looks to local customers.",
     closingBody: "Free, no obligation. You keep the written audit, whether or not we work together.",
   },
 }

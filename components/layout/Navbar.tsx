@@ -74,8 +74,9 @@ export function Navbar() {
   // Where the current scroll direction started, to tell a nudge from a real scroll.
   const turnPoint = useRef(0)
 
-  // Past 60px the bar becomes a pill. Scrolling down tucks it away; scrolling back
-  // up a little (or returning near the top) brings it back.
+  // Past 60px the bar becomes a pill. It stays put for the first stretch of the
+  // page, then a deliberate scroll down tucks it away; scrolling back up a
+  // little (or returning near the top) brings it back.
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 60)
     const previous = scrollY.getPrevious() ?? latest
@@ -83,9 +84,9 @@ export function Navbar() {
     if (goingDown !== latest - turnPoint.current > 0) turnPoint.current = previous
     const travelled = latest - turnPoint.current
 
-    if (latest < 120) setHidden(false)
-    else if (travelled > 24) setHidden(true)
-    else if (travelled < -12) setHidden(false)
+    if (latest < 320) setHidden(false)
+    else if (travelled > 160) setHidden(true)
+    else if (travelled < -40) setHidden(false)
   })
 
   const toggleMenu = useCallback(() => {

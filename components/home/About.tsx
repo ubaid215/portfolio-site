@@ -5,12 +5,13 @@ import Image from "next/image"
 
 import Link from "next/link"
 import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
+import { JourneyLine, JourneyPoint } from "./stack/JourneyLine"
 import styles from "./About.module.css"
 
+/* Only what the process above doesn't already say. */
 const VALUES = [
-  { title: "You talk to the person who builds it", desc: "No account managers and no hand-offs. The person who answers your message is the one who fixes it." },
-  { title: "Plain language, no jargon", desc: "You hear what changed and what it means for your business, not which framework I used." },
-  { title: "It keeps working after launch", desc: "I stay on to fix, adjust and improve the system as your business changes." },
+  { title: "You talk to the person who builds it", desc: "No account managers. Whoever answers your message is the one who fixes it." },
+  { title: "Plain language, no jargon", desc: "You hear what changed and what it means for your business." },
 ]
 
 export function About() {
@@ -29,10 +30,6 @@ export function About() {
         yPercent: 6, scale: 1.04, ease: "none",
         scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 1 },
       })
-      gsap.fromTo("[data-about-value]", { x: 40 }, {
-        x: 0, stagger: 0.14, ease: "none",
-        scrollTrigger: { trigger: "[data-about-values]", start: "top 90%", end: "top 48%", scrub: 0.7 },
-      })
     }, section)
     let disposed = false
     void document.fonts.ready.then(() => { if (!disposed) ScrollTrigger.refresh() })
@@ -40,9 +37,14 @@ export function About() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="about" className={styles.section} aria-labelledby="about-heading">
+    <section ref={sectionRef} id="about" className={styles.section} aria-labelledby="about-heading" data-journey data-journey-loops="all">
+      {/* The process line carries on from the panel above and ends in a
+          clip on the portrait. */}
+      <JourneyLine />
+      <JourneyPoint className={styles.lineStart} />
       <div className={styles.layout}>
         <div className={styles.visual}>
+          <span className={styles.clip} aria-hidden="true"><JourneyPoint className={styles.clipPoint} /></span>
           <div className={styles.photo} data-about-frame>
             <div className={styles.image} data-about-image>
               <Image src="/images/professional-img.png" alt="Muhammad Ubaidullah" fill sizes="(max-width: 800px) 90vw, 40vw" />
@@ -52,12 +54,11 @@ export function About() {
         </div>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>Who builds it</p>
-          <h2 id="about-heading" className={styles.heading} data-split>One developer.<br />The whole system.</h2>
-          <p className={styles.lead} data-reveal>Hi, I&apos;m <strong>Muhammad Ubaidullah</strong>. I build the website, the booking flow, the automations and the dashboard myself, so nothing gets lost between people.</p>
-          <p className={styles.description}>Before I build anything, I ask the same question: where does this business lose customers today, and what is the simplest fix?</p>
-          <div className={styles.values} data-about-values>
+          <h2 id="about-heading" className={styles.heading} data-split>One person.<br />Brand, website, SEO.</h2>
+          <p className={styles.lead} data-reveal>Hi, I&apos;m <strong>Muhammad Ubaidullah</strong>. I design the brand, build the website and set up local SEO myself, so nothing gets lost in hand-offs.</p>
+          <div className={styles.values}>
             {VALUES.map((value) => (
-              <div className={styles.value} key={value.title} data-about-value>
+              <div className={styles.value} key={value.title}>
                 <div><h3>{value.title}</h3><p>{value.desc}</p></div>
               </div>
             ))}

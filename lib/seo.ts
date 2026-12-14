@@ -44,31 +44,31 @@ export interface PageSeo {
  */
 export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact" | "restaurants" | "clinics" | "homeServices" | "guides" | "book" | "privacy", PageSeo> = {
   clinics: {
-    title: "Patient Enquiry & Booking System for Clinics | Reminders, Reviews, WhatsApp",
+    title: "Clinic Website Design, Branding & Local SEO | Dental, Aesthetic, Physio",
     description:
-      "Stop losing patients to missed calls, slow replies and no-shows. One system that answers, books, reminds and asks for reviews, set up and run for dental, aesthetic and physio clinics.",
+      "Look like the clinic patients trust. Brand design, a fast clinic website and local SEO, so nearby patients find and choose your dental, aesthetic, skin or physio clinic.",
     path: "/clinics",
     keywords: [
-      "clinic booking system",
-      "dental appointment reminders",
-      "reduce patient no-shows",
-      "missed call text back for clinics",
-      "WhatsApp appointment reminders",
+      "clinic website design",
+      "dental website design",
+      "clinic branding",
       "local SEO for clinics",
+      "Google Business Profile for clinics",
+      "aesthetic clinic website",
     ],
   },
   homeServices: {
-    title: "Missed-Call Text Back & Quote Follow-Up for Roofing, HVAC and Plumbing",
+    title: "Website Design, Branding & Local SEO for Roofing, HVAC and Plumbing",
     description:
-      "Answer every call and win more quotes. Missed-call text back, quote capture, automatic follow-ups and review requests, set up and run for home-service businesses.",
+      "Be the name they call first. Brand design, a website that shows your work and local SEO for roofing, HVAC, plumbing and electrical businesses.",
     path: "/home-services",
     keywords: [
-      "missed call text back",
-      "roofing lead follow up",
-      "HVAC booking system",
-      "plumbing quote follow up",
+      "roofing website design",
+      "HVAC website design",
+      "plumber website design",
       "local SEO for contractors",
-      "home service business automation",
+      "contractor branding",
+      "Google Business Profile for contractors",
     ],
   },
   restaurants: {
@@ -111,17 +111,17 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     keywords: [],
   },
   home: {
-    title: "Enquiry & Booking Systems for Clinics and Home-Service Businesses",
+    title: "Websites, Brand Design & Local SEO for Clinics and Home-Service Businesses",
     description:
-      "Stop losing enquiries to missed calls, slow replies and no-shows. I build and run one system that answers, books, reminds and follows up for clinics, roofing, HVAC and plumbing businesses.",
+      "Get found, look trusted and get chosen. I design your brand, build your website and set up local SEO for clinics, roofing, HVAC and plumbing businesses.",
     path: "/",
     keywords: [
-      "clinic booking system",
-      "missed call text back",
-      "dental appointment reminders",
-      "roofing lead follow up",
-      "HVAC booking system",
+      "clinic website design",
+      "dental website design",
       "local SEO for clinics",
+      "roofing website design",
+      "brand design for small business",
+      "Google Business Profile setup",
       "full stack developer",
       "freelance web developer",
       "website development for small business",
@@ -133,9 +133,9 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     ],
   },
   services: {
-    title: "Web Development, Dashboard, SEO & AI Automation Services",
+    title: "Website Design, Brand Design & Local SEO Services | Plus Software & AI",
     description:
-      "Website and SaaS development, custom dashboards, AI automation and technical SEO. Scope, starting budgets and clear next steps before you commit.",
+      "Brand design, business websites and local SEO for clinics, trades and local businesses, with software, dashboards and AI automation when you need more. Clear scope and starting budgets.",
     path: "/services",
     keywords: [
       "web development services",
@@ -181,9 +181,9 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     ],
   },
   contact: {
-    title: "Contact — Start a Website, Dashboard or AI Project",
+    title: "Contact — Free Visibility Audit, Website, Brand or Local SEO Project",
     description:
-      "Have a project or a role in mind? Talk to Muhammad Ubaidullah about websites, dashboards, AI automation, SEO or joining your team.",
+      "Ask for a free visibility audit, or start a website, brand design or local SEO project. Talk directly to Muhammad Ubaidullah, the person who builds it.",
     path: "/contact",
     keywords: [
       "hire full stack developer",

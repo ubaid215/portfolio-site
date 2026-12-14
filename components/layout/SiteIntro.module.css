@@ -193,6 +193,10 @@
 
 .screen[data-leaving] { pointer-events: none; }
 
+/* The counter and bar wait for the script, so they never sit frozen at 0%. */
+.signature:not([data-counting]) .footer,
+.signature:not([data-counting]) .progress { visibility: hidden; }
+
 .signature {
   background: transparent;
   display: flex;
