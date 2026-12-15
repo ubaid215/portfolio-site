@@ -1,66 +1,139 @@
 "use client"
 
-import { useEffect, useRef, useState, type FormEvent } from "react"
-import { CalendarDays, Check, CheckCircle2, ChevronDown, Copy, LoaderCircle, Mail, MapPin } from "lucide-react"
-import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa"
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react"
+import Link from "next/link"
+import {
+  ArrowLeft, ArrowUpRight, Bot, Briefcase, CalendarDays, Check, CheckCircle2, Code2, Copy, HelpCircle,
+  LoaderCircle, Mail, MapPin, Phone, Palette, Search, Send, Sparkles, Store, UtensilsCrossed,
+} from "lucide-react"
+import { FaWhatsapp } from "react-icons/fa"
+import type { LucideIcon } from "lucide-react"
 import { ContactMotion } from "@/components/contact/ContactMotion"
 import { validateContactPayload } from "@/lib/contact-validation"
 import { trackEvent } from "@/lib/analytics"
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL } from "@/lib/site"
+import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_URL } from "@/lib/site"
 import styles from "./page.module.css"
 
-const PROJECT_TYPES = [
-  "Free visibility audit", "Website design", "Brand design", "SEO, AI search & Google profile",
-  "Restaurant system", "SaaS / Product MVP", "Operations System", "Internal Dashboard",
-  "AI Automation", "Generative AI", "Digital Marketing",
-  "Team / Hiring opportunity", "Other / Not sure yet",
+type Option = { value: string; hint?: string; icon?: LucideIcon }
+type StepKey = "projectType" | "budget" | "start" | "stage"
+
+const SERVICES: Option[] = [
+  { value: "Free visibility audit", hint: "See where you stand", icon: Sparkles },
+  { value: "Website design", hint: "New site or redesign", icon: Store },
+  { value: "Brand design", hint: "Logo, colours, voice", icon: Palette },
+  { value: "SEO, AI search & Google profile", hint: "Get found nearby", icon: Search },
+  { value: "SaaS / Product MVP", hint: "Software & dashboards", icon: Code2 },
+  { value: "AI Automation", hint: "Less repetitive work", icon: Bot },
+  { value: "Restaurant system", hint: "POS & kitchen display", icon: UtensilsCrossed },
+  { value: "Team / Hiring opportunity", hint: "A role on your team", icon: Briefcase },
+  { value: "Other / Not sure yet", hint: "Let’s work it out", icon: HelpCircle },
 ]
-const BUDGET_RANGES = ["Under $2,500", "$2,500 – $5,000", "$5,000 – $15,000", "$15,000+", "Not sure yet"]
-const EMPTY_FORM = { name: "", email: "", projectType: "", budget: "", message: "" }
+const BUDGETS: Option[] = [
+  { value: "Under $2,500" }, { value: "$2,500 – $5,000" }, { value: "$5,000 – $15,000" }, { value: "$15,000+" }, { value: "Not sure yet" },
+]
+const ROLES: Option[] = [{ value: "Full-time" }, { value: "Contract" }, { value: "Part-time" }, { value: "Not sure yet" }]
+const STARTS: Option[] = [
+  { value: "As soon as possible" }, { value: "Within a month" }, { value: "In 1–3 months" }, { value: "Just exploring" },
+]
+const STAGES: Option[] = [
+  { value: "Just an idea", hint: "Nothing built yet" },
+  { value: "Improving what I have", hint: "An existing site or tool" },
+  { value: "A brief is ready", hint: "Scope mostly known" },
+  { value: "Replacing a tool or spreadsheet", hint: "Moving to something better" },
+]
+const ARRANGEMENTS: Option[] = [{ value: "Remote" }, { value: "Hybrid" }, { value: "On-site" }, { value: "Flexible" }]
+
+const EMPTY = { projectType: "", budget: "", start: "", stage: "" }
+const STEP_COUNT = 5
 
 function RollingText({ children }: { children: string }) {
   return <span className={styles.roll}><span>{children}</span><span aria-hidden="true">{children}</span></span>
 }
 
 export default function ContactPage() {
-  const [form, setForm] = useState(EMPTY_FORM)
+  const [answers, setAnswers] = useState(EMPTY)
+  const [step, setStep] = useState(0)
+  const [contact, setContact] = useState({ name: "", email: "" })
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [formError, setFormError] = useState("")
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle")
+  const [copied, setCopied] = useState(false)
+  const questionRef = useRef<HTMLHeadingElement>(null)
+  const firstRender = useRef(true)
   const submitLock = useRef(false)
-  const resultRef = useRef<HTMLDivElement>(null)
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const isHiring = form.projectType === "Team / Hiring opportunity"
+  const isHiring = answers.projectType === "Team / Hiring opportunity"
+  const [localTime, setLocalTime] = useState("")
 
-  useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current) }, [])
-  useEffect(() => { if (submitted || formError) resultRef.current?.focus() }, [submitted, formError])
+  // Owner's local time, rendered on the client only so server and client markup match.
+  useEffect(() => {
+    const format = () => setLocalTime(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }).format(new Date()))
+    format()
+    const timer = window.setInterval(format, 30_000)
+    return () => window.clearInterval(timer)
+  }, [])
 
-  const update = (name: keyof typeof EMPTY_FORM, value: string) => setForm((previous) => ({ ...previous, [name]: value }))
+  const steps: { key: StepKey; question: string; options: Option[]; columns: 2 | 3 }[] = [
+    { key: "projectType", question: "What can I help you with?", options: SERVICES, columns: 3 },
+    isHiring
+      ? { key: "budget", question: "What kind of role is it?", options: ROLES, columns: 2 }
+      : { key: "budget", question: "What budget do you have in mind?", options: BUDGETS, columns: 2 },
+    { key: "start", question: "When would you like to start?", options: STARTS, columns: 2 },
+    isHiring
+      ? { key: "stage", question: "How does your team work?", options: ARRANGEMENTS, columns: 2 }
+      : { key: "stage", question: "Where are you starting from?", options: STAGES, columns: 2 },
+  ]
+
+  // Move focus to each new question so keyboard and screen reader users follow the flow.
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return }
+    questionRef.current?.focus({ preventScroll: true })
+  }, [step, submitted])
+
+  const summary = useMemo(() => {
+    const lines = [
+      `Interested in: ${answers.projectType}`,
+      answers.budget && `${isHiring ? "Role" : "Budget"}: ${answers.budget}`,
+      answers.start && `Start: ${answers.start}`,
+      answers.stage && `${isHiring ? "Work arrangement" : "Starting point"}: ${answers.stage}`,
+    ].filter(Boolean) as string[]
+    return lines.join("\n")
+  }, [answers, isHiring])
+
+  const choose = (key: StepKey, value: string) => {
+    setAnswers((previous) => {
+      const next = { ...previous, [key]: value }
+      // Switching between a project and a hiring enquiry changes the later questions.
+      if (key === "projectType" && (value === "Team / Hiring opportunity") !== (previous.projectType === "Team / Hiring opportunity")) {
+        next.budget = ""; next.stage = ""
+      }
+      return next
+    })
+    setFormError("")
+    window.setTimeout(() => setStep((current) => Math.min(current + 1, STEP_COUNT - 1)), 220)
+  }
+
+  const mailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Enquiry: ${answers.projectType}`)}&body=${encodeURIComponent(`Hi Ubaidullah,\n\n${summary}\n\n`)}`
+
   const copyEmail = async () => {
-    try { await navigator.clipboard.writeText(CONTACT_EMAIL); setCopyStatus("copied") }
-    catch { setCopyStatus("failed") }
-    if (copyTimer.current) clearTimeout(copyTimer.current)
-    copyTimer.current = setTimeout(() => setCopyStatus("idle"), 3500)
+    try { await navigator.clipboard.writeText(CONTACT_EMAIL); setCopied(true); window.setTimeout(() => setCopied(false), 3000) }
+    catch { setCopied(false) }
   }
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (submitLock.current) return
-    const validation = validateContactPayload({ ...form, budget: isHiring ? "" : form.budget })
+    const validation = validateContactPayload({
+      name: contact.name, email: contact.email, projectType: answers.projectType,
+      budget: isHiring ? "" : answers.budget, message: summary,
+    })
     if (!validation.ok) { setFormError(validation.error); return }
     submitLock.current = true
     setFormError("")
     setLoading(true)
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validation.data),
-      })
+      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(validation.data) })
       const result = await response.json().catch(() => null)
-      if (!response.ok || result?.success !== true) {
-        throw new Error(result?.error || `Your message could not be sent. Please email ${CONTACT_EMAIL} directly.`)
-      }
+      if (!response.ok || result?.success !== true) throw new Error(result?.error || `Your message could not be sent. Please email ${CONTACT_EMAIL} directly.`)
       trackEvent("generate_lead", { project_type: validation.data.projectType, budget: validation.data.budget || "unspecified" })
       setSubmitted(true)
     } catch (error) {
@@ -69,94 +142,127 @@ export default function ContactPage() {
     } finally { setLoading(false); submitLock.current = false }
   }
 
+  const restart = () => { setAnswers(EMPTY); setContact({ name: "", email: "" }); setSubmitted(false); setStep(0) }
+  const current = steps[step]
+  const progress = submitted ? STEP_COUNT : step + 1
+
   return (
     <ContactMotion className={styles.page}>
-      <section className={`${styles.hero} ${styles.container}`}>
+      <section className={`${styles.container} ${styles.hero}`} aria-labelledby="contact-heading">
         <div className={styles.heroCopy}>
-          <h1 className={styles.title}>
-            <span className={styles.titleLine}><span data-contact-line>Your next chapter.</span></span>
-            <span className={`${styles.titleLine} ${styles.accentLine}`}><span data-contact-line>Let’s build it.</span></span>
+          <p className={styles.chip}><span className={styles.liveDot} aria-hidden="true" />Get in touch · booking new projects</p>
+          <h1 id="contact-heading" className={styles.title} aria-label="Let’s start a conversation.">
+            <span className={styles.titleLine}><span data-contact-line>Let’s start a</span></span>
+            <span className={styles.titleLine}><span data-contact-line className={styles.accentWord}>conversation.
+              <svg className={styles.underline} viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C70 5 160 3 297 9" pathLength="1" /></svg>
+            </span></span>
           </h1>
-          <p className={styles.lead}>A brand people trust. A website that wins the call. A Google presence that gets you found. Ask for a free visibility audit, or tell me what you need — we’ll work out the next step together.</p>
-          <a href="#enquiry" className={styles.textLink}><RollingText>Tell me about it</RollingText></a>
-        </div>
-        <div className={styles.connection} aria-hidden="true" data-contact-connection>
-          <svg viewBox="0 0 420 340" fill="none" className={styles.connectionLines}>
-            <path className={styles.connectionBase} d="M30 75H195C285 75 330 120 330 190C330 260 285 305 215 305C145 305 100 260 100 190V145" />
-            <path className={styles.connectionInner} d="M30 103H195C269 103 302 140 302 190C302 240 269 277 215 277C161 277 128 240 128 190V145" />
-            <path className={styles.connectionFlow} d="M30 75H195C285 75 330 120 330 190C330 260 285 305 215 305C145 305 100 260 100 190V145" pathLength="100" />
-            <circle cx="30" cy="75" r="5" className={styles.connectionPoint} />
-            <path d="M88 157L100 145L112 157" className={styles.connectionArrow} />
-          </svg>
-          <span className={styles.connectionYou}>Your idea</span>
-          <span className={styles.connectionMe}>My attention</span>
-          <span className={styles.connectionSignature}>u.</span>
-        </div>
-        <div className={styles.heroRail}>
-          <span className={styles.availability}><span className={styles.statusDot} />Booking new projects</span>
-          <span><MapPin size={15} aria-hidden="true" />Pakistan · Working worldwide</span>
-        </div>
-      </section>
-
-      <section id="enquiry" className={`${styles.enquiry} ${styles.container}`}>
-        <aside className={styles.contactAside}>
-          <h2 data-contact-reveal>A real conversation.<br />{" "}With the person<br />{" "}doing the work.</h2>
-          <p>I’m Muhammad Ubaidullah. You’ll talk directly with me about your goals, your questions, and what it will take to build something useful.</p>
-          <div className={styles.emailBlock}>
-            <a className={`${styles.textLink} ${styles.emailLink}`} href={`mailto:${CONTACT_EMAIL}`}><RollingText>{CONTACT_EMAIL}</RollingText></a>
-            <button type="button" className={styles.copyButton} onClick={copyEmail} aria-label={copyStatus === "copied" ? "Email copied" : "Copy email address"}>{copyStatus === "copied" ? <Check size={17} /> : <Copy size={17} />}</button>
-            <span role="status" className={styles.copyStatus}>{copyStatus === "copied" ? "Email copied" : copyStatus === "failed" ? "Select the email address to copy it." : ""}</span>
-          </div>
-          <div className={styles.directLinks}>
-            <a href="/book" className={styles.channel} data-track="book_call_click" data-track-label="contact_aside"><CalendarDays size={20} aria-hidden="true" /><RollingText>Book a free 20-min call</RollingText></a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.channel} data-track="contact_method_click" data-track-label="whatsapp"><FaWhatsapp size={20} aria-hidden="true" /><RollingText>Chat on WhatsApp</RollingText></a>
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={styles.channel}><FaLinkedin size={19} aria-hidden="true" /><RollingText>Connect on LinkedIn</RollingText></a>
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={styles.channel}><FaGithub size={20} aria-hidden="true" /><RollingText>Explore my GitHub</RollingText></a>
-          </div>
-          <dl className={styles.details}>
-            <div><dt>Response time</dt><dd>I aim to reply within two business days.</dd></div>
-            <div><dt>My timezone</dt><dd>Faisalabad, Pakistan · UTC+5</dd></div>
+          <p className={styles.lead}>Four quick questions, one tap each. Then add your name and email, and I’ll reply within the hour.</p>
+          <ul className={styles.pills}>
+            <li><button type="button" onClick={copyEmail} className={styles.pill} aria-label={copied ? "Email address copied" : `Copy ${CONTACT_EMAIL}`}><Mail size={16} aria-hidden="true" /><span>{CONTACT_EMAIL}</span>{copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}</button></li>
+            <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.pill} data-track="contact_method_click" data-track-label="whatsapp_pill"><FaWhatsapp size={16} aria-hidden="true" /><span>WhatsApp</span></a></li>
+            <li><a href={`tel:${PHONE_E164}`} className={styles.pill} data-track="contact_method_click" data-track-label="phone_pill"><Phone size={16} aria-hidden="true" /><span>{PHONE_DISPLAY}</span></a></li>
+            <li><span className={styles.pill}><MapPin size={16} aria-hidden="true" /><span>Pakistan · UTC+5 · Worldwide</span></span></li>
+          </ul>
+          <p className={styles.srStatus} role="status">{copied ? "Email address copied" : ""}</p>
+          <dl className={styles.facts}>
+            <div><dt>Reply time</dt><dd>Within 1 hour</dd></div>
+            <div><dt>First call</dt><dd>Free · 20 minutes</dd></div>
           </dl>
-        </aside>
+        </div>
 
-        <div className={styles.formPanel}>
+        <div className={styles.planner} data-contact-planner>
+          <div className={styles.plannerHead}>
+            <span className={styles.stepCount}>{submitted ? "Sent" : `Step ${progress} of ${STEP_COUNT}`}</span>
+            <ol className={styles.progress} aria-hidden="true">{Array.from({ length: STEP_COUNT }).map((_, i) => <li key={i} data-done={i < progress} />)}</ol>
+          </div>
+
           {submitted ? (
-            <div ref={resultRef} tabIndex={-1} className={styles.success} role="status">
-              <CheckCircle2 size={46} strokeWidth={1.25} aria-hidden="true" />
-              <h2>Thanks for the introduction.</h2>
-              <p>Your message has been sent. I’ll review what you shared and aim to reply to <strong>{form.email}</strong> within two business days.</p>
-              <a href="/book" className={styles.textLink} data-track="book_call_click" data-track-label="contact_success"><RollingText>Skip the wait: book a call</RollingText></a>
-              <button type="button" className={styles.resetButton} onClick={() => { setSubmitted(false); setForm(EMPTY_FORM) }}>Send another message</button>
+            <div className={styles.success} role="status">
+              <CheckCircle2 size={44} strokeWidth={1.25} aria-hidden="true" />
+              <h2 ref={questionRef} tabIndex={-1}>Thanks, {contact.name.split(" ")[0]}.</h2>
+              <p>Your enquiry is in my inbox. I’ll reply to <strong>{contact.email}</strong> within the hour.</p>
+              <a href="/book" className={styles.primaryAction} data-track="book_call_click" data-track-label="contact_success"><RollingText>Skip the wait: book a call</RollingText><ArrowUpRight size={18} aria-hidden="true" /></a>
+              <button type="button" className={styles.ghostButton} onClick={restart}>Start a new enquiry</button>
+            </div>
+          ) : step < steps.length ? (
+            <div key={current.key + step} className={styles.stepPane}>
+              <h2 ref={questionRef} tabIndex={-1} className={styles.question}>{current.question}</h2>
+              <div role="radiogroup" aria-label={current.question} className={`${styles.options} ${current.columns === 3 ? styles.optionsWide : ""}`}>
+                {current.options.map(({ value, hint, icon: Icon }) => {
+                  const selected = answers[current.key] === value
+                  return (
+                    <button key={value} type="button" role="radio" aria-checked={selected} className={styles.option} data-selected={selected} onClick={() => choose(current.key, value)}>
+                      {Icon && <span className={styles.optionIcon}><Icon size={18} aria-hidden="true" /></span>}
+                      <span className={styles.optionText}><span className={styles.optionLabel}>{value}</span>{hint && <span className={styles.optionHint}>{hint}</span>}</span>
+                      <span className={styles.optionCheck} aria-hidden="true"><Check size={13} /></span>
+                    </button>
+                  )
+                })}
+              </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} aria-label="Project and hiring enquiry" aria-busy={loading}>
-              <div className={styles.formHeading}><h2>What’s on your mind?</h2><p>A few details are enough to get started. Fields marked * are required.</p></div>
-              <fieldset disabled={loading} className={styles.formFields}>
-                <legend className="sr-only">Your enquiry</legend>
-                <div className={styles.fieldRow}>
-                  <div className={styles.field}><label htmlFor="contact-name">Your name <span>*</span></label><input id="contact-name" name="name" autoComplete="name" required maxLength={120} value={form.name} onChange={(event) => update("name", event.target.value)} placeholder="How should I address you?" /></div>
-                  <div className={styles.field}><label htmlFor="contact-email">Email address <span>*</span></label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} value={form.email} onChange={(event) => update("email", event.target.value)} placeholder="you@company.com" /></div>
+            <div key="reply" className={styles.stepPane}>
+              <h2 ref={questionRef} tabIndex={-1} className={styles.question}>Where should I send my reply?</h2>
+              <ul className={styles.summary} aria-label="Your answers">
+                {steps.map((item, index) => answers[item.key] && (
+                  <li key={item.key}><button type="button" onClick={() => setStep(index)} aria-label={`Change: ${answers[item.key]}`}>{answers[item.key]}</button></li>
+                ))}
+              </ul>
+              <form className={styles.quickSend} onSubmit={handleSubmit} aria-label="Send your answers from this page" aria-busy={loading}>
+                <p className={styles.quickLabel}>Your answers are attached. Just add your name and email.</p>
+                <div className={styles.quickFields}>
+                  <label className="sr-only" htmlFor="contact-name">Your name</label>
+                  <input id="contact-name" name="name" autoComplete="name" required maxLength={120} placeholder="Your name" value={contact.name} onChange={(event) => setContact((c) => ({ ...c, name: event.target.value }))} disabled={loading} />
+                  <label className="sr-only" htmlFor="contact-email">Email address</label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@company.com" value={contact.email} onChange={(event) => setContact((c) => ({ ...c, email: event.target.value }))} disabled={loading} />
+                  <button type="submit" className={styles.sendButton} disabled={loading} aria-label="Send enquiry">
+                    {loading ? <LoaderCircle size={18} className={styles.spinner} aria-hidden="true" /> : <Send size={18} aria-hidden="true" />}<span>{loading ? "Sending…" : "Send enquiry"}</span>
+                  </button>
                 </div>
-                <div className={styles.field}><label htmlFor="contact-interest">What can I help with? <span>*</span></label><div className={styles.selectWrap}><select id="contact-interest" name="projectType" required value={form.projectType} onChange={(event) => update("projectType", event.target.value)}><option value="" disabled>Select a service or hiring opportunity</option>{PROJECT_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}</select><ChevronDown size={18} aria-hidden="true" /></div></div>
-                {!isHiring && <fieldset className={styles.budget}><legend>Budget in USD <span>Optional</span></legend><div className={styles.budgetOptions}>{BUDGET_RANGES.map((range) => <label key={range} className={styles.budgetOption}><input type="radio" name="budget" value={range} checked={form.budget === range} onChange={() => update("budget", range)} /><span>{range}<Check size={13} aria-hidden="true" /></span></label>)}</div></fieldset>}
-                <div className={styles.field}><label htmlFor="contact-message">{isHiring ? "Tell me about the role" : "Tell me a little about it"} <span>*</span></label><textarea id="contact-message" name="message" required maxLength={5000} rows={5} value={form.message} onChange={(event) => update("message", event.target.value)} aria-describedby="contact-message-hint" placeholder={isHiring ? "The team, the role, and what you’re looking for…" : "Your goal, what you need, and any timing or links you’d like to share…"} /><p id="contact-message-hint" className={styles.fieldHint}>A rough idea is welcome. You don’t need a finished brief.</p></div>
-              </fieldset>
-              {formError && <div ref={resultRef} tabIndex={-1} className={styles.formError} role="alert"><p>{formError}</p><a href={`mailto:${CONTACT_EMAIL}?subject=Portfolio%20enquiry`}>Email me instead</a></div>}
-              <button className={styles.submit} type="submit" disabled={loading}>{loading ? <><LoaderCircle size={20} className={styles.spinner} aria-hidden="true" /><span>Sending your message…</span></> : <><RollingText>Send your enquiry</RollingText></>}</button>
-              <p className={styles.formNote}><Mail size={14} aria-hidden="true" />Straight to my inbox. No commitment to get started.</p>
-            </form>
+                {formError && <p className={styles.formError} role="alert">{formError} <a href={mailHref}>Email me instead</a></p>}
+              </form>
+            </div>
+          )}
+
+          {!submitted && step > 0 && (
+            <button type="button" className={styles.backButton} onClick={() => setStep((s) => Math.max(0, s - 1))}><ArrowLeft size={16} aria-hidden="true" />Back</button>
           )}
         </div>
       </section>
 
-      <section className={`${styles.next} ${styles.container}`} aria-labelledby="contact-next-heading" data-contact-next>
-        <div className={styles.nextHeading}><h2 id="contact-next-heading" data-contact-reveal>What happens next.</h2><p>Clarity before commitment.</p></div>
-        <ol className={styles.nextSteps}>
-          <li><span className={styles.stepMarker}>1</span><h3>I read your message</h3><p>I look at your goals, context, and the questions that need answering.</p></li>
-          <li><span className={styles.stepMarker}>2</span><h3>We talk it through</h3><p>We discuss the direction, what’s practical, and whether I’m the right fit.</p></li>
-          <li><span className={styles.stepMarker}>3</span><h3>You get a clear next step</h3><p>For a project, we agree on scope and an estimate. For a role, we discuss your team’s needs.</p></li>
-        </ol>
-        <div className={styles.nextTrack} aria-hidden="true"><span data-contact-progress /></div>
+      <section className={styles.fast} aria-labelledby="contact-fast-heading" data-contact-next>
+        <div className={styles.container}>
+          <div className={styles.fastHeading}>
+            <p className={styles.chip}><span className={styles.liveDot} aria-hidden="true" />Fast replies</p>
+            <h2 id="contact-fast-heading" data-contact-reveal>A real person.<br />Within the hour.</h2>
+          </div>
+          <ul className={styles.bento}>
+            <li className={styles.clockCard}>
+              <span className={styles.bigNumber}>1<small>hr</small></span>
+              <p>Typical reply time. No ticket queue, no sales team: you hear back from me.</p>
+              <p className={styles.clock}><span className={styles.liveDot} aria-hidden="true" />{localTime ? <>It&apos;s <strong>{localTime}</strong> in Faisalabad</> : <>Faisalabad, Pakistan</>} · UTC+5</p>
+            </li>
+            <li>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.channelCard} data-track="contact_method_click" data-track-label="whatsapp_fast">
+                <span className={styles.channelIcon}><FaWhatsapp size={22} aria-hidden="true" /></span>
+                <strong>WhatsApp</strong><span>{PHONE_DISPLAY} · the quickest way to reach me.</span><ArrowUpRight className={styles.channelArrow} size={20} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={styles.channelCard} data-track="contact_method_click" data-track-label="email_fast">
+                <span className={styles.channelIcon}><Mail size={20} aria-hidden="true" /></span>
+                <strong>Email</strong><span>{CONTACT_EMAIL}</span><ArrowUpRight className={styles.channelArrow} size={20} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <Link href="/book" className={`${styles.channelCard} ${styles.channelFeature}`} data-track="book_call_click" data-track-label="contact_fast">
+                <span className={styles.channelIcon}><CalendarDays size={20} aria-hidden="true" /></span>
+                <strong>Free 20-minute call</strong><span>Pick a time. Leave with a clear next step.</span><ArrowUpRight className={styles.channelArrow} size={20} aria-hidden="true" />
+              </Link>
+            </li>
+          </ul>
+        </div>
       </section>
     </ContactMotion>
   )

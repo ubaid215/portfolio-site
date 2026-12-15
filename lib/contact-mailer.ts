@@ -40,7 +40,7 @@ export async function deliverContactInquiry(transport: ContactTransport, mailbox
     const acknowledgment = await transport.sendMail({
       from: { name: "Muhammad Ubaidullah", address: mailbox }, to: email, replyTo: publicEmail,
       subject: `Thanks for reaching out, ${name.split(/\s+/)[0]}`,
-      text: `Hello ${name.split(/\s+/)[0]},\n\nThanks for your enquiry about ${projectType}. I've received your message and aim to reply within two business days.\n\nMuhammad Ubaidullah\nubaid.dev\n${publicEmail}`,
+      text: `Hello ${name.split(/\s+/)[0]},\n\nThanks for your enquiry about ${projectType}. I've received your message and aim to reply within the hour.\n\nMuhammad Ubaidullah\nubaid.dev\n${publicEmail}`,
       html: thankYouEmailHTML(name, projectType, publicEmail),
     })
     acknowledgmentSent = acknowledgment.accepted.length > 0
@@ -314,7 +314,7 @@ function thankYouEmailHTML(name: string, projectType: string, CONTACT_EMAIL: str
             <div class="greeting">Hello ${escapeHtml(firstName)},</div>
             <div class="title">Thank you for reaching out! ✨</div>
             <div class="message">
-              I've received your inquiry. I'll review your message and aim to reply within two business days.
+              I've received your inquiry. I'll review your message and aim to reply within the hour.
             </div>
             
             ${projectType ? `
@@ -325,7 +325,7 @@ function thankYouEmailHTML(name: string, projectType: string, CONTACT_EMAIL: str
             ` : ''}
             
             <div class="timeline">
-              I aim to reply within two business days.
+              I aim to reply within the hour.
             </div>
             
             <a href="mailto:${CONTACT_EMAIL}" class="btn">

@@ -9,7 +9,7 @@
 
 import type { Metadata } from "next"
 import { PROJECTS } from "./projects"
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "./site"
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, PHONE_E164 } from "./site"
 
 const configuredSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -329,6 +329,7 @@ export const personSchema = {
   url: SITE_URL,
   image: absoluteUrl("/images/professional-img.png"),
   email: `mailto:${CONTACT_EMAIL}`,
+  telephone: PHONE_E164,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Faisalabad",
@@ -713,6 +714,7 @@ export const contactPageSchema = {
     "@type": "ContactPoint",
     contactType: "Project enquiries",
     email: CONTACT_EMAIL,
+    telephone: PHONE_E164,
     url: absoluteUrl("/contact"),
     availableLanguage: ["English"],
     areaServed: "Worldwide",
