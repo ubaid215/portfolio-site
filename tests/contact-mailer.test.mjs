@@ -13,7 +13,7 @@ test("configuration requires credentials and normalizes Google's spaced app pass
 test("owner notification carries reply-to, readable text and escaped HTML", async () => {
   const messages = []
   const transport = { sendMail: async (mail) => { messages.push(mail); return { accepted: [mail.to], rejected: [] } } }
-  const result = await deliverContactInquiry(transport, mailbox, inquiry, "hi@ubaid.dev")
+  const result = await deliverContactInquiry(transport, mailbox, inquiry, "office@ubaiddev.digital")
   assert.equal(result.accepted, true)
   assert.equal(messages[0].to, mailbox)
   assert.equal(messages[0].replyTo, inquiry.email)
@@ -25,17 +25,17 @@ test("owner notification carries reply-to, readable text and escaped HTML", asyn
 test("an SMTP rejection never sends an acknowledgment or reports success", async () => {
   let calls = 0
   const transport = { sendMail: async () => { calls++; return { accepted: [], rejected: [mailbox] } } }
-  await assert.rejects(deliverContactInquiry(transport, mailbox, inquiry, "hi@ubaid.dev"), /not accepted/)
+  await assert.rejects(deliverContactInquiry(transport, mailbox, inquiry, "office@ubaiddev.digital"), /not accepted/)
   assert.equal(calls, 1)
 })
 test("SMTP failure is propagated", async () => {
   const transport = { sendMail: async () => { throw new Error("SMTP unavailable") } }
-  await assert.rejects(deliverContactInquiry(transport, mailbox, inquiry, "hi@ubaid.dev"), /SMTP unavailable/)
+  await assert.rejects(deliverContactInquiry(transport, mailbox, inquiry, "office@ubaiddev.digital"), /SMTP unavailable/)
 })
 test("failed acknowledgment cannot turn an accepted enquiry into a retry", async () => {
   let calls = 0
   const transport = { sendMail: async () => { if (++calls === 2) throw new Error("Ack failed"); return { accepted: [mailbox], rejected: [] } } }
-  assert.deepEqual(await deliverContactInquiry(transport, mailbox, inquiry, "hi@ubaid.dev"), { accepted: true, acknowledgmentSent: false })
+  assert.deepEqual(await deliverContactInquiry(transport, mailbox, inquiry, "office@ubaiddev.digital"), { accepted: true, acknowledgmentSent: false })
 })
 test("malformed, blank, invalid email, oversized and header-injection payloads are rejected", () => {
   for (const value of [null, [], {}, { ...inquiry, name: " " }, { ...inquiry, email: "bad@" }, { ...inquiry, message: "x".repeat(5001) }, { ...inquiry, name: "Alex\r\nBcc: injected@example.com" }]) {

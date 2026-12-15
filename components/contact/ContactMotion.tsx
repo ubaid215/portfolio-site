@@ -27,13 +27,11 @@ export function ContactMotion({ children, className }: { children: ReactNode; cl
           scrollTrigger: { trigger: element, start: "top 90%", once: true },
         })
       })
-      gsap.fromTo("[data-contact-progress]", { scaleX: 0 }, {
-        scaleX: 1, ease: "none",
-        scrollTrigger: { trigger: "[data-contact-next]", start: "top 85%", end: "bottom 65%", scrub: 0.8 },
-      })
-      gsap.to("[data-contact-connection]", {
-        y: -28, rotate: -4, ease: "none",
-        scrollTrigger: { trigger: root, start: "top top", end: "+=650", scrub: 1.2 },
+      // The planner card rises in after the heading.
+      gsap.fromTo("[data-contact-planner]", { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.3, ease: "expo.out", delay: 0.35 })
+      gsap.fromTo("[data-contact-next] li", { y: 50, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: 1, ease: "power3.out", stagger: 0.12,
+        scrollTrigger: { trigger: "[data-contact-next]", start: "top 75%", once: true },
       })
       return () => { introObserver.disconnect(); window.clearTimeout(entranceFallback) }
     }, root)

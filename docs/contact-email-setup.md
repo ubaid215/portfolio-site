@@ -29,7 +29,7 @@ GMAIL_APP_PASSWORD=your-16-character-app-password
 
 Set them for the environment where the site runs, then redeploy. Never prefix them with `NEXT_PUBLIC_` or commit real values. Local `.env.local` does not configure hosting.
 
-The public `hi@ubaid.dev` address remains unchanged. It must have its own working mailbox or forwarding arrangement for direct email links; this SMTP setup sends **form enquiries** to Gmail and does not create domain email forwarding.
+The public `office@ubaiddev.digital` address remains unchanged. It must have its own working mailbox or forwarding arrangement for direct email links; this SMTP setup sends **form enquiries** to Gmail and does not create domain email forwarding.
 
 ## Check again
 

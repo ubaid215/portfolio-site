@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { Mail } from "lucide-react"
 import { FaGithub, FaLinkedin } from "react-icons/fa"
 import { Pill } from "@/components/home/stack/Pill"
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site"
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_E164 } from "@/lib/site"
 import { BrandLogo } from "./BrandLogo"
 import styles from "./Footer.module.css"
 
@@ -108,6 +108,7 @@ export function Footer() {
           <div className={styles.bottom}>
             <p>© {year} Muhammad Ubaidullah. All rights reserved.</p>
             <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>{CONTACT_EMAIL}</a>
+            <a href={`tel:${PHONE_E164}`} className={styles.email}>{PHONE_DISPLAY}</a>
           </div>
         </div>
 
