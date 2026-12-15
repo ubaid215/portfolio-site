@@ -3,6 +3,10 @@
 import { useEffect, useRef, type ReactNode } from "react"
 import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
 
+/**
+ * Scroll motion for /services. Every effect lives in a gsap.matchMedia context,
+ * so reduced motion keeps the server-rendered page as it is and nothing is hidden.
+ */
 export function ServicesMotion({ children, className }: { children: ReactNode; className: string }) {
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -10,139 +14,119 @@ export function ServicesMotion({ children, className }: { children: ReactNode; c
     const root = rootRef.current
     if (!root) return
     const media = gsap.matchMedia()
-    const stage = root.querySelector<HTMLElement>("[data-services-stage]")
-    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-services-panel]"))
-    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-services-chapter-button]"))
-    let chapterTimeline: gsap.core.Timeline | null = null
-    let disposed = false
-
-    const activate = (index: number) => {
-      panels.forEach((panel, i) => { panel.dataset.active = String(i === index) })
-      buttons.forEach((button, i) => {
-        button.dataset.active = String(i === index)
-        if (i === index) button.setAttribute("aria-current", "step")
-        else button.removeAttribute("aria-current")
-      })
-    }
-
-    media.add("(min-width: 1000px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)", () => {
-      if (!stage) return
-      stage.dataset.enhanced = "true"
-      activate(0)
-      gsap.set(panels.slice(1), { autoAlpha: 0, y: 24 })
-      gsap.set("[data-services-progress]", { scaleY: 0 })
-      chapterTimeline = gsap.timeline({
-        onUpdate: () => {
-          const progress = chapterTimeline?.progress() ?? 0
-          activate(progress < 0.33 ? 0 : progress < 0.66 ? 1 : 2)
-        },
-        scrollTrigger: {
-          trigger: stage, start: "top top", end: () => `+=${Math.round(window.innerHeight * 2.7)}`,
-          pin: true, pinSpacing: true, anticipatePin: 1, scrub: 0.85, invalidateOnRefresh: true,
-        },
-      })
-      chapterTimeline.to(panels[0], { autoAlpha: 0, y: -24, duration: 0.25 }, 1.1)
-        .to(panels[1], { autoAlpha: 1, y: 0, duration: 0.3 }, 1.3)
-        .to(panels[1], { autoAlpha: 0, y: -24, duration: 0.25 }, 2.55)
-        .to(panels[2], { autoAlpha: 1, y: 0, duration: 0.3 }, 2.75)
-        .to("[data-services-progress]", { scaleY: 1, duration: 4.1, ease: "none" }, 0)
-      return () => {
-        chapterTimeline = null
-        delete stage.dataset.enhanced
-        panels.forEach((panel) => { delete panel.dataset.active })
-        buttons.forEach((button) => { delete button.dataset.active; button.removeAttribute("aria-current") })
-      }
-    }, root)
-
-    media.add({ narrow: "(max-width: 999px)", short: "(max-height: 649px)", motion: "(prefers-reduced-motion: no-preference)" }, (context) => {
-      if (!context.conditions?.motion || !(context.conditions.narrow || context.conditions.short)) return
-      panels.forEach((panel, index) => ScrollTrigger.create({ trigger: panel, start: "top 55%", end: "bottom 55%", onEnter: () => activate(index), onEnterBack: () => activate(index) }))
-    }, root)
+    // The badge ring spins with SVG animation; hold it still for reduced motion.
+    const badge = root.querySelector<SVGSVGElement>("[data-services-badge]")
+    if (badge && window.matchMedia("(prefers-reduced-motion: reduce)").matches) badge.pauseAnimations()
+    const q = <T extends Element = HTMLElement>(selector: string) => Array.from(root.querySelectorAll<T>(selector))
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      root.querySelectorAll<HTMLElement>("[data-services-line]").forEach((line) => {
+      // Headings rise line by line; supporting copy fades up.
+      q("[data-services-line]").forEach((line) => {
         gsap.fromTo(line, { yPercent: 110 }, {
           yPercent: 0, duration: 1.2, ease: "power3.out",
           scrollTrigger: { trigger: line.parentElement, start: "top 90%", once: true },
         })
       })
-      root.querySelectorAll<HTMLElement>("[data-services-reveal]").forEach((element) => {
-        gsap.fromTo(element, { clipPath: "inset(0% 0% 100% 0%)", y: 20 }, {
-          clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 1.1, ease: "power3.out",
+      q("[data-services-reveal]").forEach((element) => {
+        gsap.fromTo(element, { y: 50, autoAlpha: 0 }, {
+          y: 0, autoAlpha: 1, duration: 1.1, ease: "power3.out",
           scrollTrigger: { trigger: element, start: "top 90%", once: true },
         })
       })
+      q("[data-services-stagger]").forEach((group) => {
+        gsap.fromTo(group.children, { y: 70, autoAlpha: 0 }, {
+          y: 0, autoAlpha: 1, duration: 1, ease: "power3.out", stagger: 0.09,
+          scrollTrigger: { trigger: group, start: "top 85%", once: true },
+        })
+      })
+
+      // Hero mockups fan out as the page starts to scroll.
+      const hero = root.querySelector("[data-services-hero]")
+      const fan = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.8 }
+      gsap.fromTo("[data-services-hero-card='back']", { rotate: 6, x: 0, y: 0 }, { rotate: 12, x: 40, y: -40, ease: "none", scrollTrigger: fan })
+      gsap.fromTo("[data-services-hero-card='mid']", { rotate: -5, x: 0, y: 0 }, { rotate: -11, x: -40, y: -20, ease: "none", scrollTrigger: fan })
+      gsap.fromTo("[data-services-hero-card='front']", { y: 0, scale: 1 }, { y: 60, scale: 1.04, ease: "none", scrollTrigger: fan })
+      // Entrance uses clip-path only, so it never fights the scrubbed transforms above.
+      gsap.fromTo("[data-services-hero-card]", { clipPath: "inset(100% 0% 0% 0% round 20px)" }, { clipPath: "inset(0% 0% 0% 0% round 20px)", duration: 1.4, ease: "power4.inOut", stagger: 0.15, delay: 0.3, clearProps: "clipPath" /* so the cards' shadows show */ })
+      // The badge spins on its own in CSS (page.module.css).
+
+      // Ticker drifts with the scroll.
+      const ticker = root.querySelector("[data-services-ticker]")
+      if (ticker) gsap.fromTo(ticker, { xPercent: 0 }, {
+        xPercent: -50, ease: "none",
+        scrollTrigger: { trigger: ticker.parentElement, start: "top bottom", end: "bottom top", scrub: 0.5 },
+      })
+
+      // Budget prices count up when they arrive.
+      q("[data-services-price]").forEach((element) => {
+        const target = Number(element.dataset.servicesPrice)
+        const counter = { value: 0 }
+        gsap.to(counter, {
+          value: target, duration: 1.6, ease: "power2.out",
+          onUpdate: () => { element.textContent = Math.round(counter.value).toLocaleString("en-US") },
+          scrollTrigger: { trigger: element, start: "top 90%", once: true },
+        })
+      })
+
+      // Process line fills; each step lights up as the fill passes it.
+      const steps = q("[data-services-step]")
       gsap.fromTo("[data-services-process-progress]", { scaleX: 0 }, {
         scaleX: 1, ease: "none",
-        scrollTrigger: { trigger: "[data-services-process]", start: "top 75%", end: "bottom 40%", scrub: 0.7 },
+        scrollTrigger: {
+          trigger: "[data-services-process]", start: "top 70%", end: "bottom 75%", scrub: 0.6,
+          onUpdate: (self) => steps.forEach((step, i) => { step.dataset.active = String(self.progress >= i / steps.length) }),
+        },
+      })
+      gsap.fromTo(steps, { y: 50, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: 1, ease: "power3.out", stagger: 0.12,
+        scrollTrigger: { trigger: "[data-services-process]", start: "top 70%", once: true },
       })
     }, root)
 
-    media.add("(min-width: 1000px) and (hover: hover) and (prefers-reduced-motion: no-preference)", () => {
-      const visual = root.querySelector<HTMLElement>("[data-services-hero-visual]")
-      const cards = root.querySelectorAll<HTMLElement>("[data-services-hero-card]")
-      if (!visual) return
-      const moves = Array.from(cards).map((card, index) => ({
-        x: gsap.quickTo(card, "x", { duration: 1.2, ease: "power3.out" }),
-        y: gsap.quickTo(card, "y", { duration: 1.2, ease: "power3.out" }),
-        depth: index === 0 ? 9 : 16,
-      }))
-      const onMove = (event: PointerEvent) => {
-        const bounds = visual.getBoundingClientRect()
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5
-        moves.forEach((move) => { move.x(x * move.depth); move.y(y * move.depth) })
+    // Every screen size: the services track pins and scrolls sideways (phones
+    // included); the builds frame swaps images on wide screens.
+    media.add("(min-height: 500px) and (prefers-reduced-motion: no-preference)", () => {
+      const pin = root.querySelector<HTMLElement>("[data-services-pin]")
+      const rail = root.querySelector<HTMLElement>("[data-services-rail]")
+      const cards = q("[data-services-card]")
+      if (pin && rail) {
+        pin.setAttribute("data-pinned", "")
+        const distance = () => Math.max(0, rail.scrollWidth - window.innerWidth)
+        gsap.to(rail, {
+          x: () => -distance(), ease: "none",
+          scrollTrigger: {
+            trigger: pin, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.8,
+            anticipatePin: 1, invalidateOnRefresh: true,
+          },
+        })
+        // Cards tilt in from the right as the track moves.
+        gsap.fromTo(cards, { rotate: 4, y: 40 }, {
+          rotate: 0, y: 0, ease: "none", stagger: 0.1,
+          scrollTrigger: { trigger: pin, start: "top 80%", end: "top top", scrub: 0.8 },
+        })
       }
-      const reset = () => moves.forEach((move) => { move.x(0); move.y(0) })
-      visual.addEventListener("pointermove", onMove)
-      visual.addEventListener("pointerleave", reset)
-      return () => { visual.removeEventListener("pointermove", onMove); visual.removeEventListener("pointerleave", reset) }
+
+      // The images are a stack of cards. The project whose row is in the
+      // middle of the screen comes to the front; the others wait behind it in
+      // order, and the card that was in front drops away to the back.
+      const images = q("[data-services-build-image]")
+      const show = (active: number) => images.forEach((image, i) => {
+        image.style.setProperty("--d", String((i - active + images.length) % images.length))
+      })
+      q("[data-services-build]").forEach((row, index) => {
+        ScrollTrigger.create({
+          trigger: row, start: "top 60%", end: "bottom 60%",
+          onEnter: () => show(index), onEnterBack: () => show(index),
+        })
+      })
+      show(0)
     }, root)
 
-    const onChapterClick = (event: Event) => {
-      const button = event.currentTarget as HTMLButtonElement
-      const index = buttons.indexOf(button)
-      const trigger = chapterTimeline?.scrollTrigger
-      if (trigger) {
-        const progress = [0.12, 0.47, 0.82][index]
-        window.scrollTo({ top: trigger.start + (trigger.end - trigger.start) * progress, behavior: "smooth" })
-      } else {
-        panels[index]?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })
-      }
-    }
-    buttons.forEach((button) => button.addEventListener("click", onChapterClick))
-    const initialHash = window.location.hash
-    let fontsReady = false
-    let initialHashAligned = false
+    let disposed = false
     const refresh = () => { if (!disposed) ScrollTrigger.refresh() }
-    const onToggle = (event: Event) => { if (event.target instanceof HTMLDetailsElement) refresh() }
-    const openHashScope = () => {
-      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
-      if (target instanceof HTMLDetailsElement && root.contains(target)) target.open = true
-    }
-    openHashScope()
-    const alignInitialScope = () => {
-      if (disposed || initialHashAligned || !fontsReady || document.readyState !== "complete" || window.location.hash !== initialHash) return
-      const target = document.getElementById(decodeURIComponent(initialHash.slice(1)))
-      if (target instanceof HTMLDetailsElement && root.contains(target)) {
-        // Pin spacing and font metrics must settle before restoring the hash landing.
-        initialHashAligned = true
-        target.scrollIntoView({ behavior: "instant", block: "start" })
-      }
-    }
-    const onLoad = () => { refresh(); alignInitialScope() }
-    root.addEventListener("toggle", onToggle, true)
-    window.addEventListener("hashchange", openHashScope)
-    window.addEventListener("load", onLoad)
-    void document.fonts.ready.then(() => { fontsReady = true; refresh(); alignInitialScope() })
-    return () => {
-      disposed = true
-      buttons.forEach((button) => button.removeEventListener("click", onChapterClick))
-      root.removeEventListener("toggle", onToggle, true)
-      window.removeEventListener("hashchange", openHashScope)
-      window.removeEventListener("load", onLoad)
-      media.revert()
-    }
+    void document.fonts.ready.then(refresh)
+    window.addEventListener("load", refresh)
+    return () => { disposed = true; window.removeEventListener("load", refresh); media.revert() }
   }, [])
 
   return <div ref={rootRef} className={className}>{children}</div>

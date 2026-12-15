@@ -15,11 +15,11 @@ import Link from "next/link"
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, useReducedMotion } from "motion/react"
 
 import { BrandLogo } from "@/components/layout/BrandLogo"
-import workImage from "../../public/images/projects/ecommerce-cover.png"
-import aboutImage from "../../public/images/about/quiet-studio.webp"
-import servicesImage from "../../public/images/services/connected-craft.webp"
-import guidesImage from "../../public/images/services/connected-signature.webp"
-import contactImage from "../../public/images/professional-img.png"
+import workImage from "../../public/images/navbar/work.webp"
+import aboutImage from "../../public/images/navbar/about.webp"
+import servicesImage from "../../public/images/navbar/services.webp"
+import guidesImage from "../../public/images/navbar/guides.webp"
+import contactImage from "../../public/images/navbar/contact.webp"
 
 /* ── Types ───────────────────────────────────────────────────────────── */
 interface NavLink {

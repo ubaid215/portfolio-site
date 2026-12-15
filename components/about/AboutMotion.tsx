@@ -10,6 +10,9 @@ export function AboutMotion({ children, className }: { children: ReactNode; clas
     const root = rootRef.current
     if (!root) return
     const media = gsap.matchMedia()
+    // The badge ring spins with SVG animation; hold it still for reduced motion.
+    const badge = root.querySelector<SVGSVGElement>("[data-about-badge]")
+    if (badge && window.matchMedia("(prefers-reduced-motion: reduce)").matches) badge.pauseAnimations()
 
     media.add({
       motion: "(prefers-reduced-motion: no-preference)",
@@ -30,9 +33,15 @@ export function AboutMotion({ children, className }: { children: ReactNode; clas
           invalidateOnRefresh: true,
         },
       })
-      reading.fromTo("[data-about-ink]", { clipPath: "inset(0% 100% 0% 0%)" }, {
-        clipPath: "inset(0% 0% 0% 0%)", duration: 0.025, stagger: 0.025, ease: "none",
-      }, 0.1)
+      // Words go from faint to full opacity, one after another, as you scroll.
+      // Words rise out of their masks one by one, going from blurred to sharp.
+      reading.fromTo(stage.querySelectorAll("[data-about-word]"),
+        { yPercent: 110, rotate: 6, opacity: 0, filter: "blur(0.5rem)" },
+        { yPercent: 0, rotate: 0, opacity: 1, filter: "blur(0rem)", duration: 0.12, stagger: 0.03, ease: "power2.out" },
+        0.05)
+      // A short jade line draws in beside each outcome as it appears.
+      reading.fromTo(stage.querySelectorAll("[data-about-outcome-line]"),
+        { scaleX: 0 }, { scaleX: 1, duration: 0.15, stagger: 0.12, ease: "power2.out" }, 0.55)
       // Give the completed sentence a short reading pause before the pin releases.
       reading.to({}, { duration: 0.3 })
     }, root)
@@ -89,12 +98,13 @@ export function AboutMotion({ children, className }: { children: ReactNode; clas
         scale: 1, borderRadius: 12, yPercent: 0, ease: "none",
         scrollTrigger: { trigger: "[data-about-film]", start: "top bottom", end: "top 20%", scrub: 0.8 },
       })
-      // Case-study screenshots wipe open from the left.
+      // Case-study cards rise and fade in while the screenshot settles from a
+      // slight zoom. It plays once, then the card stays still.
       root.querySelectorAll<HTMLElement>("[data-about-proof-frame]").forEach((frame) => {
-        gsap.fromTo(frame, { clipPath: "inset(0% 100% 0% 0% round 8px)" }, {
-          clipPath: "inset(0% 0% 0% 0% round 8px)", duration: 1.4, ease: "power4.inOut", clearProps: "clipPath", // so the shadow shows once open
-          scrollTrigger: { trigger: frame, start: "top 85%", once: true },
-        })
+        const image = frame.querySelector("[data-about-proof-image]")
+        const reveal = gsap.timeline({ scrollTrigger: { trigger: frame, start: "top 85%", once: true } })
+        reveal.fromTo(frame, { y: 60, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 1.1, ease: "power3.out", clearProps: "transform" })
+        if (image) reveal.fromTo(image, { scale: 1.12 }, { scale: 1, duration: 1.6, ease: "power3.out", clearProps: "transform" }, 0)
       })
       gsap.fromTo("[data-about-process-progress]", { scaleY: 0 }, {
         scaleY: 1, ease: "none",
@@ -106,12 +116,6 @@ export function AboutMotion({ children, className }: { children: ReactNode; clas
       gsap.fromTo("[data-about-portrait]", { yPercent: 0 }, {
         yPercent: 6, ease: "none",
         scrollTrigger: { trigger: "[data-about-hero]", start: "top top", end: "bottom top", scrub: 1 },
-      })
-      root.querySelectorAll<HTMLElement>("[data-about-proof-image]").forEach((image) => {
-        gsap.fromTo(image, { yPercent: -5, scale: 1.08 }, {
-          yPercent: 5, scale: 1.01, ease: "none",
-          scrollTrigger: { trigger: image.parentElement, start: "top bottom", end: "bottom top", scrub: 0.9 },
-        })
       })
     }, root)
 

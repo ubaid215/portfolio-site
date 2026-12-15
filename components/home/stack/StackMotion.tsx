@@ -304,10 +304,10 @@ export function StackMotion({ children }: { children: ReactNode }) {
       }
     })
 
-    /* Work row (wide screens): the row sticks to the screen and the page
+    /* Work row (every screen size): the row sticks to the screen and the page
        scroll moves it sideways, then the page carries on. Made before the
        panel pins so their positions include the extra scroll it adds. */
-    media.add(`(min-width: 768px) and ${MOTION_OK}`, () => {
+    media.add(MOTION_OK, () => {
       const scroller = root.querySelector<HTMLElement>("[data-work-scroller]")
       const track = root.querySelector<HTMLElement>("[data-work-track]")
       if (!scroller || !track) return
