@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import type { CSSProperties } from "react"
 import type { Metadata } from "next"
 import Image from "next/image"
@@ -13,7 +14,21 @@ import styles from "./page.module.css"
 
 export const metadata: Metadata = createMetadata(PAGE_SEO.about)
 
-const STATEMENT = "People remember how a product made them feel. I shape the story first, then build the software that keeps its promise."
+const STATEMENT = "People don't buy software. They buy what it helps them achieve."
+const OUTCOMES = ["More customers.", "Less friction.", "Better operations."]
+const STATEMENT_BODY = "I start with the problem, design around the outcome, and build the technology to make it happen. No unnecessary complexity. Just solutions that do their job."
+
+// Each word sits in its own mask so it can rise into view as you scroll.
+function FadeWords({ text, accentLast = false }: { text: string; accentLast?: boolean }) {
+  const words = text.split(" ")
+  return words.map((word, index) => (
+    <Fragment key={`${word}-${index}`}>
+      <span className={styles.wordMask}>
+        <span className={`${styles.fadeWord} ${accentLast && index === words.length - 1 ? styles.wordAccent : ""}`} data-about-word>{word}</span>
+      </span>{" "}
+    </Fragment>
+  ))
+}
 
 const ROLES = [
   { title: "Websites", detail: "Fast, clear sites that turn visits into calls and bookings" },
@@ -27,29 +42,29 @@ const BADGE_PHRASES = [
   "AVAILABLE FOR NEW PROJECTS ✦ BOOK A CALL ✦",
 ]
 
-const CHAPTERS: { label: string; tone: "cardPaper" | "cardTint" | "cardInk"; title: string; body: string[] }[] = [
+const CHAPTERS: { tone: "cardPaper" | "cardTint" | "cardInk"; title: string; body: string[]; object: string; accent: string }[] = [
   {
-    label: "Chapter 01", tone: "cardPaper",
-    title: "I started by building the systems businesses run on.",
+    tone: "cardPaper", object: "/images/about/3d/target-cut.webp", accent: "/images/about/3d/chart-cut.webp",
+    title: "Good businesses get overlooked every day.",
     body: [
-      "My first projects were working software: an online store with its own back office, a school management platform, and a restaurant POS with a kitchen screen.",
-      "Building them showed me how a business really runs day to day: where orders get stuck, where staff lose time, and where the numbers stop adding up. I still write all the code myself, and I'm building Finaccont, my own accounting software.",
+      "Not because their work is worse, but because a slow website, an unclear message or a weak search presence sends customers to someone else first.",
+      "The gap between how good a business is and how it looks online is where most customers are lost.",
     ],
   },
   {
-    label: "Chapter 02", tone: "cardTint",
-    title: "Then I saw where customers were being lost.",
+    tone: "cardTint", object: "/images/about/3d/gear-cut.webp", accent: "/images/about/3d/folder-cut.webp",
+    title: "So I build the whole path, not just a page.",
     body: [
-      "A business can run well and still lose customers before they ever call, because its website is slow, unclear or hard to find.",
-      "So I started designing and building websites too, starting from what people search for and what they need to see before they choose you.",
+      "The website, how it shows up in Google and AI search, and the systems behind it, like bookings, dashboards and payments, designed to work as one.",
+      "I've built online stores, a school management platform and a restaurant POS, so nothing stops at the front end.",
     ],
   },
   {
-    label: "Chapter 03", tone: "cardInk",
-    title: "Now I put both together for clinics and home services.",
+    tone: "cardInk", object: "/images/about/3d/chat-cut.webp", accent: "/images/about/3d/shield-cut.webp",
+    title: "And you work with one person throughout.",
     body: [
-      "Today I build websites that get found on Google and in AI search, and the booking, dashboard and business systems behind them.",
-      "You work with me directly, from the first call to launch and after it: one point of contact and a fixed price agreed upfront.",
+      "The person you talk to is the person who designs and builds it. No account managers, no hand-offs.",
+      "A fixed price agreed upfront, clear progress along the way, and support after launch.",
     ],
   },
 ]
@@ -89,13 +104,13 @@ export default function AboutPage() {
       <section className={`${styles.container} ${styles.hero}`} aria-labelledby="about-heading" data-about-hero>
         <div className={styles.heroLayout}>
           <div className={styles.heroCopy}>
-            <p className={styles.identity}>Muhammad Ubaidullah<span>Developer, storyteller &amp; motion designer</span></p>
-            <h1 id="about-heading" className={styles.heroHeading} aria-label="I build products. Then I make people feel them.">
-              <span className={styles.heroLine}><span>I build products.</span></span>
-              <span className={styles.heroLine}><span>Then I make</span></span>
-              <span className={styles.heroLine}><span>people <em className={styles.heroAccent}>feel</em> them.</span></span>
+            <p className={styles.identity}>Muhammad Ubaidullah<span>Web designer &amp; developer</span></p>
+            <h1 id="about-heading" className={styles.heroHeading} aria-label="Good work deserves to be found.">
+              <span className={styles.heroLine}><span>Good work</span></span>
+              <span className={styles.heroLine}><span>deserves to</span></span>
+              <span className={styles.heroLine}><span>be <em className={styles.heroAccent}>found</em>.</span></span>
             </h1>
-            <p className={styles.heroLead}>I write the code, shape the story and design the motion, so your website or software works properly and is remembered.</p>
+            <p className={styles.heroLead}>I design and build websites, search visibility and the software behind them, so the right people find your business, trust what they see and get in touch.</p>
             <div className={styles.heroActions}>
               <Link href="/book" className={styles.primaryAction}><RollingText text="Book a free call" /><ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link href="/work" className={styles.textLink}><RollingText text="See my work" /></Link>
@@ -114,7 +129,7 @@ export default function AboutPage() {
               <circle cx="100" cy="100" r="99" className={styles.badgeDisc} />
               {/* The ring turns on its own and swaps between three phrases;
                   textLength fits each one exactly around the circle. */}
-              <g className={styles.badgeRing}>
+              <g className={styles.badgeRing}><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="20s" repeatCount="indefinite" />
                 {BADGE_PHRASES.map((phrase) => (
                   <text key={phrase} className={styles.badgeText}><textPath href="#about-badge-path" textLength="486" lengthAdjust="spacing">{phrase}</textPath></text>
                 ))}
@@ -142,29 +157,26 @@ export default function AboutPage() {
 
       <section id="my-approach" className={styles.container} aria-labelledby="about-belief">
         <div className={styles.statementStage} data-about-statement-stage>
-          <p className={styles.sectionNote}>What I believe</p>
-          <h2 id="about-belief" className={styles.readingHeading} aria-label={STATEMENT} data-about-statement>
-            {STATEMENT.split(" ").map((word, index) => (
-              <span key={`${word}-${index}`} className={styles.readingWord} aria-hidden="true">
-                {Array.from(word).map((letter, letterIndex) => (
-                  <span key={letterIndex} className={styles.readingCharacter}>{letter}<span className={styles.readingInk} data-about-ink>{letter}</span></span>
-                ))}{" "}
-              </span>
-            ))}
-          </h2>
+          {/* Every word starts faint and fills in as you scroll (AboutMotion). */}
+          <h2 id="about-belief" className={styles.statementHeading}><FadeWords text={STATEMENT} accentLast /></h2>
+          <div className={styles.statementGrid}>
+            <ul className={styles.statementOutcomes} aria-label="What it should bring you">
+              {OUTCOMES.map((outcome) => <li key={outcome}><span className={styles.outcomeLine} aria-hidden="true" data-about-outcome-line /><span><FadeWords text={outcome} /></span></li>)}
+            </ul>
+            <p className={styles.statementBody}><FadeWords text={STATEMENT_BODY} /></p>
+          </div>
         </div>
       </section>
 
       <section className={`${styles.container} ${styles.chapters}`} aria-labelledby="about-story">
         <div className={styles.chaptersIntro}>
-          <p className={styles.sectionNote}>How I got here</p>
-          <h2 id="about-story" className={styles.sectionHeading} aria-label="From building software to growing businesses."><HeadingLine>From building software</HeadingLine><HeadingLine>to growing businesses.</HeadingLine></h2>
+          <h2 id="about-story" className={styles.sectionHeading} aria-label="Why I work the way I do."><HeadingLine>Why I work</HeadingLine><HeadingLine>the way I do.</HeadingLine></h2>
         </div>
         <ol className={styles.chapterStack}>
-          {CHAPTERS.map(({ label, title, body, tone }, index) => (
-            <li key={label} className={styles.chapterSlot} style={{ "--slot": index } as CSSProperties} data-about-chapter>
+          {CHAPTERS.map(({ title, body, tone, object, accent }, index) => (
+            <li key={title} className={styles.chapterSlot} style={{ "--slot": index } as CSSProperties} data-about-chapter>
               <article className={`${styles.chapterCard} ${styles[tone]}`} data-about-chapter-card>
-                <span className={styles.chapterNumber} aria-hidden="true">0{index + 1}</span>
+                <span className={styles.chapterObject} aria-hidden="true"><span className={styles.chapterGlow} /><Image src={accent} alt="" width={400} height={400} sizes="(max-width: 800px) 4rem, 9rem" className={styles.chapterAccent} /><Image src={object} alt="" width={400} height={400} sizes="(max-width: 800px) 6rem, 15rem" className={styles.chapterMain} /></span>
                 <div className={styles.chapterText}>
                   <h3>{title}</h3>
                   {body.map((paragraph) => <p key={paragraph.slice(0, 24)} className={styles.chapterBody}>{paragraph}</p>)}
@@ -179,7 +191,6 @@ export default function AboutPage() {
         <div className={styles.container}>
           <div className={styles.filmHeader}>
             <div>
-              <p className={styles.filmNote}>Story and motion, in practice</p>
               <h2 id="about-film" className={styles.filmHeading} aria-label="Looking good isn't enough."><HeadingLine>Looking good</HeadingLine><HeadingLine>isn&apos;t enough.</HeadingLine></h2>
             </div>
             <p className={styles.filmCopy} data-about-reveal>A 30-second case film I wrote, designed and animated for the Palan IT Consultants website. It turns a site launch into a short story: the problem, the plan and the result.</p>
@@ -189,7 +200,6 @@ export default function AboutPage() {
           </div>
           <div className={styles.filmFooter}>
             <span>Script · Visual design · Animation · Website</span>
-            <Link href="https://www.palanitconsultants.com.au/" target="_blank" rel="noopener noreferrer" className={styles.filmLink}><RollingText text="Visit the live site" /><ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
@@ -229,7 +239,6 @@ export default function AboutPage() {
 
       <section className={`${styles.container} ${styles.process}`} aria-labelledby="about-process">
         <div className={styles.processIntro}>
-          <p className={styles.sectionNote}>How we work together</p>
           <h2 id="about-process" className={styles.sectionHeading} aria-label="A clear path from first call to launch."><HeadingLine>A clear path</HeadingLine><HeadingLine>from first call</HeadingLine><HeadingLine>to launch.</HeadingLine></h2>
           <p>You talk directly to the person designing and building your project, and you always know where things stand.</p>
           <div className={styles.pillAction}><Pill href="/contact">Discuss your project</Pill></div>
@@ -246,7 +255,6 @@ export default function AboutPage() {
 
       <section className={styles.closing} aria-labelledby="about-invitation">
         <div className={`${styles.container} ${styles.closingInner}`}>
-          <p className={styles.closingNote}>Your next chapter</p>
           <h2 id="about-invitation" className={styles.closingHeading} aria-label="Got a product that deserves a better story?"><HeadingLine>Got a product that</HeadingLine><HeadingLine>deserves a better story?</HeadingLine></h2>
           <p className={styles.closingCopy} data-about-reveal>Book a free 20-minute call. You&apos;ll leave with a clear next step, whether or not we work together.</p>
           <div className={styles.closingActions} data-about-reveal>

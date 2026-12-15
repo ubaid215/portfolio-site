@@ -1,0 +1,6 @@
+3D objects from 3dicons by realvjy (https://3dicons.co, https://github.com/realvjy/3dicons),
+released under Creative Commons Zero v1.0 Universal (CC0 1.0): free for any use, no attribution required.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Files: target, gear, chat (tinted jade from the "clay" style); chart, folder, shield ("clay" style, unchanged).
+Downloaded 2026-12-15 at 400px, converted to WebP.
