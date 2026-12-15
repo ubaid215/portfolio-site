@@ -5,6 +5,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { SplitText } from "gsap/SplitText"
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
+// Phone address bars show and hide as you scroll, resizing the viewport. Don't
+// recalculate every trigger for that; it makes pinned sections jump.
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 export { gsap, ScrollTrigger, SplitText }
 
