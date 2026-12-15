@@ -90,11 +90,11 @@
 @keyframes titleReveal { from { transform: translateY(110%); } to { transform: translateY(0); } }
 @keyframes previewReveal { from { opacity: 0; transform: translateY(35px) rotate(3deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
 @media (prefers-reduced-motion: no-preference) {
-  :global(html[data-site-intro="done"]) .previewFloat { animation: drift 2200ms ease-in-out 400ms 2 alternate both; }
-  :global(html[data-site-intro="done"]) .previewFrame:last-child .previewFloat { animation-delay: 600ms; }
-  :global(html[data-site-intro="done"]) .titleLine > span { animation: titleReveal 1100ms cubic-bezier(0.16,1,0.3,1) 100ms both; }
-  :global(html[data-site-intro="done"]) .work > span { animation-delay: 210ms; }
-  :global(html[data-site-intro="done"]) .previewStage { animation: previewReveal 1400ms cubic-bezier(0.16,1,0.3,1) 300ms both; }
+  :global(html[data-site-intro="done"]:not([data-page-enter])) .previewFloat { animation: drift 2200ms ease-in-out 400ms 2 alternate both; }
+  :global(html[data-site-intro="done"]:not([data-page-enter])) .previewFrame:last-child .previewFloat { animation-delay: 600ms; }
+  :global(html[data-site-intro="done"]:not([data-page-enter])) .titleLine > span { animation: titleReveal 1100ms cubic-bezier(0.16,1,0.3,1) 100ms both; }
+  :global(html[data-site-intro="done"]:not([data-page-enter])) .work > span { animation-delay: 210ms; }
+  :global(html[data-site-intro="done"]:not([data-page-enter])) .previewStage { animation: previewReveal 1400ms cubic-bezier(0.16,1,0.3,1) 300ms both; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .projectLink:hover .screen { transform: rotate(0deg) scale(1.035); }

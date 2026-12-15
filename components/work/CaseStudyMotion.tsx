@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, type ReactNode } from "react"
-import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
+import { gsap, ScrollTrigger, entranceReady } from "@/lib/scroll-motion"
 
 export function CaseStudyMotion({ children, className, onChapterChange }: { children: ReactNode; className: string; onChapterChange: (id: string) => void }) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -23,15 +23,15 @@ export function CaseStudyMotion({ children, className, onChapterChange }: { chil
         .from("[data-case-introduction]", { opacity: 0, y: 18, duration: 1.1 }, 0.18)
         .from("[data-case-facts] > div", { opacity: 0, y: 14, stagger: 0.1, duration: 1 }, 0.35)
       let started = false
-      const observer = new MutationObserver(() => { if (document.documentElement.dataset.siteIntro === "done") start() })
+      const observer = new MutationObserver(() => { if (entranceReady()) start() })
       const start = () => {
         if (started) return
         started = true
         observer.disconnect()
         entrance.play()
       }
-      observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-intro"] })
-      if (document.documentElement.dataset.siteIntro === "done") start()
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-intro", "data-page-enter"] })
+      if (entranceReady()) start()
       const fallback = window.setTimeout(start, 3500)
 
       const reveal = (selector: string, from: gsap.TweenVars, duration: number) => {

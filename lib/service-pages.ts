@@ -20,7 +20,6 @@ export interface ServicePage {
   priceNote: string
   proof: { slug: string; note: string }[]
   faqs: { question: string; answer: string }[]
-  relatedGuide?: string
 }
 
 export const SERVICE_PAGES: ServicePage[] = [
@@ -109,7 +108,6 @@ export const SERVICE_PAGES: ServicePage[] = [
       { question: "Who owns the code?", answer: "You do. The repository, hosting and data accounts are in your name or transferred to you at handover." },
       { question: "Can you work on our existing system?", answer: "Often, yes. I review the codebase first and tell you honestly whether extending it or replacing a part of it is the better investment." },
     ],
-    relatedGuide: "custom-dashboard-cost",
   },
   {
     slug: "ai-automation",

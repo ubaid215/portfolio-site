@@ -2,9 +2,8 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight, Check, ChevronDown } from "lucide-react"
+import { Check, ChevronDown } from "lucide-react"
 import { JsonLd } from "@/components/seo/JsonLd"
-import { getGuide } from "@/lib/guides"
 import { getProject } from "@/lib/projects"
 import { createMetadata, servicePageSchema } from "@/lib/seo"
 import { SERVICE_PAGES, getServicePage } from "@/lib/service-pages"
@@ -36,7 +35,6 @@ export default async function ServicePage({ params }: Props) {
     const project = getProject(item.slug)
     return project ? [{ ...item, project }] : []
   })
-  const guide = page.relatedGuide ? getGuide(page.relatedGuide) : undefined
 
   return (
     <div className={styles.page}>
@@ -109,11 +107,6 @@ export default async function ServicePage({ params }: Props) {
         <div className={styles.faq}>
           {page.faqs.map((faq) => <details key={faq.question}><summary><span>{faq.question}</span><ChevronDown size={20} aria-hidden="true" /></summary><p>{faq.answer}</p></details>)}
         </div>
-        {guide && (
-          <ul className={`${styles.linkList} ${styles.related}`}>
-            <li><Link href={`/guides/${guide.slug}`}><h3>{guide.title}</h3><p>{guide.description}</p><ArrowUpRight size={22} aria-hidden="true" /></Link></li>
-          </ul>
-        )}
 
         <div className={styles.closing}>
           <div>

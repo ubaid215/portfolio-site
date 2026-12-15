@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, type ReactNode } from "react"
-import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
+import { gsap, ScrollTrigger, SplitText, whenIntroDone } from "@/lib/scroll-motion"
 
 export function AboutMotion({ children, className }: { children: ReactNode; className: string }) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -46,13 +46,56 @@ export function AboutMotion({ children, className }: { children: ReactNode; clas
       reading.to({}, { duration: 0.3 })
     }, root)
 
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+    media.add("(prefers-reduced-motion: no-preference)", (context) => {
+      // Premium reveal timing (from the old practice project): long, slow-in,
+      // slow-out moves with lines a beat apart, so text glides into place.
+      const GLIDE = "expo.inOut"
+
+      // Headings: each line rises from its mask, the lines of one heading a beat apart.
+      const headings = new Set<HTMLElement>()
       root.querySelectorAll<HTMLElement>("[data-about-line]").forEach((line) => {
-        gsap.fromTo(line, { yPercent: 110 }, {
-          yPercent: 0, duration: 1.2, ease: "power3.out",
-          scrollTrigger: { trigger: line.parentElement, start: "top 90%", once: true },
+        const heading = line.closest<HTMLElement>("h1, h2, h3")
+        if (heading) headings.add(heading)
+      })
+      headings.forEach((heading) => {
+        gsap.fromTo(heading.querySelectorAll("[data-about-line]"), { yPercent: 110 }, {
+          yPercent: 0, duration: 1.5, ease: GLIDE, stagger: 0.1,
+          scrollTrigger: { trigger: heading, start: "top 88%", once: true },
         })
       })
+
+      // Hero name and buttons fade up around the CSS heading entrance; both
+      // wait for the intro and any page wipe to finish.
+      const heroFades = root.querySelectorAll<HTMLElement>("[data-about-hero-fade]")
+      gsap.set(heroFades, { y: 24, autoAlpha: 0 })
+      const stopHeroFade = whenIntroDone(() => {
+        gsap.to(heroFades[0] ?? [], { y: 0, autoAlpha: 1, duration: 1.4, ease: GLIDE, delay: 0.1 })
+        gsap.to(heroFades[1] ?? [], { y: 0, autoAlpha: 1, duration: 1.4, ease: GLIDE, delay: 0.95 })
+      })
+
+      // Paragraphs: lines rise from masks after their heading. Split once fonts
+      // are ready (so lines break where they will stay), inside this context so
+      // cleanup undoes it; each split is undone when its reveal ends, so the
+      // text rewraps normally on resize.
+      let stopHeroLead = () => {}
+      let cancelled = false
+      const reveal = (split: SplitText, vars: gsap.TweenVars) =>
+        gsap.fromTo(split.lines, { yPercent: 110 }, { yPercent: 0, duration: 1.3, ease: GLIDE, stagger: 0.09, onComplete: () => split.revert(), ...vars })
+      const runSplits = () => context.add(() => {
+        root.querySelectorAll<HTMLElement>("[data-about-split]").forEach((element) => {
+          const split = SplitText.create(element, { type: "lines", mask: "lines" })
+          // Room for descenders, so the mask never clips g, y or p.
+          gsap.set(split.masks, { paddingBottom: "0.12em", marginBottom: "-0.12em" })
+          if (element.dataset.aboutSplit === "hero") {
+            gsap.set(split.lines, { yPercent: 110 })
+            stopHeroLead = whenIntroDone(() => reveal(split, { delay: 0.55 }))
+          } else {
+            reveal(split, { delay: 0.2, scrollTrigger: { trigger: element, start: "top 90%", once: true } })
+          }
+        })
+      })
+      void document.fonts.ready.then(() => { if (!cancelled) runSplits() })
+
       root.querySelectorAll<HTMLElement>("[data-about-reveal]").forEach((element) => {
         gsap.fromTo(element, { y: 60, autoAlpha: 0 }, {
           y: 0, autoAlpha: 1, duration: 1.1, ease: "power3.out",
@@ -110,6 +153,7 @@ export function AboutMotion({ children, className }: { children: ReactNode; clas
         scaleY: 1, ease: "none",
         scrollTrigger: { trigger: "[data-about-process]", start: "top 65%", end: "bottom 60%", scrub: 0.6 },
       })
+      return () => { cancelled = true; stopHeroFade(); stopHeroLead() }
     }, root)
 
     media.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {

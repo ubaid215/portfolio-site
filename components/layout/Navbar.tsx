@@ -18,7 +18,6 @@ import { BrandLogo } from "@/components/layout/BrandLogo"
 import workImage from "../../public/images/navbar/work.webp"
 import aboutImage from "../../public/images/navbar/about.webp"
 import servicesImage from "../../public/images/navbar/services.webp"
-import guidesImage from "../../public/images/navbar/guides.webp"
 import contactImage from "../../public/images/navbar/contact.webp"
 
 /* ── Types ───────────────────────────────────────────────────────────── */
@@ -32,7 +31,6 @@ const NAV_LINKS: NavLink[] = [
   { label: "Work",     href: "/work",     image: workImage     },
   { label: "About",    href: "/about",    image: aboutImage    },
   { label: "Services", href: "/services", image: servicesImage },
-  { label: "Guides",   href: "/guides",   image: guidesImage   },
   { label: "Contact",  href: "/contact",  image: contactImage  },
 ]
 

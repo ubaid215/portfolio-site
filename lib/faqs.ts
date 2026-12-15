@@ -4,28 +4,33 @@
 
 export const SERVICE_FAQS = [
   {
-    question: "What do I need before we start?",
+    question: "What will it cost?",
     answer:
-      "A goal, a challenge, or a rough idea is enough to start the conversation. I’ll help you work through the people using the product, the priorities, and what belongs in the first version.",
+      "Websites and dashboards start from $900, booking systems from $1,200 and product MVPs from $2,500. After a free call you get a fixed quote, so the price is agreed before any work starts. Anything new you add later is quoted first.",
   },
   {
-    question: "Can we start small and build from there?",
+    question: "How soon can it go live?",
     answer:
-      "Yes. We can agree on a focused first release, review what people need, and plan the next steps around what we learn. Scope and priorities stay part of the conversation as the product grows.",
+      "Most websites go live in 2 to 5 weeks. Business systems take 3 to 8, software products 6 to 14. Your quote includes the timeline, and you see working progress along the way, not only at the end.",
   },
   {
-    question: "How do you decide where AI belongs?",
+    question: "Will customers find me on Google?",
     answer:
-      "We look at the task, the information it needs, and what a useful result looks like. Before connecting a model, we discuss the data, providers, access, and the points where your team should review or take over.",
+      "Every site is built to be found: fast pages, clear structure and the details Google and AI tools read. No honest developer can promise rankings, but you start on solid ground instead of paying to fix problems later.",
   },
   {
-    question: "Can you work with our existing team or product?",
+    question: "What do I need to get started?",
     answer:
-      "I can collaborate on an existing product or take responsibility for a focused build. We’ll discuss the role, the codebase, and the way we’ll communicate before deciding how the work fits together.",
+      "Just the goal. More enquiries, fewer missed bookings, less admin. I turn it into a clear first version, so you never pay for features you don't need yet.",
+  },
+  {
+    question: "Will I deal with you directly?",
+    answer:
+      "Yes, from the first call to launch. The person who plans your project designs and builds it too, so nothing gets lost between a salesperson and a developer.",
   },
   {
     question: "What happens after launch?",
     answer:
-      "We agree on ownership, documentation, and any ongoing support before launch. For SEO, marketing, or an evolving product, we can also discuss a continued working arrangement around a clear set of priorities.",
+      "You get a handover and simple documentation, and ownership is agreed in writing before work begins. If you want ongoing help with updates, SEO or new features, we agree a plan around clear priorities.",
   },
 ] as const

@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2678400,
   },
+  // The guides were removed; send old links and search results to Services.
+  async redirects() {
+    return [
+      { source: "/guides", destination: "/services", permanent: true },
+      { source: "/guides/:slug*", destination: "/services", permanent: true },
+    ]
+  },
 };
 
 export default nextConfig;

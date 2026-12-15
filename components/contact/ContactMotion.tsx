@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, type ReactNode } from "react"
-import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
+import { gsap, ScrollTrigger, entranceReady } from "@/lib/scroll-motion"
 
 export function ContactMotion({ children, className }: { children: ReactNode; className: string }) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -16,10 +16,10 @@ export function ContactMotion({ children, className }: { children: ReactNode; cl
       // Let the existing first-load intro finish before revealing the contact heading.
       const startEntrance = () => { entrance.play(); introObserver.disconnect() }
       const introObserver = new MutationObserver(() => {
-        if (document.documentElement.dataset.siteIntro === "done") startEntrance()
+        if (entranceReady()) startEntrance()
       })
-      introObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-intro"] })
-      if (document.documentElement.dataset.siteIntro === "done") startEntrance()
+      introObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-intro", "data-page-enter"] })
+      if (entranceReady()) startEntrance()
       const entranceFallback = window.setTimeout(startEntrance, 3500)
       root.querySelectorAll<HTMLElement>("[data-contact-reveal]").forEach((element) => {
         gsap.from(element, {

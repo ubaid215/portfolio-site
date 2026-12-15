@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, type ReactNode } from "react"
-import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
+import { gsap, ScrollTrigger, SplitText, whenIntroDone } from "@/lib/scroll-motion"
 
 /**
  * Scroll motion for /services. Every effect lives in a gsap.matchMedia context,
@@ -19,7 +19,7 @@ export function ServicesMotion({ children, className }: { children: ReactNode; c
     if (badge && window.matchMedia("(prefers-reduced-motion: reduce)").matches) badge.pauseAnimations()
     const q = <T extends Element = HTMLElement>(selector: string) => Array.from(root.querySelectorAll<T>(selector))
 
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+    media.add("(prefers-reduced-motion: no-preference)", (context) => {
       // Headings rise line by line; supporting copy fades up.
       q("[data-services-line]").forEach((line) => {
         gsap.fromTo(line, { yPercent: 110 }, {
@@ -27,6 +27,31 @@ export function ServicesMotion({ children, className }: { children: ReactNode; c
           scrollTrigger: { trigger: line.parentElement, start: "top 90%", once: true },
         })
       })
+      // Supporting text rises line by line from a mask, like the hero heading.
+      // The hero lead waits for the site intro; the rest play as they scroll in.
+      // Split once fonts are ready (so lines break where they will stay), inside
+      // this context so cleanup undoes it. Each split is undone when its reveal
+      // ends, so the text rewraps normally if the window is resized.
+      let stopIntroWait = () => {}
+      let cancelled = false
+      const reveal = (lines: Element[], split: SplitText, vars: gsap.TweenVars) =>
+        gsap.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: "power3.out", stagger: 0.08, onComplete: () => split.revert(), ...vars })
+      const runSplits = () => context.add(() => {
+        q("[data-services-split]").forEach((element) => {
+          const split = SplitText.create(element, { type: "lines", mask: "lines" })
+          // Room for descenders, so the mask never clips g, y or p.
+          gsap.set(split.masks, { paddingBottom: "0.12em", marginBottom: "-0.12em" })
+          if (element.dataset.servicesSplit === "hero") {
+            gsap.set(split.lines, { yPercent: 110 })
+            // Waits for the intro and any page wipe, like the hero heading.
+            stopIntroWait = whenIntroDone(() => reveal(split.lines, split, { delay: 0.5 }))
+          } else {
+            reveal(split.lines, split, { scrollTrigger: { trigger: element, start: "top 90%", once: true } })
+          }
+        })
+      })
+      document.fonts.ready.then(() => { if (!cancelled) runSplits() })
+
       q("[data-services-reveal]").forEach((element) => {
         gsap.fromTo(element, { y: 50, autoAlpha: 0 }, {
           y: 0, autoAlpha: 1, duration: 1.1, ease: "power3.out",
@@ -57,31 +82,47 @@ export function ServicesMotion({ children, className }: { children: ReactNode; c
         scrollTrigger: { trigger: ticker.parentElement, start: "top bottom", end: "bottom top", scrub: 0.5 },
       })
 
-      // Budget prices count up when they arrive.
-      q("[data-services-price]").forEach((element) => {
-        const target = Number(element.dataset.servicesPrice)
-        const counter = { value: 0 }
-        gsap.to(counter, {
-          value: target, duration: 1.6, ease: "power2.out",
-          onUpdate: () => { element.textContent = Math.round(counter.value).toLocaleString("en-US") },
-          scrollTrigger: { trigger: element, start: "top 90%", once: true },
+      // Process steps reveal one after another: the title rises from its mask,
+      // the text comes in word by word, then the label pops in.
+      q("[data-services-step]").forEach((step, index) => {
+        const reveal = gsap.timeline({
+          delay: index * 0.18,
+          scrollTrigger: { trigger: "[data-services-process]", start: "top 65%", once: true },
         })
+        reveal.fromTo(step.querySelector("[data-step-title]"), { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: "power3.out" })
+        reveal.fromTo(step.querySelectorAll("[data-step-word]"), { autoAlpha: 0, y: 12, filter: "blur(0.25rem)" },
+          { autoAlpha: 1, y: 0, filter: "blur(0rem)", duration: 0.5, stagger: 0.03, ease: "power2.out" }, 0.25)
+        reveal.fromTo(step.querySelector("[data-step-label]"), { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, "-=0.2")
       })
-
-      // Process line fills; each step lights up as the fill passes it.
-      const steps = q("[data-services-step]")
-      gsap.fromTo("[data-services-process-progress]", { scaleX: 0 }, {
-        scaleX: 1, ease: "none",
-        scrollTrigger: {
-          trigger: "[data-services-process]", start: "top 70%", end: "bottom 75%", scrub: 0.6,
-          onUpdate: (self) => steps.forEach((step, i) => { step.dataset.active = String(self.progress >= i / steps.length) }),
-        },
-      })
-      gsap.fromTo(steps, { y: 50, autoAlpha: 0 }, {
-        y: 0, autoAlpha: 1, duration: 1, ease: "power3.out", stagger: 0.12,
-        scrollTrigger: { trigger: "[data-services-process]", start: "top 70%", once: true },
-      })
+      return () => { cancelled = true; stopIntroWait() }
     }, root)
+
+    // Mouse only: the closing band's light tracks the pointer and the main
+    // button leans toward it.
+    media.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      const cleanups: (() => void)[] = []
+      const listen = (el: Element, type: string, fn: (e: PointerEvent) => void) => {
+        el.addEventListener(type, fn as EventListener)
+        cleanups.push(() => el.removeEventListener(type, fn as EventListener))
+      }
+      const closing = root.querySelector<HTMLElement>("[data-services-closing]")
+      if (closing) listen(closing, "pointermove", (e) => {
+        const box = closing.getBoundingClientRect()
+        closing.style.setProperty("--mx", `${e.clientX - box.left}px`)
+        closing.style.setProperty("--my", `${e.clientY - box.top}px`)
+      })
+      q("[data-services-magnetic]").forEach((wrap) => {
+        const mx = gsap.quickTo(wrap, "x", { duration: 0.5, ease: "power3.out" })
+        const my = gsap.quickTo(wrap, "y", { duration: 0.5, ease: "power3.out" })
+        listen(wrap, "pointermove", (e) => {
+          const box = wrap.getBoundingClientRect()
+          mx((e.clientX - (box.left + box.width / 2)) * 0.35)
+          my((e.clientY - (box.top + box.height / 2)) * 0.35)
+        })
+        listen(wrap, "pointerleave", () => { mx(0); my(0) })
+      })
+      return () => cleanups.forEach((fn) => fn())
+    })
 
     // Every screen size: the services track pins and scrolls sideways (phones
     // included); the builds frame swaps images on wide screens.

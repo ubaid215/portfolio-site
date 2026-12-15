@@ -1,5 +1,5 @@
 import { Fragment } from "react"
-import type { CSSProperties } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
@@ -93,8 +93,13 @@ function RollingText({ text }: { text: string }) {
   return <span className={styles.roll}><span>{text}</span><span aria-hidden="true">{text}</span></span>
 }
 
-function HeadingLine({ children }: { children: string }) {
+function HeadingLine({ children }: { children: ReactNode }) {
   return <span className={styles.headingLine}><span data-about-line>{children}</span></span>
+}
+
+/** A key phrase in a heading, set in the brand jade. */
+function Accent({ children }: { children: ReactNode }) {
+  return <em className={styles.inkWord}>{children}</em>
 }
 
 export default function AboutPage() {
@@ -104,14 +109,14 @@ export default function AboutPage() {
       <section className={`${styles.container} ${styles.hero}`} aria-labelledby="about-heading" data-about-hero>
         <div className={styles.heroLayout}>
           <div className={styles.heroCopy}>
-            <p className={styles.identity}>Muhammad Ubaidullah<span>Web designer &amp; developer</span></p>
+            <p className={styles.identity} data-about-hero-fade>Muhammad Ubaidullah<span>Web designer &amp; developer</span></p>
             <h1 id="about-heading" className={styles.heroHeading} aria-label="Good work deserves to be found.">
               <span className={styles.heroLine}><span>Good work</span></span>
               <span className={styles.heroLine}><span>deserves to</span></span>
               <span className={styles.heroLine}><span>be <em className={styles.heroAccent}>found</em>.</span></span>
             </h1>
-            <p className={styles.heroLead}>I design and build websites, search visibility and the software behind them, so the right people find your business, trust what they see and get in touch.</p>
-            <div className={styles.heroActions}>
+            <p className={styles.heroLead} data-about-split="hero">I design and build websites, search visibility and the software behind them, so the right people find your business, trust what they see and get in touch.</p>
+            <div className={styles.heroActions} data-about-hero-fade>
               <Link href="/book" className={styles.primaryAction}><RollingText text="Book a free call" /><ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link href="/work" className={styles.textLink}><RollingText text="See my work" /></Link>
             </div>
@@ -170,7 +175,7 @@ export default function AboutPage() {
 
       <section className={`${styles.container} ${styles.chapters}`} aria-labelledby="about-story">
         <div className={styles.chaptersIntro}>
-          <h2 id="about-story" className={styles.sectionHeading} aria-label="Why I work the way I do."><HeadingLine>Why I work</HeadingLine><HeadingLine>the way I do.</HeadingLine></h2>
+          <h2 id="about-story" className={styles.sectionHeading} aria-label="Why I work the way I do."><HeadingLine>Why I work</HeadingLine><HeadingLine>the way <Accent>I do.</Accent></HeadingLine></h2>
         </div>
         <ol className={styles.chapterStack}>
           {CHAPTERS.map(({ title, body, tone, object, accent }, index) => (
@@ -191,9 +196,9 @@ export default function AboutPage() {
         <div className={styles.container}>
           <div className={styles.filmHeader}>
             <div>
-              <h2 id="about-film" className={styles.filmHeading} aria-label="Looking good isn't enough."><HeadingLine>Looking good</HeadingLine><HeadingLine>isn&apos;t enough.</HeadingLine></h2>
+              <h2 id="about-film" className={styles.filmHeading} aria-label="Looking good isn't enough."><HeadingLine>Looking good</HeadingLine><HeadingLine><Accent>isn&apos;t enough.</Accent></HeadingLine></h2>
             </div>
-            <p className={styles.filmCopy} data-about-reveal>A 30-second case film I wrote, designed and animated for the Palan IT Consultants website. It turns a site launch into a short story: the problem, the plan and the result.</p>
+            <p className={styles.filmCopy} data-about-split>A 30-second case film I wrote, designed and animated for the Palan IT Consultants website. It turns a site launch into a short story: the problem, the plan and the result.</p>
           </div>
           <div className={styles.filmStage} data-about-film>
             <CaseFilm src="/videos/palan-case-film.mp4" poster="/videos/palan-case-film-poster.webp" label="Case film for the Palan IT Consultants website: the problem, the plan and the finished pages" />
@@ -206,8 +211,8 @@ export default function AboutPage() {
 
       <section className={`${styles.container} ${styles.experience}`} aria-labelledby="about-experience">
         <div className={styles.sectionHeader}>
-          <h2 id="about-experience" className={styles.sectionHeading} aria-label="Stories you can explore."><HeadingLine>Stories you</HeadingLine><HeadingLine>can explore.</HeadingLine></h2>
-          <p>Real interfaces and real business workflows.<br />Each case study shows the problem, the decisions and the build.</p>
+          <h2 id="about-experience" className={styles.sectionHeading} aria-label="Stories you can explore."><HeadingLine>Stories you</HeadingLine><HeadingLine>can <Accent>explore.</Accent></HeadingLine></h2>
+          <p data-about-split>Real interfaces and real business workflows.<br />Each case study shows the problem, the decisions and the build.</p>
         </div>
         <div className={styles.proofList}>
           {EXPERIENCE.map(({ slug, context, lesson, detail }) => {
@@ -230,7 +235,7 @@ export default function AboutPage() {
 
       <section className={styles.capabilitiesBand} aria-labelledby="about-capabilities">
         <div className={styles.container}>
-          <div className={styles.capabilityHeader}><h2 id="about-capabilities" className={styles.sectionHeading} aria-label="Where I can help."><HeadingLine>Where I can help.</HeadingLine></h2><Pill href="/services">Explore my services</Pill></div>
+          <div className={styles.capabilityHeader}><h2 id="about-capabilities" className={styles.sectionHeading} aria-label="Where I can help."><HeadingLine>Where I can <Accent>help.</Accent></HeadingLine></h2><Pill href="/services">Explore my services</Pill></div>
           <div className={styles.capabilityList} data-about-stagger>
             {CAPABILITIES.map(({ title, detail, tools }, index) => <article className={styles.capability} key={title}><span className={styles.capabilityIndex}>0{index + 1}</span><h3>{title}</h3><p>{detail}</p><p className={styles.tools}>{tools}</p></article>)}
           </div>
@@ -239,8 +244,8 @@ export default function AboutPage() {
 
       <section className={`${styles.container} ${styles.process}`} aria-labelledby="about-process">
         <div className={styles.processIntro}>
-          <h2 id="about-process" className={styles.sectionHeading} aria-label="A clear path from first call to launch."><HeadingLine>A clear path</HeadingLine><HeadingLine>from first call</HeadingLine><HeadingLine>to launch.</HeadingLine></h2>
-          <p>You talk directly to the person designing and building your project, and you always know where things stand.</p>
+          <h2 id="about-process" className={styles.sectionHeading} aria-label="A clear path from first call to launch."><HeadingLine>A clear path</HeadingLine><HeadingLine>from first call</HeadingLine><HeadingLine>to <Accent>launch.</Accent></HeadingLine></h2>
+          <p data-about-split>You talk directly to the person designing and building your project, and you always know where things stand.</p>
           <div className={styles.pillAction}><Pill href="/contact">Discuss your project</Pill></div>
         </div>
         <div className={styles.processSteps} data-about-process>
@@ -255,8 +260,8 @@ export default function AboutPage() {
 
       <section className={styles.closing} aria-labelledby="about-invitation">
         <div className={`${styles.container} ${styles.closingInner}`}>
-          <h2 id="about-invitation" className={styles.closingHeading} aria-label="Got a product that deserves a better story?"><HeadingLine>Got a product that</HeadingLine><HeadingLine>deserves a better story?</HeadingLine></h2>
-          <p className={styles.closingCopy} data-about-reveal>Book a free 20-minute call. You&apos;ll leave with a clear next step, whether or not we work together.</p>
+          <h2 id="about-invitation" className={styles.closingHeading} aria-label="Got a product that deserves a better story?"><HeadingLine>Got a product that</HeadingLine><HeadingLine>deserves a <Accent>better story?</Accent></HeadingLine></h2>
+          <p className={styles.closingCopy} data-about-split>Book a free 20-minute call. You&apos;ll leave with a clear next step, whether or not we work together.</p>
           <div className={styles.closingActions} data-about-reveal>
             <Link href="/book" className={styles.lightAction}><RollingText text="Book a free call" /><ArrowUpRight size={18} aria-hidden="true" /></Link>
             <Link href="/contact" className={styles.filmLink}><RollingText text="Or send a message" /></Link>
