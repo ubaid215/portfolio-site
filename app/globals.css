@@ -319,7 +319,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes body a scroll container on phone
+     browsers, which stops every position: sticky element inside it (the
+     homepage work row, the About card stack). Older Safari falls back to
+     the html rule above. */
+  overflow-x: clip;
 }
 
 /* Images */
