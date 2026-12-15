@@ -42,7 +42,7 @@ export interface PageSeo {
  * service + outcome language a buyer actually types when they are ready to hire,
  * and the vertical language the work can honestly support.
  */
-export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact" | "restaurants" | "clinics" | "homeServices" | "guides" | "book" | "privacy", PageSeo> = {
+export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact" | "restaurants" | "clinics" | "homeServices" | "book" | "privacy", PageSeo> = {
   clinics: {
     title: "Clinic Website Design, Branding & Local SEO | Dental, Aesthetic, Physio",
     description:
@@ -83,18 +83,6 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
       "restaurant management system",
       "restaurant ordering system",
       "restaurant software developer",
-    ],
-  },
-  guides: {
-    title: "Guides — Restaurant Systems, Dashboards & Web Projects",
-    description:
-      "Practical guides for business owners deciding on a restaurant system, a custom dashboard or a new website: what to choose, what it costs, what to ask.",
-    path: "/guides",
-    keywords: [
-      "custom software guide",
-      "restaurant POS guide",
-      "custom dashboard cost",
-      "web app development cost",
     ],
   },
   book: {
@@ -743,7 +731,7 @@ export const LLM_SERVICES = SEO_SERVICES.map(({ name, description, url }) => ({
 
 
 /* ------------------------------------------------------------------ */
-/* Acquisition pages: service landing pages, restaurants, guides       */
+/* Acquisition pages: service landing pages and restaurants            */
 /* ------------------------------------------------------------------ */
 
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
@@ -870,41 +858,6 @@ export function restaurantPageSchema(
         { name: "Restaurants", path: "/restaurants" },
       ]),
       faqSchema("/restaurants", faqs),
-    ],
-  }
-}
-
-export function guideSchema(guide: {
-  slug: string
-  title: string
-  description: string
-  keywords: string[]
-  published: string
-  updated: string
-}) {
-  const path = `/guides/${guide.slug}`
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": `${SITE_URL}${path}#article`,
-        headline: guide.title,
-        description: guide.description,
-        url: absoluteUrl(path),
-        datePublished: guide.published,
-        dateModified: guide.updated,
-        author: { "@id": PERSON_ID },
-        publisher: { "@id": PERSON_ID },
-        isPartOf: { "@id": WEBSITE_ID },
-        keywords: guide.keywords.join(", "),
-        inLanguage: "en",
-      },
-      breadcrumbSchema([
-        { name: "Home", path: "/" },
-        { name: "Guides", path: "/guides" },
-        { name: guide.title, path },
-      ]),
     ],
   }
 }

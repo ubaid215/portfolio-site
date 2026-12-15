@@ -1,5 +1,5 @@
-/* A jade band that opens into a full cover; the destination name sits in
-   the middle in white display type. --clip is animated from script. */
+/* Two full-screen layers, dark under jade. Their clip-paths are animated from
+   script: each rises from the bottom to cover, then lifts off the top. */
 
 .root {
   position: fixed;
@@ -8,25 +8,15 @@
   height: 100dvh;
   visibility: hidden;
   pointer-events: none;
-  background: var(--accent-feature);
-  clip-path: var(--clip, polygon(0% 45%, 0% 45%, 0% 55%, 0% 55%));
+}
+
+.dark,
+.jade {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0% 0% 0%);
   will-change: clip-path;
 }
 
-.title {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  margin: 0;
-  padding: 0.3em 0;
-  color: #FFFFFF;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 3.6vw, 2.5rem);
-  padding-inline: 1.5rem;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  text-align: center;
-  transform: translateY(-50%);
-}
+.dark { background: var(--stone-900); }
+.jade { background: var(--accent-feature); }

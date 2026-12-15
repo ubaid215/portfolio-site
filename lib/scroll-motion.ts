@@ -13,10 +13,19 @@ export { gsap, ScrollTrigger, SplitText }
 
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)"
 
-/** Runs `start` once the site intro has handed over (or straight away when it was skipped). */
+/** True once the first-load intro has finished and no page wipe covers the screen. */
+export function entranceReady(): boolean {
+  const { siteIntro, pageEnter } = document.documentElement.dataset
+  return siteIntro !== "playing" && !pageEnter
+}
+
+/**
+ * Runs `start` once the site intro has handed over and the page-change wipe
+ * (PageTransition) has lifted, or straight away when neither is showing.
+ */
 export function whenIntroDone(start: () => void): () => void {
   const root = document.documentElement
-  if (root.dataset.siteIntro !== "playing") {
+  if (entranceReady()) {
     start()
     return () => {}
   }
@@ -28,8 +37,8 @@ export function whenIntroDone(start: () => void): () => void {
     window.clearTimeout(fallback)
     start()
   }
-  const observer = new MutationObserver(() => { if (root.dataset.siteIntro !== "playing") fire() })
-  observer.observe(root, { attributes: true, attributeFilter: ["data-site-intro"] })
+  const observer = new MutationObserver(() => { if (entranceReady()) fire() })
+  observer.observe(root, { attributes: true, attributeFilter: ["data-site-intro", "data-page-enter"] })
   const fallback = window.setTimeout(fire, 3600)
   return () => { observer.disconnect(); window.clearTimeout(fallback) }
 }

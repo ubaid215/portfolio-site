@@ -1,4 +1,3 @@
-import { GUIDES } from "@/lib/guides"
 import { PROJECTS } from "@/lib/projects"
 import { LLM_SERVICES, PAGE_SEO, SITE_URL } from "@/lib/seo"
 import { CONTACT_EMAIL } from "@/lib/site"
@@ -33,10 +32,6 @@ export function GET() {
     ...PROJECTS.map(
       (project) => `- ${project.title} (${SITE_URL}/work/${project.slug}): ${project.shortDesc}`,
     ),
-    "",
-    "## Guides",
-    "",
-    ...GUIDES.map((guide) => `- ${guide.title} (${SITE_URL}/guides/${guide.slug}): ${guide.description}`),
     "",
     "## Page summaries",
     "",

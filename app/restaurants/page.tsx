@@ -142,7 +142,6 @@ export default function RestaurantsPage() {
             </p>
             <div className={styles.actions}>
               <Link href="/work/restaurant-pos" className={styles.secondary}>Read the case study</Link>
-              <Link href="/guides/custom-restaurant-pos-vs-subscription" className={styles.secondary}>Custom vs subscription POS</Link>
             </div>
           </div>
         </div>
