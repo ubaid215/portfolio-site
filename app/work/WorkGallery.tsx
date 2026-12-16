@@ -1,243 +1,210 @@
 "use client"
 
-import { useEffect, useRef, useState, useCallback, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { ArrowUpRight } from "lucide-react"
-import { PROJECTS, type Project, type ProjectCategory } from "@/lib/projects"
-import { gsap, ScrollTrigger } from "@/lib/scroll-motion"
+import { ArrowDown, ArrowUpRight } from "lucide-react"
+import { PROJECTS } from "@/lib/projects"
+import { gsap, ScrollTrigger, MOTION_OK, whenIntroDone } from "@/lib/scroll-motion"
 import styles from "./page.module.css"
 
-const EASE = [0.16, 1, 0.3, 1] as const
-const FILTERS: ("All" | ProjectCategory)[] = ["All", "Full Stack", "Frontend", "SaaS", "Client Work"]
-const POINTER_MOTION = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+const FINE_POINTER = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+const SECTORS = Array.from(new Set(PROJECTS.map((project) => project.sector)))
 
-function attachPointerDepth(target: HTMLElement, surface: HTMLElement, travel: number, tilt: number) {
-  const options = { duration: 0.7, ease: "power3.out" }
-  const xTo = gsap.quickTo(surface, "x", options)
-  const yTo = gsap.quickTo(surface, "y", options)
-  const rotateXTo = gsap.quickTo(surface, "rotationX", options)
-  const rotateYTo = gsap.quickTo(surface, "rotationY", options)
-  gsap.set(surface, { transformPerspective: 1100 })
-  let bounds: DOMRect | null = null
-  let scrollPosition = 0
-  let viewportWidth = 0
-
-  const move = (event: PointerEvent) => {
-    if (event.pointerType !== "mouse") return
-    if (!bounds || scrollPosition !== window.scrollY || viewportWidth !== window.innerWidth) {
-      bounds = target.getBoundingClientRect()
-      scrollPosition = window.scrollY
-      viewportWidth = window.innerWidth
-    }
-    const x = gsap.utils.clamp(-0.5, 0.5, (event.clientX - bounds.left) / bounds.width - 0.5)
-    const y = gsap.utils.clamp(-0.5, 0.5, (event.clientY - bounds.top) / bounds.height - 0.5)
-    xTo(x * travel)
-    yTo(y * travel)
-    rotateXTo(-y * tilt)
-    rotateYTo(x * tilt)
-  }
-  const reset = () => { bounds = null; xTo(0); yTo(0); rotateXTo(0); rotateYTo(0) }
-  target.addEventListener("pointermove", move, { passive: true })
-  target.addEventListener("pointerleave", reset)
-  target.addEventListener("pointercancel", reset)
-  target.addEventListener("focusin", reset)
-  return () => {
-    target.removeEventListener("pointermove", move)
-    target.removeEventListener("pointerleave", reset)
-    target.removeEventListener("pointercancel", reset)
-    target.removeEventListener("focusin", reset)
-    ;[xTo, yTo, rotateXTo, rotateYTo].forEach((to) => to.tween.kill())
-  }
-}
-
-function WorkPreview() {
-  const stageRef = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(true)
-  const [hidden, setHidden] = useState(false)
-
-  useEffect(() => {
-    const stage = stageRef.current
-    if (!stage) return
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
-    const visibilityChange = () => setHidden(document.hidden)
-    observer.observe(stage)
-    visibilityChange()
-    document.addEventListener("visibilitychange", visibilityChange)
-    const media = gsap.matchMedia()
-    media.add(POINTER_MOTION, () => {
-      const composition = stage.parentElement
-      if (!composition) return
-      const cleanups = Array.from(stage.querySelectorAll<HTMLElement>("[data-preview-depth]")).map((surface, index) =>
-        attachPointerDepth(composition, surface, index === 0 ? 18 : -28, index === 0 ? 3 : -4)
-      )
-      return () => cleanups.forEach((cleanup) => cleanup())
-    }, stage)
-    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", visibilityChange); media.revert() }
-  }, [])
-
-  return (
-      <div ref={stageRef} className={styles.previewStage} data-motion={hidden || !visible ? "paused" : "running"} aria-hidden="true">
-        {[PROJECTS[0], PROJECTS[2]].map((project) => (
-          <div className={styles.previewFrame} key={project.slug}>
-            <div className={styles.previewFloat}>
-              <div className={styles.previewDepth} data-preview-depth>
-                <div className={styles.previewScreen}>
-                  <Image src={project.coverImage} alt="" fill sizes="(max-width: 760px) 75vw, 42vw" loading="eager" />
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-  )
-}
-
-function ProjectStory({ project, featured }: { project: Project; featured: boolean }) {
-  const linkRef = useRef<HTMLAnchorElement>(null)
-  const [imageError, setImageError] = useState(false)
-
-  useEffect(() => {
-    const link = linkRef.current
-    if (!link) return
-    const media = gsap.matchMedia()
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo("[data-work-mask]", { clipPath: "inset(7% 4% 7% 4% round 0.85rem)" }, {
-        clipPath: "inset(0% 0% 0% 0% round 0.85rem)", ease: "none",
-        scrollTrigger: { trigger: link, start: "top 93%", end: "top 38%", scrub: 0.8 },
-      })
-      gsap.fromTo("[data-work-copy]", { y: 30 }, {
-        y: 0, ease: "none",
-        scrollTrigger: { trigger: link, start: "top 88%", end: "top 48%", scrub: 0.7 },
-      })
-    }, link)
-    media.add("(min-width: 761px) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo("[data-screen-depth]", { yPercent: 9, scale: 1.04 }, {
-        yPercent: -9, scale: 1, ease: "none",
-        scrollTrigger: { trigger: link, start: "top bottom", end: "bottom top", scrub: 1 },
-      })
-    }, link)
-    media.add(POINTER_MOTION, () => {
-      const target = link.querySelector<HTMLElement>("[data-work-surface]")
-      const surface = link.querySelector<HTMLElement>("[data-work-tilt]")
-      if (target && surface) return attachPointerDepth(target, surface, 8, 10)
-    }, link)
-    let disposed = false
-    void document.fonts.ready.then(() => { if (!disposed) ScrollTrigger.refresh() })
-    return () => { disposed = true; media.revert() }
-  }, [featured])
-
-  return (
-    <Link href={`/work/${project.slug}`} ref={linkRef} className={styles.projectLink} aria-label={`View ${project.title} case study`}>
-      <div className={styles.media} data-work-surface style={{ "--project-surface": project.mockupColor } as CSSProperties}>
-        <div className={styles.mediaMask} data-work-mask>
-          <div className={styles.screenDepth} data-screen-depth>
-            <div className={styles.screenTilt} data-work-tilt>
-              <div className={styles.screen}>
-                {imageError ? <div className={styles.fallback}>{project.title}</div> : <Image src={project.coverImage} alt={`${project.title} interface`} fill sizes={featured ? "(max-width: 760px) 90vw, 58vw" : "(max-width: 760px) 90vw, 50vw"} loading={featured ? "eager" : "lazy"} onError={() => setImageError(true)} />}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className={styles.mediaNote} aria-hidden="true"><span>{project.categories.includes("SaaS") ? "Connected product" : project.categories.includes("Frontend") ? "Digital presence" : "Business application"}</span><span>{project.year}</span></div>
-      </div>
-      <div className={styles.copy} data-work-copy>
-        <div className={styles.details}><span>{project.index} / Case study</span><span>{project.categories.includes("Frontend") ? "Design & development" : "Full stack development"}</span></div>
-        <h2 className={styles.title}>{project.title}</h2>
-        <p className={styles.description}>{project.shortDesc}</p>
-        <p className={styles.stack}>{project.stack.slice(0, 3).join(" / ")}</p>
-        <div className={styles.caseAction} aria-hidden="true">
-          <span className={styles.actionText}><span>Explore the case study</span><span>See how it came together</span></span>
-          <span className={styles.caseArrow}><ArrowUpRight size={21} strokeWidth={1.5} /></span>
-        </div>
-      </div>
-    </Link>
-  )
+function imageFor(project: (typeof PROJECTS)[number]) {
+  return project.mockupImage ?? project.coverImage
 }
 
 export default function WorkGallery() {
-  const [activeFilter, setActiveFilter] = useState<"All" | ProjectCategory>("All")
   const rootRef = useRef<HTMLDivElement>(null)
-  const refreshFrame = useRef(0)
-  const reducedMotion = useReducedMotion()
-  const filtered = activeFilter === "All" ? PROJECTS : PROJECTS.filter((project) => project.categories.includes(activeFilter))
+  const indexRef = useRef<HTMLElement>(null)
+  const previewRef = useRef<HTMLDivElement>(null)
+  const [hovered, setHovered] = useState<number | null>(null)
 
-  const scheduleRefresh = useCallback(() => {
-    cancelAnimationFrame(refreshFrame.current)
-    refreshFrame.current = requestAnimationFrame(() => ScrollTrigger.refresh())
-  }, [])
-
-  useEffect(() => {
-    scheduleRefresh()
-    return () => cancelAnimationFrame(refreshFrame.current)
-  }, [activeFilter, scheduleRefresh])
-
+  // Scroll and entrance motion. Everything is visible without it.
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
     const media = gsap.matchMedia()
-    media.add("(min-width: 761px) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.to("[data-work-hero-title]", { y: -60, ease: "none", scrollTrigger: { trigger: "[data-work-hero]", start: "top top", end: "bottom top", scrub: 0.9 } })
+    let stopIntro = () => {}
+
+    media.add(MOTION_OK, () => {
+      gsap.set("[data-work-line] > span", { yPercent: 110 })
+      gsap.set("[data-work-fade]", { y: 24, autoAlpha: 0 })
+      stopIntro = whenIntroDone(() => {
+        gsap.to("[data-work-line] > span", { yPercent: 0, duration: 1.3, ease: "expo.out", stagger: 0.09 })
+        gsap.to("[data-work-fade]", { y: 0, autoAlpha: 1, duration: 1, ease: "power3.out", stagger: 0.08, delay: 0.35 })
+      })
+
+      gsap.utils.toArray<HTMLElement>("[data-index-row]").forEach((row, i) => {
+        gsap.fromTo(row, { y: 40, autoAlpha: 0 }, {
+          y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", delay: i * 0.05,
+          scrollTrigger: { trigger: row, start: "top 92%", once: true },
+        })
+      })
+
+      gsap.utils.toArray<HTMLElement>("[data-case]").forEach((item) => {
+        const mask = item.querySelector("[data-case-mask]")
+        const image = item.querySelector("[data-case-image]")
+        if (mask) {
+          gsap.fromTo(mask, { clipPath: "inset(14% 10% 14% 10% round 1.5rem)" }, {
+            clipPath: "inset(0% 0% 0% 0% round 1.5rem)", ease: "none",
+            scrollTrigger: { trigger: item, start: "top 90%", end: "top 30%", scrub: 0.8 },
+          })
+        }
+        if (image) {
+          gsap.fromTo(image, { scale: 1.18, yPercent: 6 }, {
+            scale: 1, yPercent: -4, ease: "none",
+            scrollTrigger: { trigger: item, start: "top bottom", end: "bottom top", scrub: 1 },
+          })
+        }
+        gsap.fromTo(item.querySelectorAll("[data-case-copy] > *"), { y: 36, autoAlpha: 0 }, {
+          y: 0, autoAlpha: 1, duration: 1, ease: "power3.out", stagger: 0.08,
+          scrollTrigger: { trigger: item, start: "top 72%", once: true },
+        })
+      })
+
+      gsap.fromTo("[data-work-closing]", { scale: 0.92, borderRadius: "3rem" }, {
+        scale: 1, borderRadius: "1.5rem", ease: "none",
+        scrollTrigger: { trigger: "[data-work-closing]", start: "top bottom", end: "top 40%", scrub: 0.8 },
+      })
     }, root)
+
+    let disposed = false
+    void document.fonts.ready.then(() => { if (!disposed) ScrollTrigger.refresh() })
+    return () => { disposed = true; stopIntro(); media.revert() }
+  }, [])
+
+  // The index preview follows the pointer on desktop.
+  useEffect(() => {
+    const section = indexRef.current
+    const preview = previewRef.current
+    if (!section || !preview) return
+    const media = gsap.matchMedia()
+    media.add(FINE_POINTER, () => {
+      const xTo = gsap.quickTo(preview, "x", { duration: 0.6, ease: "power3.out" })
+      const yTo = gsap.quickTo(preview, "y", { duration: 0.6, ease: "power3.out" })
+      const move = (event: PointerEvent) => {
+        const bounds = section.getBoundingClientRect()
+        xTo(event.clientX - bounds.left)
+        yTo(event.clientY - bounds.top)
+      }
+      section.addEventListener("pointermove", move, { passive: true })
+      return () => section.removeEventListener("pointermove", move)
+    })
     return () => media.revert()
   }, [])
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <section className={`${styles.hero} ${styles.container}`} aria-labelledby="work-heading" data-work-hero>
-        <div className={styles.heroComposition}>
-          <div>
-            <h1 id="work-heading" className={styles.heading} data-work-hero-title aria-label="Selected Work">
-              <span className={`${styles.titleLine} ${styles.selected}`}><span>Selected</span></span>
-              <span className={`${styles.titleLine} ${styles.work}`}><span>Work.</span></span>
-            </h1>
-            <p className={styles.intro}>Built for the people using it.<br />Websites, products, and everyday business systems. Explore the thinking behind the interface.</p>
-          </div>
-          <WorkPreview />
+      <section className={`${styles.hero} ${styles.container}`} aria-labelledby="work-heading">
+        <p className={styles.chip} data-work-fade><span className={styles.dot} aria-hidden="true" />Selected work · 2025 to 2026</p>
+        <h1 id="work-heading" className={styles.heading}>
+          <span className={styles.line} data-work-line><span>Real problems,</span></span>
+          <span className={styles.line} data-work-line><span><em>solved</em> for real</span></span>
+          <span className={styles.line} data-work-line><span>businesses.</span></span>
+        </h1>
+        <div className={styles.heroFoot}>
+          <p className={styles.intro} data-work-fade>
+            Every project here started with something getting in the way: lost orders, paper registers,
+            donors in spreadsheets, enquiries that never arrived. Here is what was wrong, and what changed.
+          </p>
+          <ul className={styles.sectors} aria-label="Sectors" data-work-fade>
+            {SECTORS.map((sector) => <li key={sector}>{sector}</li>)}
+          </ul>
         </div>
-        <div className={styles.heroRail}>
-          <div className={styles.collection}><span>{PROJECTS.length.toString().padStart(2, "0")} selected case studies</span><span>2025 — 2026</span></div>
-          <Link href="#projects" className={styles.explore}>Explore the projects</Link>
+        <a href="#work-index" className={styles.scrollCue} data-work-fade>
+          <ArrowDown size={18} aria-hidden="true" /><span>{PROJECTS.length} case studies</span>
+        </a>
+      </section>
+
+      <section id="work-index" ref={indexRef} className={styles.index} aria-labelledby="work-index-heading" onPointerLeave={() => setHovered(null)}>
+        <div className={styles.container}>
+          <div className={styles.indexHead}>
+            <h2 id="work-index-heading">Index</h2>
+            <p>The problem, in one line. Open any project for the full story.</p>
+          </div>
+          <ol className={styles.indexList} data-hovering={hovered !== null ? "true" : undefined}>
+            {PROJECTS.map((project, i) => (
+              <li key={project.slug} data-index-row data-active={hovered === i ? "true" : undefined}>
+                <Link
+                  href={`/work/${project.slug}`}
+                  className={styles.indexLink}
+                  onPointerEnter={() => setHovered(i)}
+                  onFocus={() => setHovered(i)}
+                  onBlur={() => setHovered(null)}
+                >
+                  <span className={styles.indexNumber}>{project.index}</span>
+                  <span className={styles.indexText}>
+                    <strong>{project.title}</strong>
+                    <span>{project.challenge}</span>
+                  </span>
+                  <span className={styles.indexSector}>{project.sector}</span>
+                  <ArrowUpRight className={styles.indexArrow} size={26} strokeWidth={1.5} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div ref={previewRef} className={styles.preview} data-visible={hovered !== null ? "true" : undefined} aria-hidden="true">
+          {PROJECTS.map((project, i) => (
+            <div key={project.slug} className={styles.previewImage} data-active={hovered === i ? "true" : undefined}>
+              <Image src={imageFor(project)} alt="" fill sizes="24rem" />
+            </div>
+          ))}
         </div>
       </section>
 
-      <section id="projects" className={`${styles.gallery} ${styles.container}`} aria-label="Project collection">
-        <div className={styles.toolbar}>
-          <div className={styles.filters} role="group" aria-label="Filter projects">
-            {FILTERS.map((filter) => {
-              const active = activeFilter === filter
-              const count = filter === "All" ? PROJECTS.length : PROJECTS.filter((project) => project.categories.includes(filter)).length
-              return (
-                <button key={filter} type="button" className={styles.filter} aria-pressed={active} aria-controls="work-projects" onClick={() => setActiveFilter(filter)}>
-                  {active && <motion.span className={styles.activeFilter} data-framer-motion layoutId="work-active-filter" transition={{ duration: reducedMotion ? 0 : 0.6, ease: EASE }} />}
-                  <span>{filter}</span><span className={styles.filterCount}>{count.toString().padStart(2, "0")}</span>
-                </button>
-              )
-            })}
+      <section className={`${styles.cases} ${styles.container}`} aria-label="Case studies">
+        {PROJECTS.map((project) => (
+          <article key={project.slug} id={project.slug} className={styles.case} data-case>
+            <Link href={`/work/${project.slug}`} className={styles.caseMedia} aria-label={`Read the ${project.title} case study`} style={{ "--case-surface": project.mockupColor } as CSSProperties}>
+              <div className={styles.caseMask} data-case-mask>
+                <div className={styles.caseImage} data-case-image>
+                  <Image src={imageFor(project)} alt={`${project.title} on screen`} fill sizes="(max-width: 900px) 92vw, 55vw" />
+                </div>
+              </div>
+            </Link>
+            <div className={styles.caseCopy} data-case-copy>
+              <p className={styles.caseMeta}><span>{project.index}</span><span>{project.sector}</span><span>{project.year}</span></p>
+              <h2 className={styles.caseTitle}>{project.title}</h2>
+              <div className={styles.caseBlock}>
+                <h3>The problem</h3>
+                <p className={styles.challenge}>{project.challenge}</p>
+              </div>
+              <div className={styles.caseBlock}>
+                <h3>What changed</h3>
+                <p>{project.solution}</p>
+              </div>
+              {project.results && project.results.length > 0 && (
+                <dl className={styles.results}>
+                  {project.results.map((result) => (
+                    <div key={result.label}><dt>{result.label}</dt><dd>{result.value}</dd></div>
+                  ))}
+                </dl>
+              )}
+              <Link href={`/work/${project.slug}`} className={styles.caseLink}>
+                <span>Read the case study</span><ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className={styles.container} aria-labelledby="work-closing-heading">
+        <div className={styles.closing} data-work-closing>
+          <p className={styles.closingEyebrow}>Your turn</p>
+          <h2 id="work-closing-heading">Something getting in the way of your business?</h2>
+          <p>Tell me what is slowing you down. I will tell you honestly whether a website, a system or an automation is the right fix.</p>
+          <div className={styles.closingActions}>
+            <Link href="/contact" className={styles.primaryAction} data-track="cta_click" data-track-label="work_closing_contact">
+              <span>Tell me the problem</span><ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+            <Link href="/book" className={styles.secondaryAction} data-track="book_call_click" data-track-label="work_closing_book">
+              Book a free 20-minute call
+            </Link>
           </div>
-          <p className={styles.results} role="status" aria-live="polite">{filtered.length} {filtered.length === 1 ? "project" : "projects"} in view</p>
         </div>
-        <div id="work-projects" className={styles.grid}>
-          <AnimatePresence mode="popLayout" initial={false}>
-            {filtered.map((project, index) => (
-              <motion.article
-                key={project.slug}
-                className={`${styles.project} ${index === 0 ? styles.featured : ""}`}
-                layout={!reducedMotion}
-                initial={{ opacity: 1, y: reducedMotion ? 0 : 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: reducedMotion ? 1 : 0, y: reducedMotion ? 0 : -15 }}
-                transition={{ duration: reducedMotion ? 0 : 0.55, ease: EASE }}
-                onLayoutAnimationComplete={scheduleRefresh}
-              >
-                <ProjectStory project={project} featured={index === 0} />
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </div>
-        {filtered.length === 0 && <p className={styles.empty}>No projects in this category yet. Explore all projects to see the full collection.</p>}
-        <div className={styles.closing}><p>Your next project could start here.</p><Link href="/contact">Let&apos;s find the right approach</Link></div>
       </section>
     </div>
   )

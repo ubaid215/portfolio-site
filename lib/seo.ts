@@ -143,7 +143,7 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
   work: {
     title: "Selected Work — Websites, Dashboards & Business Systems",
     description:
-      "Five delivered projects: an ecommerce platform, a school management system, a restaurant POS, a donation dashboard and two tax firm websites.",
+      "Five real business problems solved: lost retail orders, paper school records, a split restaurant workflow, donor spreadsheets and tax firm sites that did not bring enquiries.",
     path: "/work",
     keywords: [
       "full stack developer portfolio",

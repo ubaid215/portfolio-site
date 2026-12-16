@@ -81,6 +81,28 @@ export function ServicesMotion({ children, className }: { children: ReactNode; c
         xPercent: -50, ease: "none",
         scrollTrigger: { trigger: ticker.parentElement, start: "top bottom", end: "bottom top", scrub: 0.5 },
       })
+      // ...and leans into fast scrolling, settling back when the scroll stops.
+      if (ticker) {
+        const skewTo = gsap.quickTo(ticker, "skewX", { duration: 0.5, ease: "power3.out" })
+        ScrollTrigger.create({
+          trigger: ticker.parentElement, start: "top bottom", end: "bottom top",
+          onUpdate: (self) => skewTo(gsap.utils.clamp(-12, 12, self.getVelocity() / -160)),
+          onLeave: () => skewTo(0), onLeaveBack: () => skewTo(0),
+        })
+      }
+
+      // Closing band opens as a growing circle; its photo drifts slower than the page.
+      const closingBand = root.querySelector("[data-services-closing]")
+      if (closingBand) {
+        gsap.fromTo(closingBand, { clipPath: "circle(14% at 50% 60%)" }, {
+          clipPath: "circle(80% at 50% 50%)", ease: "none",
+          scrollTrigger: { trigger: closingBand, start: "top 95%", end: "top 20%", scrub: 0.8 },
+        })
+        gsap.fromTo("[data-services-closing-image]", { yPercent: -8, scale: 1.15 }, {
+          yPercent: 8, scale: 1.05, ease: "none",
+          scrollTrigger: { trigger: closingBand, start: "top bottom", end: "bottom top", scrub: true },
+        })
+      }
 
       // Process steps reveal one after another: the title rises from its mask,
       // the text comes in word by word, then the label pops in.
@@ -121,6 +143,18 @@ export function ServicesMotion({ children, className }: { children: ReactNode; c
         })
         listen(wrap, "pointerleave", () => { mx(0); my(0) })
       })
+      // A "View" label follows the pointer over the build rows.
+      const cursor = root.querySelector<HTMLElement>("[data-services-cursor]")
+      if (cursor) {
+        const cx = gsap.quickTo(cursor, "x", { duration: 0.45, ease: "power3.out" })
+        const cy = gsap.quickTo(cursor, "y", { duration: 0.45, ease: "power3.out" })
+        listen(window as unknown as Element, "pointermove", (e) => {
+          cx(e.clientX); cy(e.clientY)
+          const over = (e.target as Element | null)?.closest("[data-cursor]")
+          if (over) cursor.setAttribute("data-visible", "")
+          else cursor.removeAttribute("data-visible")
+        })
+      }
       return () => cleanups.forEach((fn) => fn())
     })
 

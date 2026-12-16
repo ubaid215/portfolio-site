@@ -13,6 +13,10 @@ export interface Project {
   categories: ProjectCategory[]
   stack: string[]
   shortDesc: string
+  // Work page: the business problem in plain words, and what changed. No tech stack here.
+  sector: string
+  challenge: string
+  solution: string
   // Case Study
   problem: string
   problemPoints: string[]
@@ -32,6 +36,10 @@ export interface Project {
     src: string           // /public/images/projects/{slug}/screen-1.png …
     alt: string
     span?: boolean        // true = full-width (16/9), false = half-width (4/3)
+    // A finished device mockup of this screen (e.g. /images/projects/{slug}/mockup-1.webp).
+    // When set it is shown as is; otherwise the page draws a laptop or browser frame around src.
+    mockup?: string
+    mockupAspect?: string // CSS aspect-ratio for a mockup that is not 3:2, e.g. "2 / 3" for portrait
   }[]
 }
 
@@ -45,6 +53,9 @@ export const PROJECTS: Project[] = [
     role: "Solo Full Stack Developer",
     categories: ["Full Stack", "Client Work"],
     stack: ["React", "Node.js", "MongoDB", "Redux", "Express", "Cloudinary", "Stripe", "JWT"],
+    sector: "Retail",
+    challenge: "Orders and stock were scattered across spreadsheets and WhatsApp.",
+    solution: "One storefront and back office for products, orders, stock and sales reporting, simple enough for a non-technical team.",
     shortDesc:
       "A retail storefront, inventory workflow, order management, and a custom CMS brought into one system.",
     problem:
@@ -71,10 +82,10 @@ export const PROJECTS: Project[] = [
     coverImage: "/images/projects/ecommerce-platform/cover.png",
     mockupImage: "/images/mockups/ecommerce-platform.webp",
     screenshots: [
-      { src: "/images/projects/ecommerce-platform/screen-1.png", alt: "Dashboard overview", span: true },
-      { src: "/images/projects/ecommerce-platform/screen-2.png", alt: "Product CMS", span: false },
-      { src: "/images/projects/ecommerce-platform/screen-3.png", alt: "Retail storefront", span: false },
-      { src: "/images/projects/ecommerce-platform/screen-4.png", alt: "Product browsing", span: false },
+      { src: "/images/projects/ecommerce-platform/screen-1.png", alt: "Dashboard overview", span: true, mockup: "/images/projects/ecommerce-platform/mockup-1.webp" },
+      { src: "/images/projects/ecommerce-platform/screen-2.png", alt: "Product inventory", span: false, mockup: "/images/projects/ecommerce-platform/mockup-2.webp" },
+      { src: "/images/projects/ecommerce-platform/screen-3.png", alt: "Retail storefront", span: false, mockup: "/images/projects/ecommerce-platform/mockup-3.webp" },
+      { src: "/images/projects/ecommerce-platform/screen-4.png", alt: "Product browsing", span: false, mockup: "/images/projects/ecommerce-platform/mockup-4.webp" },
     ],
   },
   {
@@ -86,6 +97,9 @@ export const PROJECTS: Project[] = [
     role: "Solo Full Stack Developer",
     categories: ["Full Stack", "SaaS", "Client Work"],
     stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "WebSocket", "Redis", "BullMQ", "JWT"],
+    sector: "Education",
+    challenge: "Attendance, fees and grades lived on paper, and parents were left guessing.",
+    solution: "Four connected portals, so staff, teachers and families all see the same up-to-date record.",
     shortDesc:
       "Four connected portals for attendance, grades, fees, and communication between school staff and families.",
     problem:
@@ -112,10 +126,9 @@ export const PROJECTS: Project[] = [
     coverImage: "/images/projects/school-management/cover.png",
     mockupImage: "/images/mockups/school-management.webp",
     screenshots: [
-      { src: "/images/projects/school-management/screen-1.png", alt: "Admin dashboard", span: true },
-      { src: "/images/projects/school-management/screen-2.png", alt: "Teacher portal — student overview", span: false },
-      { src: "/images/projects/school-management/screen-3.png", alt: "Student enrollment", span: false },
-      { src: "/images/projects/school-management/screen-4.png", alt: "Student portal", span: false },
+      { src: "/images/projects/school-management/screen-1.png", alt: "Admin dashboard", span: true, mockup: "/images/projects/school-management/mockup-1.webp" },
+      { src: "/images/projects/school-management/screen-2.png", alt: "Teacher portal — student overview", span: false, mockup: "/images/projects/school-management/mockup-2.webp" },
+      { src: "/images/projects/school-management/screen-4.png", alt: "Student portal", span: false, mockup: "/images/projects/school-management/mockup-3.webp" },
     ],
   },
   {
@@ -127,6 +140,9 @@ export const PROJECTS: Project[] = [
     role: "Solo Full Stack Developer",
     categories: ["Full Stack", "Client Work"],
     stack: ["Next.js", "Node.js", "MongoDB", "Tailwind CSS", "WebSocket", "Mongoose", "JWT"],
+    sector: "Hospitality",
+    challenge: "Ordering, kitchen status and menu changes were split across separate tools.",
+    solution: "Table ordering, a live kitchen display, the menu and daily reporting working as one system.",
     shortDesc:
       "A cohesive restaurant platform — table ordering, kitchen display system, menu CMS, and end-of-day revenue reporting — all in one.",
     problem:
@@ -153,10 +169,9 @@ export const PROJECTS: Project[] = [
     coverImage: "/images/projects/restaurant-pos/cover.png",
     mockupImage: "/images/mockups/restaurant-pos.webp",
     screenshots: [
-      { src: "/images/projects/restaurant-pos/screen-1.png", alt: "POS order view", span: true },
-      { src: "/images/projects/restaurant-pos/screen-2.png", alt: "Restaurant menu", span: false },
-      { src: "/images/projects/restaurant-pos/screen-3.png", alt: "Restaurant homepage", span: false },
-      { src: "/images/projects/restaurant-pos/screen-4.png", alt: "Revenue dashboard", span: false },
+      { src: "/images/projects/restaurant-pos/screen-1.png", alt: "POS order view", span: true, mockup: "/images/projects/restaurant-pos/mockup-1.webp" },
+      { src: "/images/projects/restaurant-pos/screen-2.png", alt: "Restaurant menu", span: false, mockup: "/images/projects/restaurant-pos/mockup-2.webp", mockupAspect: "2 / 3" },
+      { src: "/images/projects/restaurant-pos/screen-4.png", alt: "Revenue dashboard", span: false, mockup: "/images/projects/restaurant-pos/mockup-3.webp" },
     ],
   },
   {
@@ -168,6 +183,9 @@ export const PROJECTS: Project[] = [
     role: "Solo Full Stack Developer",
     categories: ["Full Stack", "SaaS", "Client Work"],
     stack: ["React", "Node.js", "MongoDB", "Meta API", "BullMQ", "Redis", "Mongoose", "JWT"],
+    sector: "Non-profit",
+    challenge: "Donor records sat in spreadsheets and campaigns ran from personal WhatsApp accounts.",
+    solution: "A donor CRM with paced, approved WhatsApp campaigns sent through the official business API.",
     shortDesc:
       "A donor management platform with automated WhatsApp messaging, campaign tracking, and bulk template broadcasting — powered by the official Meta Business API.",
     problem:
@@ -191,22 +209,23 @@ export const PROJECTS: Project[] = [
     heroBg: "linear-gradient(135deg, #0A0E1A 0%, #0A1018 50%, #060C14 100%)",
     accentColor: "#00D9A6",
     mockupColor: "#1A2030",
-    coverImage: "/images/projects/donation-dashboard/cover.png",
-    screenshots: [
-      { src: "/images/projects/donation-dashboard/screen-1.png", alt: "Donation dashboard", span: true },
-      { src: "/images/projects/donation-dashboard/screen-2.png", alt: "Donation entry", span: false },
-      { src: "/images/projects/donation-dashboard/screen-3.png", alt: "Donation reports", span: false },
-    ],
+    // One mockup is used everywhere for this project; it shows the dashboard, so there is no separate screens collage.
+    coverImage: "/images/mockups/donation-dashboard.webp",
+    mockupImage: "/images/mockups/donation-dashboard.webp",
+    screenshots: [],
   },
   {
     slug: "tax-websites",
     index: "05",
-    title: "Tax Firm Websites (×2)",
+    title: "Tax Firm Websites",
     tagline: "Lead-generating web presence for professional tax firms",
     year: "2025",
     role: "Frontend Developer",
     categories: ["Frontend", "Client Work"],
     stack: ["Next.js", "Tailwind CSS", "Framer Motion", "TypeScript", "Vercel", "Resend"],
+    sector: "Professional services",
+    challenge: "Prospective clients struggled to find the right service, or a way to get in touch.",
+    solution: "Two clearer websites with focused service pages and an obvious enquiry route on every page.",
     shortDesc:
       "Two tax advisory websites with clearer service navigation, contact paths, and responsive layouts.",
     problem:
@@ -233,9 +252,7 @@ export const PROJECTS: Project[] = [
     coverImage: "/images/projects/tax-websites/cover.png",
     mockupImage: "/images/mockups/tax-websites.webp",
     screenshots: [
-      { src: "/images/projects/tax-websites/screen-1.png", alt: "Homepage hero", span: true },
-      { src: "/images/projects/tax-websites/screen-2.png", alt: "Firm vision and approach", span: false },
-      { src: "/images/projects/tax-websites/screen-3.png", alt: "Contact form", span: false },
+      { src: "/images/projects/tax-websites/screen-2.png", alt: "Firm vision and approach", span: true, mockup: "/images/projects/tax-websites/mockup-1.webp", mockupAspect: "16 / 9" },
     ],
   },
 ]

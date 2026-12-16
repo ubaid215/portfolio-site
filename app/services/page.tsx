@@ -93,6 +93,7 @@ export default function ServicesPage() {
   return (
     <ServicesMotion className={styles.page}>
       <JsonLd data={servicesPageSchema(SERVICE_FAQS)} />
+      <div className={styles.cursor} data-services-cursor aria-hidden="true"><span>View</span></div>
 
       <section className={`${styles.container} ${styles.hero}`} aria-labelledby="services-heading" data-services-hero>
         <div className={styles.heroCopy}>
@@ -185,7 +186,7 @@ export default function ServicesPage() {
               const project = PROJECTS.find((item) => item.slug === build.slug)
               return (
                 <li key={build.slug} data-services-build>
-                  <Link href={`/work/${build.slug}`} className={styles.buildRow} aria-label={`Explore the ${build.title} case study`}>
+                  <Link href={`/work/${build.slug}`} className={styles.buildRow} data-cursor aria-label={`Explore the ${build.title} case study`}>
                     <span className={styles.buildCopy}><span className={styles.buildLabel}>{build.label}{project ? ` · ${project.year}` : ""}</span><span className={styles.buildTitle}>{build.title}</span></span>
                     <span className={styles.buildThumb}><Image src={build.image} alt={build.alt} fill sizes="90vw" /></span>
                     <span className={styles.serviceArrow}><ArrowUpRight size={18} aria-hidden="true" /></span>
@@ -221,7 +222,7 @@ export default function ServicesPage() {
           <h2 id="services-faq-heading" className={styles.sectionHeading} aria-label="Before you book a call."><HeadingLine>Before you</HeadingLine><HeadingLine>book a call.</HeadingLine></h2>
           <p className={styles.faqLead} data-services-split>The questions owners ask most. If yours isn&apos;t here, bring it to the call and you&apos;ll get a straight answer.</p>
         </div>
-        <div className={styles.faqList}>
+        <div className={styles.faqList} data-services-stagger>
           {SERVICE_FAQS.map((faq) => <details key={faq.question} className={styles.faqDetail}><summary><span>{faq.question}</span><span className={styles.faqIcon} aria-hidden="true" /></summary><p>{faq.answer}</p></details>)}
         </div>
       </section>
@@ -231,7 +232,7 @@ export default function ServicesPage() {
         <span className={styles.closingLight} aria-hidden="true" />
         {/* A faint project mockup sits behind the copy as texture. */}
         <span className={styles.closingMedia} aria-hidden="true">
-          <Image src="/images/home/palan-01-laptop-and-phone.webp" alt="" fill sizes="(max-width: 900px) 100vw, 65vw" className={styles.closingImage} />
+          <Image src="/images/home/palan-01-laptop-and-phone.webp" alt="" fill sizes="(max-width: 900px) 100vw, 65vw" className={styles.closingImage} data-services-closing-image />
         </span>
         <div className={`${styles.container} ${styles.closingInner}`}>
           <h2 id="services-invitation" className={styles.closingHeading} aria-label="Your next customer is already searching."><HeadingLine>Your next customer</HeadingLine><HeadingLine>is already searching.</HeadingLine></h2>
