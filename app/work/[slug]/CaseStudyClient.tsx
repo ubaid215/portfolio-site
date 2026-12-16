@@ -1,10 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Maximize2, X } from "lucide-react"
-import type { Project } from "@/lib/projects"
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react"
+import { PROJECTS, type Project } from "@/lib/projects"
 import { CaseStudyMotion } from "@/components/work/CaseStudyMotion"
 import styles from "./page.module.css"
 
@@ -13,23 +13,8 @@ interface Props {
   adjacent: { prev: Project | null; next: Project | null }
 }
 
-const chapters = [
-  { id: "challenge", label: "The challenge" },
-  { id: "approach", label: "The approach" },
-  { id: "product", label: "The product" },
-  { id: "delivery", label: "The delivery" },
-]
-
-function RollingLabel({ children }: { children: string }) {
-  return (
-    <span className={styles.roll}>
-      <span className={styles.rollInner}>
-        <span>{children}</span>
-        <span aria-hidden="true">{children}</span>
-      </span>
-    </span>
-  )
-}
+// How far each collage screen drifts while scrolling: negative rises faster than the page.
+const DEPTHS = [-0.18, 0.22, -0.3, 0.14]
 
 function ProjectImage({ src, alt, sizes, eager = false }: { src: string; alt: string; sizes: string; eager?: boolean }) {
   const [failed, setFailed] = useState(false)
@@ -40,14 +25,39 @@ function ProjectImage({ src, alt, sizes, eager = false }: { src: string; alt: st
   )
 }
 
+/** A CSS device around a raw screenshot: a laptop for the lead screen, a browser window for the rest. */
+function DeviceFrame({ kind, label, children }: { kind: "laptop" | "browser"; label: string; children: ReactNode }) {
+  if (kind === "laptop") {
+    return (
+      <span className={styles.laptop}>
+        <span className={styles.laptopLid}><span className={styles.deviceScreen}>{children}</span></span>
+        <span className={styles.laptopBase} />
+      </span>
+    )
+  }
+  return (
+    <span className={styles.browser}>
+      <span className={styles.browserBar}>
+        <i /><i /><i />
+        <span className={styles.browserUrl}>{label}</span>
+      </span>
+      <span className={styles.deviceScreen}>{children}</span>
+    </span>
+  )
+}
+
+function SectionLabel({ number, children }: { number: string; children: string }) {
+  return <p className={styles.sectionLabel}><span>{number}</span>{children}</p>
+}
+
 export function CaseStudyClient({ project, adjacent }: Props) {
-  const [activeChapter, setActiveChapter] = useState("challenge")
   const [selectedShot, setSelectedShot] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const shots = [{ src: project.coverImage, alt: `${project.title} — interface overview` }, ...project.screenshots]
+  const shots = [{ src: project.coverImage, alt: `${project.title}: interface overview` }, ...project.screenshots]
   const viewerOpen = selectedShot !== null
   const currentShot = shots[selectedShot ?? 0]
-  const continuation = adjacent.next ?? adjacent.prev
+  const next = adjacent.next ?? PROJECTS[0]
+  const marquee = [project.title, project.sector, "Problem solved", project.year]
 
   useEffect(() => {
     if (!viewerOpen) return
@@ -67,101 +77,145 @@ export function CaseStudyClient({ project, adjacent }: Props) {
   }
 
   return (
-    <CaseStudyMotion className={styles.page} onChapterChange={setActiveChapter}>
-      <header className={`${styles.container} ${styles.hero}`}>
-        <div className={styles.topline}>
-          <Link href="/work" className={styles.textLink}><RollingLabel>All projects</RollingLabel></Link>
-          <span className={styles.caseNumber}>Case study {project.index}</span>
+    <CaseStudyMotion className={styles.page}>
+      <div className={styles.progress} aria-hidden="true"><span data-case-progress /></div>
+      <div className={styles.cursor} data-case-cursor aria-hidden="true"><span data-case-cursor-label>View</span></div>
+
+      {/* ── Hero ── */}
+      <header className={`${styles.container} ${styles.hero}`} data-case-hero>
+        <div className={styles.topline} data-case-fade>
+          <Link href="/work" className={styles.backLink}><ArrowLeft size={16} aria-hidden="true" />All projects</Link>
+          <span>Case study {project.index} / {String(PROJECTS.length).padStart(2, "0")}</span>
         </div>
-        <div className={styles.heroGrid}>
-          <div className={styles.titleMask}><h1 data-case-title>{project.title}</h1></div>
-          <div className={styles.introduction} data-case-introduction>
-            <p>{project.shortDesc}</p>
-            <a href="#challenge" className={styles.textLink}><RollingLabel>Explore the story</RollingLabel></a>
+        <h1 className={styles.title} data-case-title>{project.title}</h1>
+        <div className={styles.heroRow}>
+          <dl className={styles.facts} data-case-fade>
+            <div><dt>Sector</dt><dd>{project.sector}</dd></div>
+            <div><dt>Year</dt><dd>{project.year}</dd></div>
+            <div><dt>Role</dt><dd>{project.role}</dd></div>
+          </dl>
+          <div className={styles.heroProblem} data-case-fade>
+            <h2>The problem</h2>
+            <p>{project.challenge}</p>
           </div>
         </div>
-        <dl className={styles.facts} data-case-facts>
-          <div><dt>My role</dt><dd>{project.role}</dd></div>
-          <div><dt>Year</dt><dd>{project.year}</dd></div>
-          <div><dt>Project focus</dt><dd>{project.categories.join(" / ")}</dd></div>
-        </dl>
-        <figure className={styles.cover}>
-          <button type="button" className={styles.coverButton} onClick={() => setSelectedShot(0)} aria-label={`Inspect ${project.title} overview`}>
-            <span className={styles.coverImage} data-case-cover><ProjectImage src={project.coverImage} alt={`${project.title} interface`} sizes="(max-width: 700px) 90vw, 85vw" eager /></span>
-            <span className={styles.inspect}><Maximize2 size={16} aria-hidden="true" /> Inspect interface</span>
-          </button>
-          <figcaption><span>{project.tagline}</span><span>Built in {project.year}</span></figcaption>
-        </figure>
       </header>
 
-      <div className={`${styles.container} ${styles.story}`}>
-        <aside className={styles.chapterAside}>
-          <nav className={styles.chapterNav} aria-label="Case study chapters">
-            <ol>{chapters.map((chapter, index) => (
-              <li key={chapter.id}>
-                <a href={`#${chapter.id}`} aria-current={activeChapter === chapter.id ? "location" : undefined}>
-                  <span className={styles.chapterNumber}>{String(index + 1).padStart(2, "0")}</span>
-                  <span>{chapter.label}</span>                </a>
-              </li>
-            ))}</ol>
-          </nav>
-          <Link href="/contact" className={`${styles.textLink} ${styles.asideContact}`}><RollingLabel>Have a project in mind?</RollingLabel></Link>
-        </aside>
+      <section className={styles.heroMedia} aria-label={`${project.title} overview`} data-case-hero-media>
+        <button type="button" className={styles.heroFrame} data-case-hero-frame data-cursor="Inspect" onClick={() => setSelectedShot(0)} aria-label={`Inspect ${project.title} overview`}>
+          <span className={styles.heroImage} data-case-hero-image>
+            <ProjectImage src={project.mockupImage ?? project.coverImage} alt={`${project.title} interface`} sizes="100vw" eager />
+          </span>
+        </button>
+      </section>
 
-        <div className={styles.narrative}>
-          <section id="challenge" className={styles.chapter} data-case-chapter>
-            <h2 data-case-heading>The challenge.</h2>
-            <p className={styles.lead} data-case-copy>{project.problem}</p>
-            <ul className={styles.problemList}>{project.problemPoints.map((point) => <li key={point} data-case-detail>{point}</li>)}</ul>
-          </section>
-
-          <section id="approach" className={styles.chapter} data-case-chapter>
-            <h2 data-case-heading>Decisions behind the build.</h2>
-            <p className={styles.lead} data-case-copy>{project.approach}</p>
-            <div className={styles.decisions}>{project.approachPoints.map((point) => (
-              <div className={styles.decision} key={point.title} data-case-detail><h3>{point.title}</h3><p>{point.desc}</p></div>
-            ))}</div>
-          </section>
-
-          <section id="product" className={styles.chapter} data-case-chapter>
-            <div className={styles.galleryHeading}><h2 data-case-heading>A closer look.</h2><p>Select a screen to explore the interface.</p></div>
-            <div className={styles.gallery}>{project.screenshots.map((shot, index) => (
-              <figure className={`${styles.screen} ${shot.span ? styles.wideScreen : ""}`} key={shot.src} data-case-screen>
-                <button type="button" onClick={() => setSelectedShot(index + 1)} aria-label={`Inspect ${shot.alt}`}>
-                  <span className={styles.screenImage}><ProjectImage src={shot.src} alt={shot.alt} sizes={shot.span ? "(max-width: 900px) 90vw, 65vw" : "(max-width: 700px) 90vw, 35vw"} /></span>
-                  <span className={styles.screenAction}><Maximize2 size={18} aria-hidden="true" /></span>
-                </button>
-                <figcaption><span>{shot.alt}</span><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></figcaption>
-              </figure>
-            ))}</div>
-          </section>
-
-          <section id="delivery" className={`${styles.chapter} ${styles.delivery}`} data-case-chapter>
-            <h2 data-case-heading>What was delivered.</h2>
-            <div data-case-delivery>
-              <p className={styles.outcome}>
-                <span className={styles.srOnly}>{project.outcome}</span>
-                <span aria-hidden="true">{project.outcome.split(" ").map((word, wordIndex) => (
-                  <span key={wordIndex}><span className={styles.outcomeWord}>{Array.from(word).map((letter, letterIndex) => <span data-case-letter key={letterIndex}>{letter}</span>)}</span>{" "}</span>
-                ))}</span>
-              </p>
-              <div className={styles.deliveryRule}><span data-case-rule /></div>
-            </div>
-            {project.results && project.results.length > 0 && <dl className={styles.results}>{project.results.map((result) => <div key={result.label}><dt>{result.label}</dt><dd>{result.value}</dd></div>)}</dl>}
-            <div className={styles.tools}><h3>Tools behind the experience</h3><ul>{project.stack.map((tool) => <li key={tool}><Check size={14} aria-hidden="true" />{tool}</li>)}</ul></div>
-            <div className={styles.invitation}><p>Working through a similar challenge?</p><Link href="/contact" className={styles.textLink}><RollingLabel>Let’s discuss your project</RollingLabel></Link></div>
-          </section>
+      {/* ── Marquee: speeds up and leans with scroll velocity ── */}
+      <div className={styles.marquee} aria-hidden="true">
+        <div className={styles.marqueeTrack} data-case-marquee>
+          {[0, 1].map((copy) => (
+            <span className={styles.marqueeGroup} key={copy}>
+              {marquee.map((word) => <span key={word}>{word}<i>✦</i></span>)}
+              {marquee.map((word) => <span key={`${word}-2`}>{word}<i>✦</i></span>)}
+            </span>
+          ))}
         </div>
       </div>
 
-      {continuation && <section className={`${styles.container} ${styles.continuation}`} aria-labelledby="continuation-title">
-        <h2 id="continuation-title">{adjacent.next ? "Next project" : "Previous project"}</h2>
-        <Link href={`/work/${continuation.slug}`} className={styles.nextProject}>
-          <div className={styles.nextCopy}><h3>{continuation.title}</h3><p>{continuation.shortDesc}</p><span className={styles.textLink}><RollingLabel>Explore case study</RollingLabel></span></div>
-          <div className={styles.nextImage}><ProjectImage src={continuation.coverImage} alt={`${continuation.title} preview`} sizes="(max-width: 700px) 90vw, 40vw" /><span className={styles.nextArrow}><ArrowUpRight size={28} aria-hidden="true" /></span></div>
-        </Link>
-        {adjacent.prev && adjacent.next && <Link href={`/work/${adjacent.prev.slug}`} className={`${styles.textLink} ${styles.previous}`}><RollingLabel>{`Previous: ${adjacent.prev.title}`}</RollingLabel></Link>}
+      {/* ── 01 Problem ── */}
+      <section id="story" className={`${styles.container} ${styles.problem}`} aria-labelledby="problem-heading">
+        <SectionLabel number="01">The problem</SectionLabel>
+        <h2 id="problem-heading" className={styles.statement} data-scroll-words>{project.problem}</h2>
+        <ol className={styles.painList} data-reveal-group>
+          {project.problemPoints.map((point, i) => (
+            <li key={point} data-reveal><span>{String(i + 1).padStart(2, "0")}</span><p>{point}</p></li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ── 02 Approach: cards stack as you scroll ── */}
+      <section className={`${styles.container} ${styles.approach}`} aria-labelledby="approach-heading">
+        <div className={styles.approachHead}>
+          <SectionLabel number="02">The approach</SectionLabel>
+          <h2 id="approach-heading" data-split>How I solved it.</h2>
+          <p data-reveal>{project.approach}</p>
+        </div>
+        <div className={styles.stack}>
+          {project.approachPoints.map((point, i) => (
+            <article className={styles.stackCard} key={point.title} data-case-stack-card style={{ top: `calc(6.5rem + ${i * 1.25}rem)` }}>
+              <span className={styles.stackNumber}>{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{point.title}</h3>
+                <p>{point.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── 03 Product: screens float at different depths (skipped when a project has no extra screens) ── */}
+      {project.screenshots.length > 0 && <section className={styles.collage} aria-labelledby="product-heading" data-case-collage>
+        <p className={styles.collageWord} data-case-collage-word aria-hidden="true">Inside</p>
+        <div className={styles.container}>
+          <div className={styles.collageHead}>
+            <SectionLabel number="03">The product</SectionLabel>
+            <h2 id="product-heading" data-split>A closer look.</h2>
+          </div>
+          <ul className={styles.collageGrid}>
+            {project.screenshots.slice(0, 4).map((shot, i) => (
+              <li key={shot.src} className={styles.collageItem} data-depth={DEPTHS[i % DEPTHS.length]}>
+                <button type="button" data-cursor="View" onClick={() => setSelectedShot(i + 1)} aria-label={`Inspect ${shot.alt}`}>
+                  {shot.mockup ? (
+                    <span className={styles.mockupImage} data-case-clip style={shot.mockupAspect ? { aspectRatio: shot.mockupAspect } : undefined}><ProjectImage src={shot.mockup} alt={shot.alt} sizes="(max-width: 900px) 92vw, 50vw" /></span>
+                  ) : (
+                    <DeviceFrame kind={i === 0 ? "laptop" : "browser"} label={`${project.title} · ${shot.alt}`}>
+                      <span className={styles.collageImage} data-case-clip><ProjectImage src={shot.src} alt={shot.alt} sizes="(max-width: 900px) 92vw, 50vw" /></span>
+                    </DeviceFrame>
+                  )}
+                </button>
+                <p><span>{String(i + 1).padStart(2, "0")}</span>{shot.alt}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>}
+
+      {/* ── 04 Outcome: a jade circle opens over the page ── */}
+      <section className={styles.outcome} aria-labelledby="outcome-heading" data-case-outcome>
+        <div className={`${styles.container} ${styles.outcomeInner}`}>
+          <SectionLabel number="04">The outcome</SectionLabel>
+          <h2 id="outcome-heading" className={styles.outcomeLead} data-scroll-words>{project.solution}</h2>
+          <div className={styles.outcomeBody}>
+            <p data-reveal>{project.outcome}</p>
+            {project.results && project.results.length > 0 && (
+              <dl className={styles.results} data-reveal-group>
+                {project.results.map((result) => <div key={result.label} data-reveal><dt>{result.label}</dt><dd>{result.value}</dd></div>)}
+              </dl>
+            )}
+          </div>
+          <div className={styles.outcomeFoot} data-reveal>
+            <p className={styles.builtWith}><span>Built with</span>{project.stack.join(" · ")}</p>
+            <Link href="/contact" className={styles.outcomeAction} data-magnetic data-track="cta_click" data-track-label="case_study_outcome">
+              <span>Solve a problem like this</span><ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Next project ── */}
+      <section className={styles.next} aria-labelledby="next-heading">
+        <Link href={`/work/${next.slug}`} className={styles.nextLink} data-cursor="Next">
+          <span className={`${styles.container} ${styles.nextCopy}`}>
+            <span className={styles.nextLabel}>Next project · {next.sector}</span>
+            <span id="next-heading" className={styles.nextTitle} data-case-next-title>{next.title}</span>
+            <span className={styles.nextChallenge}>{next.challenge}</span>
+          </span>
+          <span className={styles.nextFrame} data-case-next-frame>
+            <span className={styles.nextImage} data-case-next-image>
+              <ProjectImage src={next.mockupImage ?? next.coverImage} alt="" sizes="100vw" />
+            </span>
+          </span>
+        </Link>
+      </section>
 
       <dialog ref={dialogRef} className={styles.viewer} aria-labelledby="case-viewer-title" data-lenis-prevent
         onClose={() => setSelectedShot(null)}
@@ -172,7 +226,7 @@ export function CaseStudyClient({ project, adjacent }: Props) {
         }}>
         <div className={styles.viewerHeader}><div><p>{project.title}</p><h2 id="case-viewer-title" aria-live="polite">{currentShot.alt}</h2></div><button type="button" autoFocus onClick={() => setSelectedShot(null)} aria-label="Close screenshot viewer"><X size={22} aria-hidden="true" /></button></div>
         {viewerOpen && <div className={styles.viewerMedia}><ProjectImage key={currentShot.src} src={currentShot.src} alt={currentShot.alt} sizes="95vw" eager /></div>}
-        <div className={styles.viewerFooter}><a href={currentShot.src} target="_blank" rel="noopener noreferrer" className={styles.textLink}>Open original</a><div><button type="button" onClick={() => moveShot(-1)} aria-label="Previous screenshot"><ArrowLeft size={20} aria-hidden="true" /></button><span aria-live="polite">{(selectedShot ?? 0) + 1} / {shots.length}</span><button type="button" onClick={() => moveShot(1)} aria-label="Next screenshot"><ArrowRight size={20} aria-hidden="true" /></button></div></div>
+        <div className={styles.viewerFooter}><a href={currentShot.src} target="_blank" rel="noopener noreferrer" className={styles.viewerLink}>Open original</a><div><button type="button" onClick={() => moveShot(-1)} aria-label="Previous screenshot"><ArrowLeft size={20} aria-hidden="true" /></button><span aria-live="polite">{(selectedShot ?? 0) + 1} / {shots.length}</span><button type="button" onClick={() => moveShot(1)} aria-label="Next screenshot"><ArrowRight size={20} aria-hidden="true" /></button></div></div>
       </dialog>
     </CaseStudyMotion>
   )
