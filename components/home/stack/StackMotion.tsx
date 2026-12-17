@@ -10,7 +10,8 @@ import s from "./Stack.module.css"
  *
  * - Panels (wide screens): each panel holds still at its bottom edge while the
  *   next one slides up over it, shrinking and dimming a little as it goes.
- * - Hero: the headline phrases rise; the rest fades in. The hero then scrolls
+ * - Hero: the headline phrases rise; the lead and actions (painted from the
+ *   first frame) slide up. The hero then scrolls
  *   away normally, with no overlay.
  * - Services: a photo of the service follows the pointer over its row.
  * - Work (wide screens): the row of projects sticks to the screen and moves
@@ -204,10 +205,12 @@ export function StackMotion({ children }: { children: ReactNode }) {
          by script, so its words and spaces are never touched. */
       const phrases = root.querySelectorAll<HTMLElement>("[data-hero-phrase]")
       gsap.set(phrases, { yPercent: 110 })
+      // Visible from the first paint (LCP); only offset, then slid into place.
+      gsap.set(fades, { y: 20 })
       stopIntroWait = whenIntroDone(() => {
         const intro = gsap.timeline({ defaults: { ease: "expo.out" } })
         if (title) intro.set(title, { visibility: "visible" }).to(phrases, { yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.1)
-        intro.fromTo(fades, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1 }, 0.5)
+        intro.to(fades, { y: 0, duration: 1, stagger: 0.1 }, 0.5)
       })
 
       /* Work: each image opens from the bottom edge as the row arrives,

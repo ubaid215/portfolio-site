@@ -7,17 +7,17 @@ import portrait from "../../public/images/portfolio-img.png"
 import { LogoMark } from "./LogoMark"
 import styles from "./SiteIntro.module.css"
 
-/** Which loading screen plays on the first homepage visit of a session. */
+/** Which loading screen plays on the first full page load of a browser session (gated in app/layout.tsx). */
 export const INTRO_VARIANT: "signature" | "minimal" | "portrait" = "signature"
 
 const EASE_IN_OUT = [0.65, 0, 0.35, 1] as const
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 /** Longest each variant may run before the JS fallback ends it (ms). */
-const FALLBACK_MS = { portrait: 3200, signature: 3800, minimal: 2200 } as const
+const FALLBACK_MS = { portrait: 3200, signature: 2000, minimal: 2200 } as const
 
 /** Pause at 100% so the tagline can be read before the Signature screen leaves (ms). */
-const SIGNATURE_HOLD_MS = 450
+const SIGNATURE_HOLD_MS = 150
 
 export function SiteIntro() {
   if (INTRO_VARIANT === "signature") return <SignatureIntro />
@@ -71,6 +71,9 @@ function useIntroGate(ref: RefObject<HTMLDivElement | null>, active: boolean, en
 
 /* ───────────────────────── A. Signature ───────────────────────── */
 
+/** Duration of the exit handoff, in seconds. */
+const SIGNATURE_EXIT_S = 0.6
+
 /** The navbar's logo mark: where the intro mark lands on exit. */
 const NAV_MARK_SELECTOR = ".site-navbar .brand-logo-mark"
 
@@ -112,13 +115,13 @@ function SignatureIntro() {
     const canFly = mark && from && to && from.width > 0 && to.width > 0 && to.bottom > 0 && to.top < window.innerHeight
 
     if (!canFly) {
-      animate(screen, { y: "-101%" }, { duration: 0.9, ease: EASE_IN_OUT }).then(() => setVisible(false))
+      animate(screen, { y: "-101%" }, { duration: SIGNATURE_EXIT_S, ease: EASE_IN_OUT }).then(() => setVisible(false))
       return
     }
 
     const root = document.documentElement
     root.dataset.logoHandoff = "flying"
-    if (backdropRef.current) animate(backdropRef.current, { y: "-101%" }, { duration: 0.9, ease: EASE_IN_OUT })
+    if (backdropRef.current) animate(backdropRef.current, { y: "-101%" }, { duration: SIGNATURE_EXIT_S, ease: EASE_IN_OUT })
     animate(
       mark,
       {
@@ -126,7 +129,7 @@ function SignatureIntro() {
         y: to.top + to.height / 2 - (from.top + from.height / 2),
         scale: to.width / from.width,
       },
-      { duration: 0.9, ease: EASE_IN_OUT },
+      { duration: SIGNATURE_EXIT_S, ease: EASE_IN_OUT },
     ).then(() => {
       delete root.dataset.logoHandoff
       setVisible(false)
@@ -148,9 +151,9 @@ function SignatureIntro() {
       // slow dev compile, say) the screen stays blank, not frozen at 0%.
       ref.current?.setAttribute("data-counting", "")
       controls = animate(progress, 1, {
-        // The mark settles at ~1.5s and the counter reaches 100% at ~1.65s. A short
-        // hold leaves the line readable, then the 0.9s handoff runs (~3s in all).
-        duration: 1.6,
+        // The mark settles at ~0.75s and the counter reaches 100% at ~0.9s. A short
+        // hold, then the 0.6s handoff: the page starts showing at ~1s (~1.65s in all).
+        duration: 0.85,
         delay: 0.05,
         ease: EASE_IN_OUT,
         onComplete: () => {
@@ -168,19 +171,19 @@ function SignatureIntro() {
   if (!visible) return null
 
   return (
-    <div ref={ref} className={`${styles.screen} ${styles.signature}`}>
+    <div ref={ref} className={`${styles.screen} ${styles.signature}`} aria-hidden="true">
       <div ref={backdropRef} className={styles.backdrop} aria-hidden="true" />
 
       <div className={styles.lockup} aria-hidden="true">
         <div ref={markRef} className={styles.handoffMark}>
-          <LogoMark draw delay={0.05} duration={1.3} tone="vars" size="clamp(4.75rem, 13vw, 8.5rem)" />
+          <LogoMark draw delay={0.05} duration={0.7} tone="vars" size="clamp(4.75rem, 13vw, 8.5rem)" />
         </div>
         <div className={`${styles.mask} ${styles.fade}`}>
           <motion.p
             className={styles.wordmark}
             initial={{ y: "110%" }}
             animate={{ y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8, ease: EASE_OUT }}
+            transition={{ delay: 0.25, duration: 0.5, ease: EASE_OUT }}
           >
             Ubaid <span>Dev</span>
           </motion.p>
@@ -190,7 +193,7 @@ function SignatureIntro() {
             className={styles.tagline}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.6, ease: EASE_OUT }}
+            transition={{ delay: 0.35, duration: 0.4, ease: EASE_OUT }}
           >
             Your goals shape what I build.
           </motion.p>

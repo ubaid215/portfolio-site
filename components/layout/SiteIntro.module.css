@@ -188,7 +188,7 @@
   color: var(--fg);
   font-family: var(--font-body);
   /* Failsafe: if the script never runs, the screen still leaves. */
-  animation: screenFailsafe 1ms linear 5000ms forwards;
+  animation: screenFailsafe 1ms linear 2500ms forwards;
 }
 
 .screen[data-leaving] { pointer-events: none; }

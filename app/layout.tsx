@@ -103,6 +103,8 @@ export const viewport: Viewport = {
   themeColor: "#F8F8F6",
 }
 
+const INTRO_GATE_SCRIPT = `try{var r=document.documentElement,s=sessionStorage,k="site-intro-seen";if(s.getItem(k)||matchMedia("(prefers-reduced-motion: reduce)").matches){r.dataset.siteIntro="done"}else{s.setItem(k,"1")}}catch(e){}`
+
 interface RootLayoutProps {
   children: React.ReactNode
 }
@@ -118,6 +120,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
       className={`${GeistSans.variable} ${GeistMono.variable} ${spaceGrotesk.variable}`}
     >
       <body className="flex min-h-screen flex-col">
+        {/* Runs before the first paint: the intro plays once per browser session and
+            never under reduced motion, so repeat page loads show content immediately. */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE_SCRIPT }} />
         <JsonLd data={siteSchema} />
         <SmoothScroll />
         <PageTransition />
