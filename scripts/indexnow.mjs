@@ -42,7 +42,9 @@ async function main() {
   console.log(`IndexNow accepted ${urlList.length} URL(s) (HTTP ${res.status}).`)
 }
 
+// Set the exit code instead of calling process.exit(): exiting while fetch's
+// sockets are still closing crashes Node on Windows (libuv UV_HANDLE_CLOSING).
 main().catch((error) => {
   console.error(error.message)
-  process.exit(1)
+  process.exitCode = 1
 })
