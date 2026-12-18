@@ -22,7 +22,7 @@ import { Footer } from "@/components/layout/Footer"
 import { SiteIntro } from "@/components/layout/SiteIntro"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { Analytics } from "@/components/analytics/Analytics"
-import { SITE_NAME, SITE_URL, siteSchema } from "@/lib/seo"
+import { PERSON_NAME, SITE_NAME, SITE_URL, siteSchema } from "@/lib/seo"
 import "./globals.css"
 
 // The intro curtain plays on every full page load, on every page, refreshes
@@ -38,11 +38,11 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Muhammad Ubaidullah — Full Stack Developer",
-    template: "%s | Muhammad Ubaidullah",
+    default: "Ubaid Dev | Websites, Local SEO & Business Systems",
+    template: "%s | Ubaid Dev",
   },
   description:
-    "Independent full stack developer building business websites, custom dashboards, AI automation and technical SEO for founders and growing teams worldwide.",
+    "Ubaid Dev builds brand design, websites and local SEO for clinics and trades, plus restaurant POS systems, dashboards and AI automation. Run by Muhammad Ubaidullah.",
   keywords: [
     "full stack developer",
     "freelance web developer",
@@ -60,8 +60,8 @@ export const metadata: Metadata = {
     "Node.js developer",
     "remote developer",
   ],
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
-  creator: SITE_NAME,
+  authors: [{ name: PERSON_NAME, url: `${SITE_URL}/about` }],
+  creator: PERSON_NAME,
   publisher: SITE_NAME,
   category: "Web Development",
   applicationName: SITE_NAME,
@@ -71,15 +71,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Muhammad Ubaidullah — Full Stack Developer",
+    title: "Ubaid Dev | Websites, Local SEO & Business Systems",
     description:
-      "Websites, custom dashboards, AI automation and technical SEO for founders and growing teams.",
+      "Websites and local SEO for clinics and trades, plus restaurant POS, dashboards and AI automation.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Ubaidullah — Full Stack Developer",
+    title: "Ubaid Dev | Websites, Local SEO & Business Systems",
     description:
-      "Websites, custom dashboards, AI automation and technical SEO for founders and growing teams.",
+      "Websites and local SEO for clinics and trades, plus restaurant POS, dashboards and AI automation.",
   },
   robots: {
     index: true,

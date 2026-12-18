@@ -1,27 +1,56 @@
 // lib/seo.ts
 // Single source of truth for SEO metadata, canonical URLs and structured data.
 //
-// IMPORTANT: the canonical host must be a host that actually serves this site.
-// `ubaid.dev` currently has no A/AAAA record, so it cannot be the canonical
-// origin until it is attached to the deployment. Set NEXT_PUBLIC_SITE_URL in
-// the hosting environment (for example https://ubaid.dev) to switch every
-// canonical, sitemap entry, Open Graph URL and schema @id at build time.
+// Entity naming (keep it identical everywhere: schema, llms.txt, titles, nav,
+// footer, GitHub, LinkedIn and directory profiles):
+//   - Business / brand: "Ubaid Dev"   (the logo, nav and domain ubaiddev.digital)
+//   - Person:           "Muhammad Ubaidullah", founder of Ubaid Dev
+// AI assistants and search engines connect mentions of one entity across sites
+// only when the name and links match, so do not reintroduce variants.
 
 import type { Metadata } from "next"
 import { PROJECTS } from "./projects"
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, PHONE_E164 } from "./site"
 
 const configuredSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://ubaiddev-eta.vercel.app")
+  process.env.NEXT_PUBLIC_SITE_URL || "https://ubaiddev.digital"
 
 export const SITE_URL = configuredSiteUrl.replace(/\/+$/, "")
-export const SITE_NAME = "Muhammad Ubaidullah"
+export const BRAND_NAME = "Ubaid Dev"
+export const PERSON_NAME = "Muhammad Ubaidullah"
+/** Open Graph site name and metadata publisher. */
+export const SITE_NAME = BRAND_NAME
 export const PERSON_ID = `${SITE_URL}/#person`
+export const BUSINESS_ID = `${SITE_URL}/#business`
 export const WEBSITE_ID = `${SITE_URL}/#website`
-export const SITE_UPDATED = new Date("2026-10-19T00:00:00.000Z")
+
+/**
+ * When each page's content last changed meaningfully. Feeds sitemap lastmod
+ * and schema dateModified. Bump a date only when that page's content changes;
+ * a stale or blanket date teaches crawlers to ignore it.
+ */
+const PAGE_UPDATED: Record<string, string> = {
+  "/": "2026-12-18",
+  "/services": "2026-12-18",
+  "/services/website-development": "2026-12-18",
+  "/services/saas-development": "2026-12-18",
+  "/services/ai-automation": "2026-12-18",
+  "/clinics": "2026-12-18",
+  "/home-services": "2026-12-18",
+  "/restaurants": "2026-12-18",
+  "/work": "2026-12-18",
+  "/about": "2026-12-18",
+  "/contact": "2026-12-18",
+  "/book": "2026-12-18",
+  "/privacy": "2026-12-18",
+}
+/** Case studies share one date: their copy lives in lib/projects.ts. */
+const CASE_STUDIES_UPDATED = "2026-12-18"
+
+export function pageUpdated(path: string): Date {
+  const date = path.startsWith("/work/") ? CASE_STUDIES_UPDATED : PAGE_UPDATED[path === "" ? "/" : path]
+  return new Date(`${date ?? "2026-12-18"}T00:00:00.000Z`)
+}
 
 export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path === "/" ? "" : path}`
@@ -44,9 +73,9 @@ export interface PageSeo {
  */
 export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact" | "restaurants" | "clinics" | "homeServices" | "book" | "privacy", PageSeo> = {
   clinics: {
-    title: "Clinic Website Design, Branding & Local SEO | Dental, Aesthetic, Physio",
+    title: "Clinic Website Design & Local SEO | Dental, Skin, Physio",
     description:
-      "Look like the clinic patients trust. Brand design, a fast clinic website and local SEO, so nearby patients find and choose your dental, aesthetic, skin or physio clinic.",
+      "Brand design, a fast clinic website and local SEO so nearby patients find and choose your dental, aesthetic, skin or physio clinic. Free visibility audit.",
     path: "/clinics",
     keywords: [
       "clinic website design",
@@ -58,7 +87,7 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     ],
   },
   homeServices: {
-    title: "Website Design, Branding & Local SEO for Roofing, HVAC and Plumbing",
+    title: "Website Design & Local SEO for Roofing, HVAC & Plumbing",
     description:
       "Be the name they call first. Brand design, a website that shows your work and local SEO for roofing, HVAC, plumbing and electrical businesses.",
     path: "/home-services",
@@ -72,9 +101,9 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     ],
   },
   restaurants: {
-    title: "Custom Restaurant POS & Kitchen Display System | Fixed Price",
+    title: "Custom Restaurant POS Development & Kitchen Display",
     description:
-      "A restaurant POS, kitchen display, menu manager and sales dashboard built around how your restaurant works. Fixed price, no per-terminal fees, you own it.",
+      "A restaurant POS, kitchen display, menu manager and sales dashboard in one system. Packages from $1,490, no per-terminal fees, you own the code.",
     path: "/restaurants",
     keywords: [
       "custom restaurant POS",
@@ -86,22 +115,22 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     ],
   },
   book: {
-    title: "Book a Free 20-Minute Call — Muhammad Ubaidullah",
+    title: "Book a Free 20-Minute Call | Ubaid Dev",
     description:
-      "Pick a time for a free 20-minute call about your website, dashboard, restaurant system or automation. You leave with a clear next step, whether or not we work together.",
+      "Pick a time for a free 20-minute video call about your website, dashboard, restaurant system or automation. Leave with a clear next step.",
     path: "/book",
     keywords: ["book a call with a developer", "free project consultation", "hire full stack developer"],
   },
   privacy: {
-    title: "Privacy Notice — Muhammad Ubaidullah",
+    title: "Privacy Notice | Ubaid Dev",
     description: "What this website collects through analytics, the contact form and call booking, and how that information is used.",
     path: "/privacy",
     keywords: [],
   },
   home: {
-    title: "Websites, Brand Design & Local SEO for Clinics and Home-Service Businesses",
+    title: "Websites, Local SEO & Business Systems | Ubaid Dev",
     description:
-      "Get found, look trusted and get chosen. I design your brand, build your website and set up local SEO for clinics, roofing, HVAC and plumbing businesses.",
+      "Independent developer building brand design, websites, local SEO, dashboards and POS systems for clinics, trades and restaurants. Free 20-minute call.",
     path: "/",
     keywords: [
       "clinic website design",
@@ -121,9 +150,9 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     ],
   },
   services: {
-    title: "Website Design, Brand Design & Local SEO Services | Plus Software & AI",
+    title: "Brand, Website & Local SEO Services | Ubaid Dev",
     description:
-      "Brand design, business websites and local SEO for clinics, trades and local businesses, with software, dashboards and AI automation when you need more. Clear scope and starting budgets.",
+      "Brand design, business websites and local SEO for clinics and trades, plus dashboards, POS and AI automation when you need more. Websites from $900.",
     path: "/services",
     keywords: [
       "web development services",
@@ -141,9 +170,9 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     ],
   },
   work: {
-    title: "Selected Work — Websites, Dashboards & Business Systems",
+    title: "Selected Work: Websites, Dashboards & Systems | Ubaid Dev",
     description:
-      "Five real business problems solved: lost retail orders, paper school records, a split restaurant workflow, donor spreadsheets and tax firm sites that did not bring enquiries.",
+      "Five business problems solved: lost retail orders, paper school records, a split restaurant workflow, donor spreadsheets and tax sites with no enquiry path.",
     path: "/work",
     keywords: [
       "full stack developer portfolio",
@@ -155,9 +184,9 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     ],
   },
   about: {
-    title: "About Muhammad Ubaidullah — Developer, Storyteller & Motion Designer",
+    title: "About Muhammad Ubaidullah | Founder of Ubaid Dev",
     description:
-      "Full stack developer, brand storyteller and motion designer in Faisalabad, working remotely with founders and teams on websites, software, scroll-led storytelling and case films.",
+      "Muhammad Ubaidullah, founder of Ubaid Dev: full stack developer and motion designer in Faisalabad, Pakistan, building websites and software remotely.",
     path: "/about",
     keywords: [
       "hire full stack developer",
@@ -172,7 +201,7 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     ],
   },
   contact: {
-    title: "Contact — Free Visibility Audit, Website, Brand or Local SEO Project",
+    title: "Contact Ubaid Dev | Free Visibility Audit",
     description:
       "Ask for a free visibility audit, or start a website, brand design or local SEO project. Talk directly to Muhammad Ubaidullah, the person who builds it.",
     path: "/contact",
@@ -199,7 +228,7 @@ interface CaseStudySeo {
  */
 export const CASE_STUDY_SEO: Record<string, CaseStudySeo> = {
   "ecommerce-platform": {
-    title: "E-Commerce Platform & Custom CMS | Ubaidullah",
+    title: "E-Commerce Platform & Custom CMS | Ubaid Dev",
     description:
       "A retail storefront, inventory workflow, order management and custom CMS built as one connected system.",
     keywords: [
@@ -211,7 +240,7 @@ export const CASE_STUDY_SEO: Record<string, CaseStudySeo> = {
     ],
   },
   "school-management": {
-    title: "School Management System — Four Portals | Ubaidullah",
+    title: "School Management System: Four Portals | Ubaid Dev",
     description:
       "Student, teacher, parent and admin portals sharing attendance, grades and fee workflows, built with role-based access.",
     keywords: [
@@ -223,7 +252,7 @@ export const CASE_STUDY_SEO: Record<string, CaseStudySeo> = {
     ],
   },
   "restaurant-pos": {
-    title: "Restaurant POS & Kitchen Display System | Ubaidullah",
+    title: "Restaurant POS & Kitchen Display System | Ubaid Dev",
     description:
       "Table ordering, a real-time kitchen display, menu CMS and end-of-day revenue reporting in one connected system.",
     keywords: [
@@ -235,7 +264,7 @@ export const CASE_STUDY_SEO: Record<string, CaseStudySeo> = {
     ],
   },
   "donation-dashboard": {
-    title: "Donor CRM & WhatsApp Dashboard | Ubaidullah",
+    title: "Donor CRM & WhatsApp Dashboard | Ubaid Dev",
     description:
       "Donor records, campaign tracking, approved Meta templates and queued WhatsApp messaging in a single dashboard.",
     keywords: [
@@ -247,7 +276,7 @@ export const CASE_STUDY_SEO: Record<string, CaseStudySeo> = {
     ],
   },
   "tax-websites": {
-    title: "Tax Firm Websites — Two Client Builds | Ubaidullah",
+    title: "Tax Firm Websites: Two Client Builds | Ubaid Dev",
     description:
       "Two responsive tax advisory sites with clearer service pages, contact routes and structured page metadata.",
     keywords: [
@@ -302,7 +331,7 @@ export function caseStudyMetadata(slug: string) {
   const seo = CASE_STUDY_SEO[slug]
   const path = `/work/${slug}`
   return createMetadata({
-    title: seo?.title ?? `${project.title} | Ubaidullah`,
+    title: seo?.title ?? `${project.title} | ${BRAND_NAME}`,
     description: seo?.description ?? project.shortDesc,
     path,
     keywords: seo?.keywords ?? project.stack,
@@ -316,27 +345,40 @@ export function caseStudyMetadata(slug: string) {
 /* ------------------------------------------------------------------ */
 
 const PERSON_DESCRIPTION =
-  "Independent full stack developer building business websites, SaaS products, custom dashboards and practical AI automation for founders and teams worldwide."
+  "Muhammad Ubaidullah is a full stack developer in Faisalabad, Pakistan, and the founder of Ubaid Dev. He builds business websites, local SEO, custom dashboards, restaurant POS systems and AI automation for clinics, trades, restaurants and growing teams worldwide."
+
+const BUSINESS_DESCRIPTION =
+  "Ubaid Dev is an independent web development studio run by Muhammad Ubaidullah in Faisalabad, Pakistan. It builds brand design, websites and local SEO for clinics and home-service businesses, custom restaurant POS and kitchen display systems, dashboards, web applications and AI workflow automation, working remotely with clients worldwide."
+
+/**
+ * Profiles that belong to this person and business. Add every real profile
+ * here (Upwork, Clutch, YouTube...) once it uses the same name and links back.
+ */
+const SAME_AS = [GITHUB_URL, LINKEDIN_URL]
+
+const ADDRESS = {
+  "@type": "PostalAddress",
+  addressLocality: "Faisalabad",
+  addressRegion: "Punjab",
+  addressCountry: "PK",
+}
 
 export const personSchema = {
   "@type": "Person",
   "@id": PERSON_ID,
-  name: "Muhammad Ubaidullah",
+  name: PERSON_NAME,
+  alternateName: ["Ubaidullah", "Ubaid"],
   givenName: "Muhammad",
   familyName: "Ubaidullah",
   jobTitle: "Full Stack Developer",
   description: PERSON_DESCRIPTION,
-  url: SITE_URL,
+  url: absoluteUrl("/about"),
   image: absoluteUrl("/images/professional-img.png"),
-  email: `mailto:${CONTACT_EMAIL}`,
+  email: CONTACT_EMAIL,
   telephone: PHONE_E164,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Faisalabad",
-    addressCountry: "PK",
-  },
-  brand: { "@type": "Brand", name: "ubaid.dev" },
-  sameAs: [GITHUB_URL, LINKEDIN_URL],
+  address: ADDRESS,
+  worksFor: { "@id": BUSINESS_ID },
+  sameAs: SAME_AS,
   knowsAbout: [
     "Website development",
     "Business website development",
@@ -368,20 +410,80 @@ export const personSchema = {
   knowsLanguage: ["English"],
 }
 
+export const businessSchema = {
+  "@type": "ProfessionalService",
+  "@id": BUSINESS_ID,
+  name: BRAND_NAME,
+  alternateName: "ubaiddev.digital",
+  description: BUSINESS_DESCRIPTION,
+  url: SITE_URL,
+  logo: absoluteUrl("/logo.png"),
+  image: absoluteUrl("/opengraph-image"),
+  email: CONTACT_EMAIL,
+  telephone: PHONE_E164,
+  address: ADDRESS,
+  areaServed: "Worldwide",
+  founder: { "@id": PERSON_ID },
+  employee: { "@id": PERSON_ID },
+  sameAs: SAME_AS,
+  knowsAbout: [
+    "Clinic website design",
+    "Local SEO",
+    "Google Business Profile optimization",
+    "Website design for roofing, HVAC and plumbing businesses",
+    "Custom restaurant POS development",
+    "Kitchen display systems",
+    "Custom dashboard development",
+    "SaaS and web application development",
+    "AI workflow automation",
+    "Brand design",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "Project enquiries",
+    email: CONTACT_EMAIL,
+    telephone: PHONE_E164,
+    url: absoluteUrl("/contact"),
+    availableLanguage: ["English"],
+    areaServed: "Worldwide",
+  },
+}
+
 export const websiteSchema = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   url: SITE_URL,
-  name: SITE_NAME,
-  alternateName: ["ubaid.dev", "Ubaidullah"],
-  description: PERSON_DESCRIPTION,
-  publisher: { "@id": PERSON_ID },
+  name: BRAND_NAME,
+  alternateName: [PERSON_NAME, "ubaiddev.digital"],
+  description: BUSINESS_DESCRIPTION,
+  publisher: { "@id": BUSINESS_ID },
+  author: { "@id": PERSON_ID },
   inLanguage: "en",
 }
 
 export const siteSchema = {
   "@context": "https://schema.org",
-  "@graph": [personSchema, websiteSchema],
+  "@graph": [personSchema, businessSchema, websiteSchema],
+}
+
+/** The @id a Service gets: its own page carries `#service`, an anchor keeps its anchor. */
+function serviceId(url: string) {
+  return url.includes("#") ? `${SITE_URL}${url}` : `${SITE_URL}${url}#service`
+}
+
+/** WebPage node for a page whose main subject is `mainEntity`. */
+function webPageNode(path: string, name: string, description: string, mainEntity?: string) {
+  return {
+    "@type": "WebPage",
+    "@id": `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    name,
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    ...(mainEntity ? { mainEntity: { "@id": mainEntity } } : { about: { "@id": BUSINESS_ID } }),
+    inLanguage: "en",
+    dateModified: pageUpdated(path).toISOString(),
+  }
 }
 
 interface SeoService {
@@ -525,12 +627,12 @@ const SEO_SERVICES: SeoService[] = [
 function serviceSchema(service: SeoService) {
   return {
     "@type": "Service",
-    "@id": `${SITE_URL}${service.url}`,
+    "@id": serviceId(service.url),
     name: service.name,
     serviceType: service.serviceType,
     description: service.description,
     url: `${SITE_URL}${service.url}`,
-    provider: { "@id": PERSON_ID },
+    provider: { "@id": BUSINESS_ID },
     areaServed: "Worldwide",
     audience: {
       "@type": "BusinessAudience",
@@ -555,7 +657,6 @@ function serviceSchema(service: SeoService) {
               priceCurrency: "USD",
               minPrice: service.minPrice,
             },
-            availability: "https://schema.org/InStock",
             url: `${SITE_URL}${service.url.split("#")[0]}`,
           },
         }
@@ -571,7 +672,7 @@ export const homePageSchema = {
   name: PAGE_SEO.home.title,
   description: PAGE_SEO.home.description,
   isPartOf: { "@id": WEBSITE_ID },
-  about: { "@id": PERSON_ID },
+  about: { "@id": BUSINESS_ID },
   primaryImageOfPage: {
     "@type": "ImageObject",
     url: absoluteUrl("/opengraph-image"),
@@ -579,7 +680,7 @@ export const homePageSchema = {
     height: 630,
   },
   inLanguage: "en",
-  dateModified: SITE_UPDATED.toISOString(),
+  dateModified: pageUpdated("/").toISOString(),
   keywords: PAGE_SEO.home.keywords.join(", "),
 }
 
@@ -594,21 +695,27 @@ export function servicesPageSchema(faqs: readonly { question: string; answer: st
         name: PAGE_SEO.services.title,
         description: PAGE_SEO.services.description,
         isPartOf: { "@id": WEBSITE_ID },
-        about: { "@id": PERSON_ID },
+        about: { "@id": BUSINESS_ID },
         mainEntity: {
           "@type": "OfferCatalog",
           name: "Web development, dashboard, SEO and AI automation services",
           itemListElement: SEO_SERVICES.map((service, index) => ({
             "@type": "ListItem",
             position: index + 1,
-            item: { "@id": `${SITE_URL}${service.url}` },
+            item: { "@id": serviceId(service.url) },
           })),
         },
         inLanguage: "en",
-        dateModified: SITE_UPDATED.toISOString(),
+        dateModified: pageUpdated("/services").toISOString(),
         keywords: PAGE_SEO.services.keywords.join(", "),
       },
-      ...SEO_SERVICES.map(serviceSchema),
+      // Services with their own page are described there (servicePageSchema);
+      // this page only describes the ones that live in its own sections.
+      ...SEO_SERVICES.filter((service) => service.url.includes("#")).map(serviceSchema),
+      breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+      ]),
       {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/services#faq`,
@@ -631,10 +738,14 @@ export const workPageSchema = {
   name: PAGE_SEO.work.title,
   description: PAGE_SEO.work.description,
   isPartOf: { "@id": WEBSITE_ID },
-  about: { "@id": PERSON_ID },
+  about: { "@id": BUSINESS_ID },
   inLanguage: "en",
-  dateModified: SITE_UPDATED.toISOString(),
+  dateModified: pageUpdated("/work").toISOString(),
   keywords: PAGE_SEO.work.keywords.join(", "),
+  breadcrumb: breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Work", path: "/work" },
+  ]),
   mainEntity: {
     "@type": "ItemList",
     numberOfItems: PROJECTS.length,
@@ -650,6 +761,7 @@ export const workPageSchema = {
         image: absoluteUrl(project.coverImage),
         url: absoluteUrl(`/work/${project.slug}`),
         creator: { "@id": PERSON_ID },
+        dateCreated: project.year,
         keywords: [...project.stack, ...project.categories].join(", "),
       },
     })),
@@ -660,77 +772,90 @@ export function caseStudySchema(slug: string) {
   const project = PROJECTS.find((item) => item.slug === slug)
   if (!project) return null
   const seo = CASE_STUDY_SEO[slug]
+  const path = `/work/${slug}`
+  const description = seo?.description ?? project.shortDesc
   return {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    "@id": `${SITE_URL}/work/${slug}#case-study`,
-    name: seo?.title ?? project.title,
-    headline: project.title,
-    description: seo?.description ?? project.shortDesc,
-    url: absoluteUrl(`/work/${slug}`),
-    image: absoluteUrl(project.coverImage),
-    creator: { "@id": PERSON_ID },
-    author: { "@id": PERSON_ID },
-    genre: "Case study",
-    about: project.categories.map((category) => ({
-      "@type": "Thing",
-      name: category,
-    })),
-    keywords: [...project.stack, ...project.categories, project.year].join(", "),
-    isPartOf: { "@id": `${SITE_URL}/work#webpage` },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/work/${slug}#webpage`,
-    },
-    inLanguage: "en",
-    dateModified: SITE_UPDATED.toISOString(),
+    "@graph": [
+      webPageNode(path, seo?.title ?? project.title, description, `${SITE_URL}${path}#case-study`),
+      {
+        "@type": "CreativeWork",
+        "@id": `${SITE_URL}${path}#case-study`,
+        // Same name as on /work, so the entity is described one way everywhere.
+        name: project.title,
+        headline: project.title,
+        description,
+        url: absoluteUrl(path),
+        image: absoluteUrl(project.coverImage),
+        creator: { "@id": PERSON_ID },
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": BUSINESS_ID },
+        genre: "Case study",
+        dateCreated: project.year,
+        about: project.categories.map((category) => ({ "@type": "Thing", name: category })),
+        keywords: [...project.stack, ...project.categories].join(", "),
+        isPartOf: { "@id": `${SITE_URL}/work#webpage` },
+        mainEntityOfPage: { "@id": `${SITE_URL}${path}#webpage` },
+        inLanguage: "en",
+        dateModified: pageUpdated(path).toISOString(),
+      },
+      breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Work", path: "/work" },
+        { name: project.title, path },
+      ]),
+    ],
   }
 }
 
 export const aboutPageSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "@id": `${SITE_URL}/about#webpage`,
-  url: absoluteUrl("/about"),
-  name: PAGE_SEO.about.title,
-  description: PAGE_SEO.about.description,
-  isPartOf: { "@id": WEBSITE_ID },
-  mainEntity: { "@id": PERSON_ID },
-  inLanguage: "en",
-  dateModified: SITE_UPDATED.toISOString(),
-  keywords: PAGE_SEO.about.keywords.join(", "),
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/about#webpage`,
+      url: absoluteUrl("/about"),
+      name: PAGE_SEO.about.title,
+      description: PAGE_SEO.about.description,
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: { "@id": PERSON_ID },
+      inLanguage: "en",
+      dateModified: pageUpdated("/about").toISOString(),
+      keywords: PAGE_SEO.about.keywords.join(", "),
+    },
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "About", path: "/about" },
+    ]),
+  ],
 }
 
 export const contactPageSchema = {
   "@context": "https://schema.org",
-  "@type": "ContactPage",
-  "@id": `${SITE_URL}/contact#webpage`,
-  url: absoluteUrl("/contact"),
-  name: PAGE_SEO.contact.title,
-  description: PAGE_SEO.contact.description,
-  isPartOf: { "@id": WEBSITE_ID },
-  about: { "@id": PERSON_ID },
-  mainEntity: {
-    "@type": "ContactPoint",
-    contactType: "Project enquiries",
-    email: CONTACT_EMAIL,
-    telephone: PHONE_E164,
-    url: absoluteUrl("/contact"),
-    availableLanguage: ["English"],
-    areaServed: "Worldwide",
-  },
-  inLanguage: "en",
-  dateModified: SITE_UPDATED.toISOString(),
-  keywords: PAGE_SEO.contact.keywords.join(", "),
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${SITE_URL}/contact#webpage`,
+      url: absoluteUrl("/contact"),
+      name: PAGE_SEO.contact.title,
+      description: PAGE_SEO.contact.description,
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": BUSINESS_ID },
+      inLanguage: "en",
+      dateModified: pageUpdated("/contact").toISOString(),
+      keywords: PAGE_SEO.contact.keywords.join(", "),
+    },
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Contact", path: "/contact" },
+    ]),
+  ],
 }
 
-/** Static list used by /llms.txt and by future service landing pages. */
-export const LLM_SERVICES = SEO_SERVICES.map(({ name, description, url }) => ({
-  name,
-  description,
-  url: absoluteUrl(url.split("#")[0]),
-}))
-
+/** Static list used by /llms.txt: one entry per URL, no duplicates. */
+export const LLM_SERVICES = SEO_SERVICES.filter((service) => !service.url.includes("#")).map(
+  ({ name, description, url }) => ({ name, description, url: absoluteUrl(url) }),
+)
 
 /* ------------------------------------------------------------------ */
 /* Acquisition pages: service landing pages and restaurants            */
@@ -748,10 +873,16 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
   }
 }
 
+/**
+ * Google no longer shows FAQ rich results (retired for all sites, May 2026).
+ * The markup stays because it mirrors visible Q&A that answer engines read;
+ * do not add FAQPage to new pages expecting a search feature.
+ */
 function faqSchema(id: string, faqs: readonly { question: string; answer: string }[]) {
   return {
     "@type": "FAQPage",
     "@id": `${SITE_URL}${id}#faq`,
+    isPartOf: { "@id": `${absoluteUrl(id)}#webpage` },
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
@@ -763,6 +894,7 @@ function faqSchema(id: string, faqs: readonly { question: string; answer: string
 export function servicePageSchema(page: {
   slug: string
   name: string
+  seoTitle: string
   seoDescription: string
   keywords: string[]
   included: string[]
@@ -772,13 +904,14 @@ export function servicePageSchema(page: {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      webPageNode(path, page.seoTitle, page.seoDescription, serviceId(path)),
       {
         "@type": "Service",
-        "@id": `${SITE_URL}${path}`,
+        "@id": serviceId(path),
         name: page.name,
         description: page.seoDescription,
         url: absoluteUrl(path),
-        provider: { "@id": PERSON_ID },
+        provider: { "@id": BUSINESS_ID },
         areaServed: "Worldwide",
         keywords: page.keywords.join(", "),
         hasOfferCatalog: {
@@ -809,14 +942,15 @@ export function nichePageSchema(
   return {
     "@context": "https://schema.org",
     "@graph": [
+      webPageNode(seo.path, seo.title, seo.description, serviceId(seo.path)),
       {
         "@type": "Service",
-        "@id": `${SITE_URL}${seo.path}`,
-        name: seo.title,
-        serviceType: "Enquiry, booking and follow-up system",
+        "@id": serviceId(seo.path),
+        name: `Website design, brand design and local SEO for ${label.toLowerCase()}`,
+        serviceType: "Website design, brand design and local SEO",
         description: seo.description,
         url: absoluteUrl(seo.path),
-        provider: { "@id": PERSON_ID },
+        provider: { "@id": BUSINESS_ID },
         areaServed: "Worldwide",
         audience: { "@type": "BusinessAudience", audienceType: audience },
       },
@@ -836,14 +970,15 @@ export function restaurantPageSchema(
   return {
     "@context": "https://schema.org",
     "@graph": [
+      webPageNode("/restaurants", PAGE_SEO.restaurants.title, PAGE_SEO.restaurants.description, serviceId("/restaurants")),
       {
         "@type": "Service",
-        "@id": `${SITE_URL}/restaurants`,
+        "@id": serviceId("/restaurants"),
         name: "Custom restaurant POS and kitchen display system",
         serviceType: "Restaurant management software development",
         description: PAGE_SEO.restaurants.description,
         url: absoluteUrl("/restaurants"),
-        provider: { "@id": PERSON_ID },
+        provider: { "@id": BUSINESS_ID },
         areaServed: "Worldwide",
         audience: { "@type": "BusinessAudience", audienceType: "Restaurants, cafés and takeaways" },
         offers: packages.map((item) => ({

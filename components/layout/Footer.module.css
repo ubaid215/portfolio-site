@@ -147,7 +147,7 @@
 .social:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.12); }
 .social:focus-visible { outline: 0.125rem solid #FFFFFF; outline-offset: 0.1875rem; }
 
-.columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+.columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
 .column ul { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
 .columnTitle { margin: 0 0 1rem; color: #FFFFFF; font-size: 1rem; font-weight: 600; }
 /* Padded so each link is an easy target, without looking spaced out. */

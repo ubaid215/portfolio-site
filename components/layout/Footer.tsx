@@ -21,6 +21,14 @@ const COLUMNS = [
     ],
   },
   {
+    title: "What I build",
+    links: [
+      { label: "Websites", href: "/services/website-development" },
+      { label: "Apps & dashboards", href: "/services/saas-development" },
+      { label: "AI automation", href: "/services/ai-automation" },
+    ],
+  },
+  {
     title: "Who I help",
     links: [
       { label: "Clinics", href: "/clinics" },

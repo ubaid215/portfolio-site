@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { PROJECTS } from "@/lib/projects"
 import { SERVICE_PAGES } from "@/lib/service-pages"
-import { SITE_UPDATED, SITE_URL } from "@/lib/seo"
+import { pageUpdated, SITE_URL } from "@/lib/seo"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: {
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return pages.map(({ path, priority, changeFrequency, images }) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: SITE_UPDATED,
+    lastModified: pageUpdated(path),
     changeFrequency,
     priority,
     ...(images ? { images: images.map((image) => `${SITE_URL}${image}`) } : {}),

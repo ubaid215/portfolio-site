@@ -26,7 +26,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "website-development",
     name: "Website development",
-    seoTitle: "Business Website Development for Service Firms | Ubaidullah",
+    seoTitle: "Business Website Development for Service Firms | Ubaid Dev",
     seoDescription:
       "Fast, search-ready business websites with clear service pages and a direct enquiry path. Built in Next.js, handed over with full ownership.",
     keywords: [
@@ -68,7 +68,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "saas-development",
     name: "Web applications & dashboards",
-    seoTitle: "Custom Dashboard & Web App Development | Ubaidullah",
+    seoTitle: "Custom Dashboard & Web App Development | Ubaid Dev",
     seoDescription:
       "Custom dashboards, internal tools and SaaS MVPs with role-based access, reporting and integrations. Fixed scope, weekly demos, full code ownership.",
     keywords: [
@@ -112,7 +112,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "ai-automation",
     name: "AI automation",
-    seoTitle: "AI Workflow Automation with n8n, OpenAI & Claude | Ubaidullah",
+    seoTitle: "AI Workflow Automation with n8n, OpenAI & Claude | Ubaid Dev",
     seoDescription:
       "Automate lead follow-up, enquiry routing and repetitive admin with n8n and AI models, with human review points your team controls.",
     keywords: [

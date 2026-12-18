@@ -99,6 +99,9 @@ export function RotatingHeadline({ lead, endings, interval = 2.8 }: { lead: stri
                   <span key={i} className={s.rotatorChar} data-char>{char === " " ? " " : char}</span>
                 ))}
                 <span className={`${s.rotatorChar} ${s.stop}`} data-char>.</span>
+                {/* Trailing space collapses visually; it keeps the endings apart
+                    as words in the raw HTML that crawlers and AI tools read. */}
+                {" "}
               </span>
             ))}
           </span>
