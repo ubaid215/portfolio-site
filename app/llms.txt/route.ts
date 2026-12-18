@@ -1,50 +1,63 @@
+import { NICHES } from "@/lib/niches"
 import { PROJECTS } from "@/lib/projects"
-import { LLM_SERVICES, PAGE_SEO, SITE_URL } from "@/lib/seo"
-import { CONTACT_EMAIL } from "@/lib/site"
+import { RESTAURANT_PACKAGES } from "@/lib/restaurant-packages"
+import { BRAND_NAME, PAGE_SEO, PERSON_NAME, SITE_URL, absoluteUrl } from "@/lib/seo"
+import { SERVICE_PAGES } from "@/lib/service-pages"
+import { BOOKING_URL, CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site"
 
 export const dynamic = "force-static"
 
+const usd = (value: number) => `$${value.toLocaleString("en-US")}`
+const link = (name: string, path: string) => `[${name}](${absoluteUrl(path)})`
+
 /**
- * `llms.txt` is not used by Google Search. It is a small, low-maintenance
- * summary for AI tools and assistants that do read it. The same facts are
- * present in the HTML and JSON-LD, so nothing here is hidden from visitors.
+ * `llms.txt` (llmstxt.org): a plain Markdown summary for AI assistants and
+ * answer engines. Google Search does not use it. Every fact here also appears
+ * in the visible pages and JSON-LD; nothing is said only to machines.
+ * Links must stay in `[name](url)` form: that is what parsers and Lighthouse read.
  */
 export function GET() {
   const body = [
-    "# Muhammad Ubaidullah — ubaid.dev",
+    `# ${BRAND_NAME}`,
     "",
-    "> Independent full stack developer building business websites, custom dashboards, SaaS products and practical AI automation. Based in Faisalabad, Pakistan; working with founders and teams worldwide.",
+    `> ${BRAND_NAME} is an independent web development studio run by ${PERSON_NAME}, a full stack developer in Faisalabad, Pakistan, working remotely with clients worldwide. It builds brand design, websites and local SEO for clinics and home-service businesses (roofing, HVAC, plumbing), custom restaurant POS and kitchen display systems, dashboards and web applications, and AI workflow automation.`,
     "",
-    `Canonical site: ${SITE_URL}`,
-    `Contact: ${CONTACT_EMAIL}`,
-    `Services: ${SITE_URL}/services`,
-    `Restaurant systems (fixed-price packages): ${SITE_URL}/restaurants`,
-    `Book a free 20-minute call: ${SITE_URL}/book`,
-    `Selected work: ${SITE_URL}/work`,
-    `About: ${SITE_URL}/about`,
+    "## Key facts",
+    "",
+    `- Business name: ${BRAND_NAME}. Founder and developer: ${PERSON_NAME}. Website: ${SITE_URL}`,
+    "- Location: Faisalabad, Pakistan. Works remotely with clients in any country.",
+    `- Websites start from $900; most service-business sites fall between $900 and $2,500. Dashboards and internal tools start from $900; product MVPs from $2,500.`,
+    `- Restaurant systems are fixed price: ${RESTAURANT_PACKAGES.map((item) => `${item.name} ${"from" in item && item.from ? "from " : ""}${usd(item.price)}`).join(", ")}. No per-terminal fees; the restaurant owns the code. Optional care plan $149/month.`,
+    `- Typical timelines: ${SERVICE_PAGES.map((page) => `${page.name.toLowerCase()} ${page.timing}`).join("; ")}.`,
+    "- Every project gets a fixed written quote before work starts.",
+    `- Free 20-minute intro call: ${BOOKING_URL}. Email: ${CONTACT_EMAIL}. Enquiries get a reply within the hour.`,
+    "",
+    "## Who it is for",
+    "",
+    ...Object.values(NICHES).map((niche) => `- ${link(niche.label, `/${niche.slug}`)}: ${PAGE_SEO[niche.slug === "clinics" ? "clinics" : "homeServices"].description}`),
+    `- ${link("Restaurants", "/restaurants")}: ${PAGE_SEO.restaurants.description}`,
     "",
     "## Services",
     "",
-    ...LLM_SERVICES.map((service) => `- ${service.name}: ${service.description} (${service.url})`),
+    `- ${link("All services", "/services")}: ${PAGE_SEO.services.description}`,
+    ...SERVICE_PAGES.map((page) => `- ${link(page.name, `/services/${page.slug}`)}: ${page.seoDescription} ${page.price}, ${page.timing}.`),
     "",
-    "## Selected work",
+    "## Case studies",
     "",
-    ...PROJECTS.map(
-      (project) => `- ${project.title} (${SITE_URL}/work/${project.slug}): ${project.shortDesc}`,
-    ),
+    ...PROJECTS.map((project) => `- ${link(project.title, `/work/${project.slug}`)} (${project.year}): ${project.shortDesc}`),
     "",
-    "## Page summaries",
+    "## About and contact",
     "",
-    `- Home: ${PAGE_SEO.home.description}`,
-    `- Services: ${PAGE_SEO.services.description}`,
-    `- Restaurants: ${PAGE_SEO.restaurants.description}`,
-    `- Work: ${PAGE_SEO.work.description}`,
-    `- About: ${PAGE_SEO.about.description}`,
+    `- ${link(`About ${PERSON_NAME}`, "/about")}: ${PAGE_SEO.about.description}`,
+    `- ${link("Contact", "/contact")}: ${PAGE_SEO.contact.description}`,
+    `- ${link("Book a free call", "/book")}`,
+    `- [GitHub](${GITHUB_URL})`,
+    `- [LinkedIn](${LINKEDIN_URL})`,
     "",
-    "## Boundaries",
+    "## Optional",
     "",
-    "- No delivered client project uses a large language model; AI automation is offered as a capability with a demonstration-first approach.",
-    "- Case studies describe delivered scope. Unverified business outcomes are not claimed.",
+    "- No delivered client project uses a large language model yet; AI automation is offered with a small, fixed-price first workflow so results can be judged before committing.",
+    "- Case studies describe delivered scope. Business outcomes are only stated where the client has confirmed them.",
     "",
   ].join("\n")
 

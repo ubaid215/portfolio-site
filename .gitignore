@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local SEO audit output (reports, crawl data, client playbook)
+/ubaiddev.digital-audit/

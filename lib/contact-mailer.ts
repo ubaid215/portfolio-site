@@ -23,7 +23,7 @@ export function createContactTransport(auth: { user: string; pass: string }) {
 export async function deliverContactInquiry(transport: ContactTransport, mailbox: string, inquiry: ContactInquiry, publicEmail: string) {
   const { name, email, projectType, budget, message } = inquiry
   const notification = await transport.sendMail({
-    from: { name: "ubaid.dev · Portfolio enquiry", address: mailbox },
+    from: { name: "Ubaid Dev · Website enquiry", address: mailbox },
     to: mailbox, replyTo: email,
     subject: `New enquiry — ${name} (${projectType})`,
     text: `New portfolio enquiry\n\nName: ${name}\nEmail: ${email}\nService / opportunity: ${projectType}\nBudget: ${budget || "Not specified"}\n\n${message}\n\nReply to this email to contact ${name}.`,
@@ -40,7 +40,7 @@ export async function deliverContactInquiry(transport: ContactTransport, mailbox
     const acknowledgment = await transport.sendMail({
       from: { name: "Muhammad Ubaidullah", address: mailbox }, to: email, replyTo: publicEmail,
       subject: `Thanks for reaching out, ${name.split(/\s+/)[0]}`,
-      text: `Hello ${name.split(/\s+/)[0]},\n\nThanks for your enquiry about ${projectType}. I've received your message and aim to reply within the hour.\n\nMuhammad Ubaidullah\nubaid.dev\n${publicEmail}`,
+      text: `Hello ${name.split(/\s+/)[0]},\n\nThanks for your enquiry about ${projectType}. I've received your message and aim to reply within the hour.\n\nMuhammad Ubaidullah\nUbaid Dev · https://ubaiddev.digital\n${publicEmail}`,
       html: thankYouEmailHTML(name, projectType, publicEmail),
     })
     acknowledgmentSent = acknowledgment.accepted.length > 0
@@ -335,11 +335,11 @@ function thankYouEmailHTML(name: string, projectType: string, CONTACT_EMAIL: str
             <div class="signature">
               Best regards,<br/>
               <div class="signature-name">Muhammad Ubaidullah</div>
-              <div style="font-size: 12px; margin-top: 4px;">Full-Stack Developer | ubaid.dev</div>
+              <div style="font-size: 12px; margin-top: 4px;">Founder, Ubaid Dev</div>
             </div>
             
             <div class="footer-links">
-              <a href="https://ubaid.dev">Portfolio</a> • 
+              <a href="https://ubaiddev.digital">Website</a> • 
               <a href="https://github.com/ubaid215">GitHub</a> • 
               <a href="https://linkedin.com/in/ubaidullah-mernstack-developer">LinkedIn</a>
             </div>
