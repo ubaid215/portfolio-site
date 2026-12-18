@@ -39,7 +39,7 @@ export function whenIntroDone(start: () => void): () => void {
   }
   const observer = new MutationObserver(() => { if (entranceReady()) fire() })
   observer.observe(root, { attributes: true, attributeFilter: ["data-site-intro", "data-page-enter"] })
-  const fallback = window.setTimeout(fire, 3600)
+  const fallback = window.setTimeout(fire, 2200)
   return () => { observer.disconnect(); window.clearTimeout(fallback) }
 }
 

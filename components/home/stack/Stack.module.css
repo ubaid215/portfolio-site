@@ -281,9 +281,10 @@
 .hero .actions { justify-content: center; margin-top: 2.5rem; }
 
 
+/* Only the headline waits for its masked rise. The lead and actions paint with the
+   first frame (they are the LCP candidates) and just slide into place. */
 @media (prefers-reduced-motion: no-preference) {
-  .heroTitle,
-  .hero [data-hero-fade] { visibility: hidden; animation: heroFallback 0s 6s forwards; }
+  .heroTitle { visibility: hidden; animation: heroFallback 0s 2.5s forwards; }
 }
 
 @keyframes heroFallback { to { visibility: visible; } }
