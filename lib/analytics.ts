@@ -6,6 +6,7 @@ import { sendGAEvent } from "@next/third-parties/google"
 import { GA_MEASUREMENT_ID } from "./site"
 
 export type AnalyticsEvent =
+  | "audit_click"
   | "generate_lead"
   | "contact_submit_error"
   | "book_call_click"

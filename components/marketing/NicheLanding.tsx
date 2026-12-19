@@ -25,7 +25,7 @@ export function NicheLanding({ page }: { page: NichePage }) {
         <h1 id={`${page.slug}-title`} className={styles.title}>{page.title}</h1>
         <p className={styles.lead}>{page.lead}</p>
         <div className={styles.actions}>
-          <Link href="/contact" className={styles.primary} data-track="audit_click" data-track-label={`${track}_hero`}>
+          <Link href="/audit" className={styles.primary} data-track="audit_click" data-track-label={`${track}_hero`}>
             Get a free visibility audit
           </Link>
           <Link href="#system" className={styles.secondary}>See how it works</Link>
@@ -88,8 +88,8 @@ export function NicheLanding({ page }: { page: NichePage }) {
         <div className={styles.proof}>
           <div className={styles.proofImage} data-reveal>
             <Image
-              src="/images/home/palan-01-laptop-and-phone.webp"
-              alt="The Palan IT Consultants website on a laptop and a phone"
+              src="/images/services/tax.webp"
+              alt="Tax firm websites on desktop and mobile"
               fill
               sizes="(max-width: 999px) 90vw, 50vw"
             />
@@ -99,7 +99,6 @@ export function NicheLanding({ page }: { page: NichePage }) {
             <h2 id={`${page.slug}-proof`} className={styles.sectionTitle} data-split>{page.proofTitle}</h2>
             <p>{page.proofBody}</p>
             <div className={styles.actions}>
-              <a href="https://www.palanitconsultants.com.au/" className={styles.secondary} target="_blank" rel="noopener noreferrer">Visit the Palan website</a>
               <Link href="/work/tax-websites" className={styles.secondary}>Tax firm websites</Link>
               <Link href="/work" className={styles.secondary}>All projects</Link>
             </div>
@@ -135,7 +134,7 @@ export function NicheLanding({ page }: { page: NichePage }) {
             <h2>{page.closingTitle}</h2>
             <p>{page.closingBody}</p>
           </div>
-          <Link href="/contact" className={styles.primary} data-track="audit_click" data-track-label={`${track}_closing`}>
+          <Link href="/audit" className={styles.primary} data-track="audit_click" data-track-label={`${track}_closing`}>
             Get my free audit
           </Link>
         </div>

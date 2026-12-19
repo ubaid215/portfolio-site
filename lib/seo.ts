@@ -71,7 +71,7 @@ export interface PageSeo {
  * service + outcome language a buyer actually types when they are ready to hire,
  * and the vertical language the work can honestly support.
  */
-export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact" | "restaurants" | "clinics" | "homeServices" | "book" | "privacy", PageSeo> = {
+export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact" | "audit" | "restaurants" | "clinics" | "homeServices" | "book" | "privacy", PageSeo> = {
   clinics: {
     title: "Clinic Website Design & Local SEO | Dental, Skin, Physio",
     description:
@@ -150,9 +150,9 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     ],
   },
   services: {
-    title: "Brand, Website & Local SEO Services | Ubaid Dev",
+    title: "Website, Booking & Operations Packages | Ubaid Dev",
     description:
-      "Brand design, business websites and local SEO for clinics and trades, plus dashboards, POS and AI automation when you need more. Websites from $900.",
+      "Compare website packages from $900, booking and follow-up systems from $2,500, and operations software from $5,000. See timelines and optional monthly plans.",
     path: "/services",
     keywords: [
       "web development services",
@@ -172,7 +172,7 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
   work: {
     title: "Selected Work: Websites, Dashboards & Systems | Ubaid Dev",
     description:
-      "Five business problems solved: lost retail orders, paper school records, a split restaurant workflow, donor spreadsheets and tax sites with no enquiry path.",
+      "Explore five client projects with product screens, design decisions and workflows for retail, education, restaurants, fundraising and tax advisory firms.",
     path: "/work",
     keywords: [
       "full stack developer portfolio",
@@ -200,10 +200,16 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
       "dashboard developer",
     ],
   },
+  audit: {
+    title: "Free Website & Local Visibility Audit | Ubaid Dev",
+    description: "Get three practical improvements for your website, Google presence and enquiry process in a free written review.",
+    path: "/audit",
+    keywords: ["free website audit", "local visibility audit"],
+  },
   contact: {
-    title: "Contact Ubaid Dev | Free Visibility Audit",
+    title: "Contact Ubaid Dev | Project Enquiries",
     description:
-      "Ask for a free visibility audit, or start a website, brand design or local SEO project. Talk directly to Muhammad Ubaidullah, the person who builds it.",
+      "Discuss a website, booking system or automation project. Talk directly to Muhammad Ubaidullah, the person who builds it.",
     path: "/contact",
     keywords: [
       "hire full stack developer",
@@ -332,7 +338,7 @@ export function caseStudyMetadata(slug: string) {
   const path = `/work/${slug}`
   return createMetadata({
     title: seo?.title ?? `${project.title} | ${BRAND_NAME}`,
-    description: seo?.description ?? project.shortDesc,
+    description: seo?.description ?? project.solution,
     path,
     keywords: seo?.keywords ?? project.stack,
     image: project.coverImage,
@@ -757,7 +763,7 @@ export const workPageSchema = {
         "@type": "CreativeWork",
         "@id": `${SITE_URL}/work/${project.slug}#case-study`,
         name: project.title,
-        description: project.shortDesc,
+        description: project.solution,
         image: absoluteUrl(project.coverImage),
         url: absoluteUrl(`/work/${project.slug}`),
         creator: { "@id": PERSON_ID },
@@ -773,7 +779,7 @@ export function caseStudySchema(slug: string) {
   if (!project) return null
   const seo = CASE_STUDY_SEO[slug]
   const path = `/work/${slug}`
-  const description = seo?.description ?? project.shortDesc
+  const description = seo?.description ?? project.solution
   return {
     "@context": "https://schema.org",
     "@graph": [

@@ -144,7 +144,7 @@
 .viewerHeader h2 { font-size: 1rem; font-weight: 500; line-height: 1.5; }
 .viewerHeader button, .viewerFooter button { width: 44px; height: 44px; display: grid; place-items: center; flex-shrink: 0; background: var(--bg-sub); color: var(--fg); border: 1px solid var(--border-strong); border-radius: var(--radius-md); cursor: pointer; transition: color 400ms, border-color 400ms; }
 .viewerHeader button:hover, .viewerFooter button:hover { color: var(--accent-ink); border-color: var(--accent); }
-.viewerMedia { position: relative; height: min(68dvh, 850px); background: var(--bg-sub); }
+.viewerMedia { position: relative; height: min(55dvh, 850px); background: var(--bg-sub); }
 .viewerFooter { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.5rem; }
 .viewerFooter > div { display: flex; align-items: center; gap: 1rem; }
 .viewerFooter > div > span { font-variant-numeric: tabular-nums; color: var(--fg-muted); font-size: .85rem; }
@@ -164,10 +164,25 @@
   .outcomeBody { margin-left: 0; }
   .viewer { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); }
   .viewerHeader, .viewerFooter { padding: .85rem; }
-  .viewerMedia { height: 57dvh; }
+  .viewerMedia { height: 43dvh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .collageItem button:hover .collageImage img { object-position: top center; }
   .stackCard { position: relative; top: auto !important; }
   .backLink svg, .collageImage img, .collageItem button:hover .collageImage img, .outcomeAction svg, .nextTitle, .cursor { transition: none; }
+}
+
+.tour { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 0; border: 0; background: none; color: var(--accent-ink); font: inherit; font-weight: 500; cursor: pointer; }
+.tour:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.viewerMedia { overflow: auto; }
+.viewerCanvas { position: relative; width: 100%; min-height: 100%; }
+.viewerCanvas img { object-fit: contain; }
+.viewerCaption, .viewerNote { color: var(--fg-sub); line-height: 1.5; margin: 0; padding-inline: clamp(0.85rem, 2vw, 1.5rem); }
+.viewerCaption { padding-bottom: 0.85rem; }
+.viewerNote { padding-top: 0.85rem; font-size: 0.8125rem; }
+.collageItem p { line-height: 1.5; }
+@media (max-width: 420px) {
+  .viewerFooter, .viewerFooter > div { gap: 0.5rem; }
+  .viewerLink { font-size: 0.85rem; }
+  .outcomeAction { padding-inline: 1rem; font-size: 0.92rem; }
 }

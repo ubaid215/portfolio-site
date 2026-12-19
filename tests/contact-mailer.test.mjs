@@ -46,3 +46,14 @@ test("malformed, blank, invalid email, oversized and header-injection payloads a
   assert.equal(result.data.name, "Alex")
   assert.equal(result.data.budget, "")
 })
+
+test("audit notification includes the listing and the reply uses business days", async () => {
+  const messages = []
+  const transport = { sendMail: async mail => { messages.push(mail); return { accepted: [mail.to] } } }
+  const result = validateContactPayload({ intent: "audit", name: "Sam", email: "sam@example.org", link: "https://maps.app.goo.gl/example" })
+  assert.equal(result.ok, true)
+  await deliverContactInquiry(transport, mailbox, result.data, "office@ubaiddev.digital")
+  assert.match(messages[0].html, /maps.app.goo.gl\/example/)
+  assert.match(messages[1].text, /within one business day/)
+  assert.match(messages[1].html, /within one business day/)
+})

@@ -164,16 +164,32 @@ export function ServicesMotion({ children, className }: { children: ReactNode; c
       const pin = root.querySelector<HTMLElement>("[data-services-pin]")
       const rail = root.querySelector<HTMLElement>("[data-services-rail]")
       const cards = q("[data-services-card]")
+      let cancelJump = () => {}
       if (pin && rail) {
         pin.setAttribute("data-pinned", "")
         const distance = () => Math.max(0, rail.scrollWidth - window.innerWidth)
-        gsap.to(rail, {
+        const slide = gsap.to(rail, {
           x: () => -distance(), ease: "none",
           scrollTrigger: {
             trigger: pin, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.8,
             anticipatePin: 1, invalidateOnRefresh: true,
           },
         })
+        // Native fragment scrolling cannot account for the translated horizontal rail.
+        const target = cards.find(card => "#" + card.id === window.location.hash)
+        if (target) {
+          cancelJump = whenIntroDone(() => {
+            void document.fonts.ready.then(() => {
+              const trigger = slide.scrollTrigger
+              if (!root.isConnected || !trigger || !ScrollTrigger.getAll().includes(trigger)) return
+              ScrollTrigger.refresh()
+              const offset = target.offsetLeft - (window.innerWidth - target.offsetWidth) / 2
+              window.scrollTo({ top: trigger.start + gsap.utils.clamp(0, distance(), offset), behavior: "instant" })
+              ScrollTrigger.update()
+              trigger.getTween()?.progress(1)
+            })
+          })
+        }
         // Cards tilt in from the right as the track moves.
         gsap.fromTo(cards, { rotate: 4, y: 40 }, {
           rotate: 0, y: 0, ease: "none", stagger: 0.1,
@@ -195,6 +211,10 @@ export function ServicesMotion({ children, className }: { children: ReactNode; c
         })
       })
       show(0)
+      return () => {
+        cancelJump()
+        pin?.removeAttribute("data-pinned")
+      }
     }, root)
 
     let disposed = false

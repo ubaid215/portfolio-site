@@ -292,6 +292,12 @@ export function Navbar() {
                         </Link>
                       </motion.li>
                     ))}
+                    <motion.li variants={linkItemVariants} className="navbar-sectors">
+                      <Link href="/services#pricing" onClick={closeMenu}>Pricing</Link>
+                      <Link href="/home-services" onClick={closeMenu}>Home services</Link>
+                      <Link href="/restaurants" onClick={closeMenu}>Restaurants</Link>
+                      <Link href="/clinics" onClick={closeMenu}>Clinics</Link>
+                    </motion.li>
                   </motion.ul>
 
                   {/* Preview of the link under the pointer (desktop) */}
@@ -515,6 +521,15 @@ export function Navbar() {
           overflow-y: auto;
           padding: 0.5rem 1.25rem 1.25rem;
         }
+        .navbar-sectors {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0 1.15rem;
+          padding-top: 0.75rem;
+          font-size: 0.9375rem;
+        }
+        .navbar-sectors a { padding-block: 0.65rem; color: var(--accent-ink); }
+        .navbar-sectors a:is(:hover,:focus-visible) { text-decoration: underline; }
         .navbar-panel-links {
           list-style: none;
           margin: 0;

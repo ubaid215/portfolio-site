@@ -19,7 +19,6 @@ import { Navbar } from "@/components/layout/Navbar"
 import { SmoothScroll } from "@/components/layout/SmoothScroll"
 import { PageTransition } from "@/components/layout/PageTransition"
 import { Footer } from "@/components/layout/Footer"
-import { SiteIntro } from "@/components/layout/SiteIntro"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { Analytics } from "@/components/analytics/Analytics"
 import { PERSON_NAME, SITE_NAME, SITE_URL, siteSchema } from "@/lib/seo"
@@ -109,10 +108,9 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    // suppressHydrationWarning: SiteIntro sets data-site-intro on the client.
     <html
       lang="en"
-      data-site-intro="playing"
+      data-site-intro="done"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} ${spaceGrotesk.variable}`}
@@ -121,7 +119,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <JsonLd data={siteSchema} />
         <SmoothScroll />
         <PageTransition />
-        <SiteIntro />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

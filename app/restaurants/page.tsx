@@ -87,11 +87,11 @@ export default function RestaurantsPage() {
           </div>
           <div className={styles.proofCopy}>
             <p className={styles.eyebrow}>Built for a real restaurant</p>
-            <h2 id="restaurants-proof" className={styles.sectionTitle}>One menu. Three screens. Zero copying.</h2>
+            <h2 id="restaurants-proof" className={styles.sectionTitle}>From the till to the kitchen.</h2>
             <p>
-              For a restaurant whose orders kept slipping between the front desk and the kitchen, I built a POS, a real-time kitchen display,
-              a menu manager and a revenue dashboard that all read from one data model. Change a dish once and it updates everywhere.
-              The kitchen marks items ready and the floor sees it instantly.
+              I built a shared order system for a restaurant whose floor and kitchen used separate tools.
+              A server adds dishes to a table, the kitchen marks them ready and the floor team sees the update.
+              Explore the ordering screen, menu and sales dashboard in the case study.
             </p>
             <div className={styles.actions}>
               <Link href="/work/restaurant-pos" className={styles.secondary}>Read the case study</Link>

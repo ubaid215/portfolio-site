@@ -1,3 +1,4 @@
+import { Offers } from "./Offers"
 import type { CSSProperties } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -16,7 +17,7 @@ type ServiceId = (typeof SERVICE_OFFERINGS)[number]["id"]
 
 /** Visual and tone for each service card on the horizontal track. */
 const SERVICE_VISUALS: Record<ServiceId, { tone: Tone; image?: { src: string; alt: string } ; visual?: "flow" | "assistant" | "search" }> = {
-  "website-development": { tone: "cardPaper", image: { src: "/images/services/palan.webp", alt: "The Palan IT Consultants website on a desktop, laptop, tablet and phone" } },
+  "website-development": { tone: "cardPaper", image: { src: "/images/services/tax.webp", alt: "Tax firm websites on a desktop, laptop, tablet and phone" } },
   "saas-development": { tone: "cardInk", image: { src: "/images/services/school.webp", alt: "The school management system dashboards on a laptop, tablet and phone" } },
   "ai-automation": { tone: "cardTint", visual: "flow" },
   "generative-ai": { tone: "cardPaper", visual: "assistant" },
@@ -33,9 +34,9 @@ const BUILDS = [
 
 const PROCESS = [
   { title: "Understand", detail: "Your goals, audience and the way your business works.", deliverable: "A shared brief" },
-  { title: "Shape", detail: "Priorities, scope and an experience we can agree on.", deliverable: "A practical plan" },
-  { title: "Build & review", detail: "Working features, useful feedback and visible progress.", deliverable: "Demos you can review" },
-  { title: "Launch & hand over", detail: "Deployment, ownership, documentation and the next step.", deliverable: "A considered release" },
+  { title: "Shape", detail: "Agree on deliverables, payment milestones and what success looks like.", deliverable: "A fixed written quote" },
+  { title: "Build & review", detail: "Try the key tasks yourself and flag changes before launch.", deliverable: "Demos you can review" },
+  { title: "Launch & hand over", detail: "I test the live system with you and show your team how to use it.", deliverable: "Files, access and instructions" },
 ]
 
 
@@ -97,15 +98,15 @@ export default function ServicesPage() {
 
       <section className={`${styles.container} ${styles.hero}`} aria-labelledby="services-heading" data-services-hero>
         <div className={styles.heroCopy}>
-          <h1 id="services-heading" className={styles.heroHeading} aria-label="Get found. Look trusted. Get chosen.">
+          <h1 id="services-heading" className={styles.heroHeading} aria-label="Get found. Book work. Save time.">
             <span className={styles.heroLine}><span>Get found.</span></span>
-            <span className={styles.heroLine}><span>Look trusted.</span></span>
-            <span className={styles.heroLine}><span>Get <em className={styles.heroAccent}>chosen.</em></span></span>
+            <span className={styles.heroLine}><span>Book work.</span></span>
+            <span className={styles.heroLine}><span>Save <em className={styles.heroAccent}>time.</em></span></span>
           </h1>
-          <p className={styles.heroLead} data-services-split="hero">I design your brand, build your website and set up SEO for Google and AI search, so the people looking for you find you and choose you. When you need more, I build the software and automation behind it.</p>
+          <p className={styles.heroLead} data-services-split="hero">I build websites that help customers request a quote, booking tools that follow up while you work, and dashboards that keep your team on the same page.</p>
           <div className={styles.heroActions}>
             <Link href="/book" className={styles.primaryAction}><RollingText text="Book a free call" /><ArrowUpRight size={18} aria-hidden="true" /></Link>
-            <Link href="#services" className={styles.textLink}><RollingText text="Explore the services" /></Link>
+            <Link href="#pricing" className={styles.textLink}><RollingText text="Compare packages" /></Link>
           </div>
         </div>
         <div className={styles.heroStage} aria-label="Recent websites and software">
@@ -116,8 +117,8 @@ export default function ServicesPage() {
             <Image src="/images/services/ecommerce.webp" alt="E-commerce storefront and dashboard across devices" fill sizes="(max-width: 900px) 70vw, 30vw" />
           </figure>
           <figure className={`${styles.heroCard} ${styles.heroCardFront}`} data-services-hero-card="front">
-            <Image src="/images/services/palan.webp" alt="The Palan IT Consultants website across devices" fill priority sizes="(max-width: 900px) 85vw, 40vw" />
-            <figcaption><span>Palan IT Consultants</span><span>Brand &amp; website</span></figcaption>
+            <Image src="/images/services/tax.webp" alt="Tax firm websites across devices" fill priority sizes="(max-width: 900px) 85vw, 40vw" />
+            <figcaption><span>Tax firms</span><span>Service websites</span></figcaption>
           </figure>
           <svg className={styles.badge} viewBox="0 0 200 200" aria-hidden="true" data-services-badge>
             <defs><path id="services-badge-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
@@ -130,15 +131,17 @@ export default function ServicesPage() {
 
       <div className={styles.ticker} aria-hidden="true">
         <div className={styles.tickerRow} data-services-ticker="left">
-          {Array.from({ length: 2 }).map((_, i) => <span key={i}>Brand design <i>✦</i> Websites <i>✦</i> SaaS <i>✦</i> AI automation <i>✦</i> SEO &amp; AI search <i>✦</i> Digital marketing <i>✦</i>&nbsp;</span>)}
+          {Array.from({ length: 2 }).map((_, i) => <span key={i}>Local search <i>✦</i> Websites <i>✦</i> Bookings <i>✦</i> Follow-ups <i>✦</i> Dashboards <i>✦</i> Automation <i>✦</i>&nbsp;</span>)}
         </div>
       </div>
+
+      <Offers />
 
       <section id="services" className={styles.track} aria-labelledby="services-track-heading" data-services-track>
         <div className={styles.trackPin} data-services-pin>
           <div className={`${styles.container} ${styles.trackHeader}`}>
             <div>
-              <h2 id="services-track-heading" className={styles.sectionHeading} aria-label="Pick what you need now. Add the rest later."><HeadingLine>Pick what you need now.</HeadingLine><HeadingLine>Add the rest later.</HeadingLine></h2>
+              <h2 id="services-track-heading" className={styles.sectionHeading} aria-label="Need just one thing? Individual services."><HeadingLine>Need just one thing?</HeadingLine><HeadingLine>Individual services.</HeadingLine></h2>
             </div>
           </div>
           <ol className={styles.trackList} data-services-rail>
@@ -171,7 +174,7 @@ export default function ServicesPage() {
       <section className={styles.builds} aria-labelledby="services-builds-heading">
         <div className={`${styles.container} ${styles.buildsLayout}`}>
           <div className={styles.buildsIntro}>
-            <h2 id="services-builds-heading" className={styles.sectionHeading} aria-label="Real products. Every screen."><HeadingLine>Real products.</HeadingLine><HeadingLine>Every screen.</HeadingLine></h2>
+            <h2 id="services-builds-heading" className={styles.sectionHeading} aria-label="Client projects. Selected screens."><HeadingLine>Client projects.</HeadingLine><HeadingLine>Selected screens.</HeadingLine></h2>
             <p data-services-split>Websites and software I designed and built, from the storefront customers see to the dashboards the team uses.</p>
             <div className={styles.buildsFrame} aria-hidden="true">
               {BUILDS.map((build, index) => (
@@ -201,8 +204,8 @@ export default function ServicesPage() {
       <section className={styles.processBand} aria-labelledby="services-process-heading" data-services-process>
         <div className={styles.container}>
           <div className={styles.processHeader}>
-            <h2 id="services-process-heading" className={styles.sectionHeading} aria-label="A clear way forward."><HeadingLine>A clear way forward.</HeadingLine></h2>
-            <p data-services-split>One direct working relationship. Clear priorities, working demos and decisions you can follow.</p>
+            <h2 id="services-process-heading" className={styles.sectionHeading} aria-label="How your project works."><HeadingLine>How your project works.</HeadingLine></h2>
+            <p data-services-split>You approve the scope, price and payment milestones up front. I show you working progress and quote any changes before you commit.</p>
           </div>
           <ol className={styles.processSteps}>
             {PROCESS.map((step) => (
@@ -232,11 +235,11 @@ export default function ServicesPage() {
         <span className={styles.closingLight} aria-hidden="true" />
         {/* A faint project mockup sits behind the copy as texture. */}
         <span className={styles.closingMedia} aria-hidden="true">
-          <Image src="/images/home/palan-01-laptop-and-phone.webp" alt="" fill sizes="(max-width: 900px) 100vw, 65vw" className={styles.closingImage} data-services-closing-image />
+          <Image src="/images/services/ecommerce.webp" alt="" fill sizes="(max-width: 900px) 100vw, 65vw" className={styles.closingImage} data-services-closing-image />
         </span>
         <div className={`${styles.container} ${styles.closingInner}`}>
-          <h2 id="services-invitation" className={styles.closingHeading} aria-label="Your next customer is already searching."><HeadingLine>Your next customer</HeadingLine><HeadingLine>is already searching.</HeadingLine></h2>
-          <p className={styles.closingCopy} data-services-split>Let&apos;s make sure they find you. Book a free 20-minute call and leave with a clear plan and a price range, whether we work together or not.</p>
+          <h2 id="services-invitation" className={styles.closingHeading} aria-label="Where should you start?"><HeadingLine>Where should</HeadingLine><HeadingLine>you start?</HeadingLine></h2>
+          <p className={styles.closingCopy} data-services-split>Tell me where customers or staff get stuck. In 20 minutes we’ll identify the first change worth making, even if it’s something you can do yourself.</p>
           <div className={styles.closingActions} data-services-reveal>
             <span className={styles.magnetic} data-services-magnetic><Link href="/book" className={styles.lightAction}><RollingText text="Book a free call" /><ArrowUpRight size={18} aria-hidden="true" /></Link></span>
             <Link href="/contact" className={styles.closingLink}><RollingText text="Or send a message" /></Link>

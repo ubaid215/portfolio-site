@@ -81,7 +81,7 @@ export const NICHES: Record<NichePage["slug"], NichePage> = {
     ],
     proofTitle: "Websites already working for real businesses.",
     proofBody:
-      "I designed and built the website for Palan IT Consultants, and SEO-first websites for two tax firms: clear service pages, fast on a phone and structured to be found. Your clinic's site is built the same way.",
+      "I built websites for two tax firms with clear service pages and a direct path from a mobile search to an enquiry. Your clinic's site is built the same way.",
     steps: [
       { title: "Free visibility audit", detail: "I look at your Google profile, website and brand the way a new patient would. You get a short written report, whether or not you hire me." },
       { title: "Fixed written quote", detail: "What your clinic needs, what each part does and one price. No surprises later." },
@@ -134,7 +134,7 @@ export const NICHES: Record<NichePage["slug"], NichePage> = {
     ],
     proofTitle: "Websites already working for real businesses.",
     proofBody:
-      "I designed and built the website for Palan IT Consultants, and SEO-first websites for two tax firms: clear service pages, fast on a phone and structured to be found. Your site is built the same way.",
+      "I built websites for two tax firms with clear service pages and a direct path from a mobile search to an enquiry. Your site is built the same way.",
     steps: [
       { title: "Free visibility audit", detail: "I look at your Google profile, website and brand the way a homeowner would. You get a short written report, whether or not you hire me." },
       { title: "Fixed written quote", detail: "What your business needs, what each part does and one price. No surprises later." },
