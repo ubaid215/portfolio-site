@@ -115,7 +115,7 @@
 
 /* Booking */
 .bookLayout { display: grid; grid-template-columns: minmax(0,0.8fr) minmax(0,1.4fr); gap: clamp(2rem,4vw,4rem); align-items: start; }
-.bookFrame { width: 100%; min-height: 720px; border: 1px solid var(--border-strong); border-radius: var(--radius-xl); background: var(--bg-sub); }
+.bookFrame { width: 100%; min-width: 0; overflow: auto; min-height: 620px; border: 1px solid var(--border-strong); border-radius: var(--radius-xl); background: var(--bg-sub); }
 
 @media (max-width: 999px) {
   .sectionHeader, .proof, .bookLayout { grid-template-columns: 1fr; }
@@ -132,7 +132,7 @@
   .promise li + li { border-top: 1px solid var(--border); }
   .linkList a { grid-template-columns: 1fr; }
   .linkList svg { display: none; }
-  .bookFrame { min-height: 900px; }
+  .bookFrame { min-height: 480px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::after { transition: none !important; }
