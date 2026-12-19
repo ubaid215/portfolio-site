@@ -255,38 +255,16 @@
 
 .heroTitle { font-size: clamp(2.25rem, 5.6vw, 5.25rem); line-height: 1.12; }
 
-/* The changing words. The first option sits in the flow; the others wait
-   on top of it. Once animated, every option leaves the flow and the slot is
-   sized to the word it shows. A soft jade wash marks what changes. */
-.rotator {
-  position: relative;
-  display: inline-block;
-  padding: 0 0.08em 0.1em;
-  overflow: clip;
-  border-radius: 0.1em;
-  background: rgb(15 135 99 / 0.12);
-  color: var(--jade-700);
-  white-space: nowrap;
-  vertical-align: top;
+.highlight { padding: 0 0.08em; border-radius: 0.1em; background: rgb(15 135 99 / 0.12); color: var(--jade-700); }
+@media (max-width: 640px) {
+  .hero .ascii { opacity: 0.32; }
+  .heroTitle { text-wrap: balance; }
 }
-.rotator[data-live]::before { content: "\200B"; }
-.rotatorWord { display: inline-block; white-space: nowrap; perspective: 8em; }
-.rotatorWord:not([data-active]),
-.rotator[data-live] .rotatorWord { position: absolute; top: 0; left: 0.08em; }
-.rotatorWord:not([data-active]) { visibility: hidden; }
-.rotatorChar { display: inline-block; transform-origin: 50% 50% -0.4em; backface-visibility: hidden; will-change: transform; }
 
 .heroLead { max-width: 34rem; margin: 1.5rem 0 0; color: var(--p-sub); font-size: 1.125rem; line-height: 1.6; }
 
 .hero .actions { justify-content: center; margin-top: 2.5rem; }
 
-
-@media (prefers-reduced-motion: no-preference) {
-  .heroTitle,
-  .hero [data-hero-fade] { visibility: hidden; animation: heroFallback 0s 6s forwards; }
-}
-
-@keyframes heroFallback { to { visibility: visible; } }
 
 /* ── Services ─────────────────────────────────────────────────────────── */
 
@@ -757,3 +735,8 @@
   .audienceNote { display: none; }
   .audiencePreview { display: none; }
 }
+
+.proof { display: flex; flex-wrap: wrap; gap: 0.9rem 2rem; align-items: baseline; margin: 2rem 0; font-size: 0.95rem; }
+.proof span { color: var(--p-muted); }
+.proof a { color: inherit; text-decoration: underline; text-underline-offset: 0.3em; }
+.proof a:is(:hover,:focus-visible) { color: var(--jade-400); }

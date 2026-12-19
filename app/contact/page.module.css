@@ -141,3 +141,17 @@
   .option:hover, .channelCard:hover, :is(a,button).pill:hover { transform: none; }
 }
 @supports not (overflow: clip) { .titleLine { overflow: hidden; } }
+
+.noLink { display: flex; align-items: center; gap: 0.55rem; cursor: pointer; }
+.noLink input { min-height: 0; width: 1.1rem; height: 1.1rem; accent-color: var(--action); }
+.quickFields + .quickLabel { margin-top: 1rem; }
+.quickLabel a { text-decoration: underline; }
+
+.sample { max-width: 46ch; margin-top: 1.5rem; line-height: 1.6; }
+.sample summary { cursor: pointer; color: var(--accent-ink); font-weight: 500; }
+.sample ol { padding-left: 1.3rem; list-style: decimal; }
+.sample p, .sample li { margin-top: 0.85rem; }
+
+@media (max-width: 1200px) {
+  .heroCopy[data-offer] :is(.facts, .pills) { display: none; }
+}

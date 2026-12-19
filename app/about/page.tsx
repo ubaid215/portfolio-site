@@ -5,7 +5,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Download } from "lucide-react"
 import { AboutMotion } from "@/components/about/AboutMotion"
-import { CaseFilm } from "@/components/about/CaseFilm"
 import { Pill } from "@/components/home/stack/Pill"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { PROJECTS } from "@/lib/projects"
@@ -190,23 +189,6 @@ export default function AboutPage() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section className={styles.film} aria-labelledby="about-film">
-        <div className={styles.container}>
-          <div className={styles.filmHeader}>
-            <div>
-              <h2 id="about-film" className={styles.filmHeading} aria-label="Looking good isn't enough."><HeadingLine>Looking good</HeadingLine><HeadingLine><Accent>isn&apos;t enough.</Accent></HeadingLine></h2>
-            </div>
-            <p className={styles.filmCopy} data-about-split>A 30-second case film I wrote, designed and animated for the Palan IT Consultants website. It turns a site launch into a short story: the problem, the plan and the result.</p>
-          </div>
-          <div className={styles.filmStage} data-about-film>
-            <CaseFilm src="/videos/palan-case-film.mp4" poster="/videos/palan-case-film-poster.webp" label="Case film for the Palan IT Consultants website: the problem, the plan and the finished pages" />
-          </div>
-          <div className={styles.filmFooter}>
-            <span>Script · Visual design · Animation · Website</span>
-          </div>
-        </div>
       </section>
 
       <section className={`${styles.container} ${styles.experience}`} aria-labelledby="about-experience">

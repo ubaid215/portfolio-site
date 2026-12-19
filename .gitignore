@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local SEO audit output (reports, crawl data, client playbook)
 /ubaiddev.digital-audit/
+
+# Original portfolio assets retired from public pages
+/.local-archive/

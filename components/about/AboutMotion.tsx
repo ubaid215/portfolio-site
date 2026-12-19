@@ -136,11 +136,6 @@ export function AboutMotion({ children, className }: { children: ReactNode; clas
           scrollTrigger: { trigger: card, start: "top 80%", once: true },
         })
       })
-      // The film grows from an inset card to full width as it rises into view.
-      gsap.fromTo("[data-about-film]", { scale: 0.72, borderRadius: 40, yPercent: 8 }, {
-        scale: 1, borderRadius: 12, yPercent: 0, ease: "none",
-        scrollTrigger: { trigger: "[data-about-film]", start: "top bottom", end: "top 20%", scrub: 0.8 },
-      })
       // Case-study cards rise and fade in while the screenshot settles from a
       // slight zoom. It plays once, then the card stays still.
       root.querySelectorAll<HTMLElement>("[data-about-proof-frame]").forEach((frame) => {

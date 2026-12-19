@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <p>Google Analytics sets cookies. You can block them in your browser settings or with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer" target="_blank">Google Analytics opt-out add-on</a>.</p>
 
         <h2>Contact form</h2>
-        <p>When you send the form, your name, email address, selected service, budget band and message are emailed to me so I can reply. They are not added to a mailing list or shared with anyone else.</p>
+        <p>When you request an audit or send an enquiry, I receive your name, email and the details you provide by email. These may include your website, business location, project goals or budget. I use them to review your business or reply to your enquiry. They are not added to a mailing list or shared with anyone else.</p>
 
         <h2>Booking a call</h2>
         <p>Calls are booked through Cal.com. The details you enter there are processed by Cal.com under its own privacy policy and shared with me so I can hold the meeting.</p>

@@ -267,3 +267,42 @@
 .cursor[data-visible] { scale: 1; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .cursor { display: grid; } }
 
+
+/* Package comparison and optional support */
+.pricing, .plans { padding-top: clamp(4rem,7vw,7rem); scroll-margin-top: 4rem; }
+.offerIntro { max-width: 70ch; margin: 1.35rem 0 2rem; color: var(--fg-sub); line-height: 1.65; }
+.offerIntro a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.packages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem,2vw,2rem); }
+.package { display: flex; flex-direction: column; padding: clamp(1.4rem,2.2vw,2.25rem); border-radius: 1.75rem; gap: 1.15rem; }
+.package h3, .plan strong, .estimate strong { font: 500 clamp(1.65rem,2.25vw,2.4rem)/1.08 var(--font-display); letter-spacing: -0.045em; }
+.package h3 { min-height: 2.16em; margin: 0; text-wrap: balance; }
+.package p, .package ul, .plan span { margin: 0; color: var(--fg-sub); line-height: 1.55; }
+.package .goal { color: var(--accent-ink); font-weight: 500; font-size: 0.9rem; }
+.estimate { border-top: 1px solid var(--border-strong); padding-top: 1.25rem; font-size: 0.9rem; }
+.estimate strong { display: block; margin-bottom: 0.4rem; }
+.package ul { list-style: none; padding: 0; font-size: 0.95rem; }
+.package li { display: flex; gap: 0.6rem; margin-bottom: 0.6rem; }
+.package li svg { flex: none; color: var(--accent-ink); margin-top: 0.22rem; }
+.package .primaryAction { margin-top: auto; align-self: flex-start; }
+.plan { display: grid; grid-template-columns: 1fr 2.6fr 1.1fr auto; gap: 2rem; align-items: center; padding: 1.8rem 0; border-top: 1px solid var(--border-strong); color: var(--fg); text-decoration: none; }
+.plan:last-child { border-bottom: 1px solid var(--border-strong); }
+.plan b { font-weight: 500; text-align: right; }
+.plan:is(:hover,:focus-visible) { color: var(--accent-ink); }
+@media (max-width: 980px) {
+  .packages { grid-template-columns: 1fr; }
+  .package h3 { min-height: 0; }
+  .plan { grid-template-columns: 1fr auto; gap: 0.8rem; }
+  .plan span { grid-area: 2 / 1 / auto / -1; }
+  .plan b { text-align: left; }
+  .plan svg { grid-area: 1 / 2; }
+}
+
+@media (min-width: 981px) {
+  @supports (grid-template-rows: subgrid) {
+    .packages { row-gap: 1.15rem; }
+    .package { display: grid; grid-row: span 7; grid-template-rows: subgrid; }
+    .package .primaryAction { justify-self: start; }
+  }
+}
+
+.example { justify-self: start; align-self: start; font-size: 0.925rem; line-height: 1.5; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.22em; }

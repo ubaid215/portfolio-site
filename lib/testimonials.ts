@@ -45,3 +45,8 @@ export const TESTIMONIALS: Testimonial[] = [
     story: "Finaccont is my accounting software: a product focused on making everyday financial work easier to understand and manage through a clear interface.",
   },
 ]
+
+// Never use the internal project notes as a substitute for a customer quote.
+export function publishedFeedback(entries: Testimonial[]) {
+  return entries.filter(client => !client.product && client.quote?.trim())
+}

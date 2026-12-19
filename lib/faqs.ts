@@ -6,12 +6,27 @@ export const SERVICE_FAQS = [
   {
     question: "What will it cost?",
     answer:
-      "Websites and dashboards start from $900, booking systems from $1,200 and product MVPs from $2,500. After a free call you get a fixed quote, so the price is agreed before any work starts. Anything new you add later is quoted first.",
+      "The five-page website package starts at $900. If you only need one tool, standalone dashboards start at $900, booking systems at $1,200 and product MVPs at $2,500. After a free call you get a fixed quote, so the price is agreed before any work starts. Anything new you add later is quoted first.",
   },
   {
     question: "How soon can it go live?",
     answer:
-      "Most websites go live in 2 to 5 weeks. Business systems take 3 to 8, software products 6 to 14. Your quote includes the timeline, and you see working progress along the way, not only at the end.",
+      "Allow 2–3 weeks for the business website, 4–6 weeks for the customer acquisition system and 8–14 weeks or more for connected operations software. Your quote includes the timeline, and you see working progress along the way, not only at the end.",
+  },
+  {
+    question: "Can you work with the tools I already use?",
+    answer:
+      "Yes, where they support the connection you need. I check your existing site, calendar or CRM first. If a small change solves the problem, I’ll quote that separately.",
+  },
+  {
+    question: "What if the scope changes?",
+    answer:
+      "We agree on what each milestone includes, how you’ll review it and when payment is due. If you ask for something extra, I’ll explain its cost and effect on the timeline before you decide.",
+  },
+  {
+    question: "What do I own and what costs extra?",
+    answer:
+      "We list the files, account access and documentation you’ll receive in the agreement. After final payment I hand those over. Hosting, third-party subscriptions and any ongoing work are listed separately.",
   },
   {
     question: "Will customers find me on Google?",

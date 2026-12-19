@@ -55,7 +55,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     price: "From $900",
     timing: "2–5 weeks",
-    priceNote: "Fixed quote after a short call. Most service-business sites fall between $900 and $2,500 depending on page count and content.",
+    priceNote: "The business website package covers up to five pages for $900–$1,500 in 2–3 weeks. Larger sites are quoted separately. For local search, booking and automated follow-up together, the customer acquisition system starts at $2,500.",
     proof: [
       { slug: "tax-websites", note: "Two tax advisory sites with dedicated service pages, structured metadata and direct enquiry routes." },
     ],
@@ -97,7 +97,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     price: "From $900",
     timing: "3–14 weeks",
-    priceNote: "Dashboards and internal tools start from $900 (3–7 weeks). Product MVPs start from $2,500 (6–14 weeks). The fixed quote follows the agreed scope.",
+    priceNote: "A standalone dashboard starts at $900 (3–7 weeks), a product MVP at $2,500 (6–14 weeks). For a connected operations system with workflows, integrations and training, allow $5,000 or more and at least 8 weeks.",
     proof: [
       { slug: "school-management", note: "Four role-based portals sharing attendance, grades and fee workflows." },
       { slug: "ecommerce-platform", note: "Inventory, orders and sales reporting replacing spreadsheets and WhatsApp orders." },

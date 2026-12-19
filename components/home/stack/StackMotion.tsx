@@ -1,7 +1,7 @@
 "use client"
 
 import { useLayoutEffect, useRef, type ReactNode } from "react"
-import { gsap, ScrollTrigger, MOTION_OK, setupReveals, whenIntroDone } from "@/lib/scroll-motion"
+import { gsap, ScrollTrigger, MOTION_OK, setupReveals } from "@/lib/scroll-motion"
 import s from "./Stack.module.css"
 
 /**
@@ -173,7 +173,6 @@ export function StackMotion({ children }: { children: ReactNode }) {
     const root = rootRef.current
     if (!root) return
     const media = gsap.matchMedia()
-    let stopIntroWait = () => {}
 
     /* Journey line: built for every visitor (with reduced motion it simply
        shows in full), and rebuilt whenever the section changes size. */
@@ -197,19 +196,6 @@ export function StackMotion({ children }: { children: ReactNode }) {
     ScrollTrigger.addEventListener("refresh", rebuildAll)
 
     media.add(MOTION_OK, () => {
-      /* Hero entrance */
-      const title = root.querySelector<HTMLElement>("[data-hero-title]")
-      const fades = root.querySelectorAll<HTMLElement>("[data-hero-fade]")
-      /* Each phrase rises inside its own mask. The headline is not split
-         by script, so its words and spaces are never touched. */
-      const phrases = root.querySelectorAll<HTMLElement>("[data-hero-phrase]")
-      gsap.set(phrases, { yPercent: 110 })
-      stopIntroWait = whenIntroDone(() => {
-        const intro = gsap.timeline({ defaults: { ease: "expo.out" } })
-        if (title) intro.set(title, { visibility: "visible" }).to(phrases, { yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.1)
-        intro.fromTo(fades, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1 }, 0.5)
-      })
-
       /* Work: each image opens from the bottom edge as the row arrives,
          settling from a slight zoom. */
       root.querySelectorAll<HTMLElement>("[data-shot-media]").forEach((media) => {
@@ -449,7 +435,6 @@ export function StackMotion({ children }: { children: ReactNode }) {
 
     return () => {
       disposed = true
-      stopIntroWait()
       journeyObserver.disconnect()
       ScrollTrigger.removeEventListener("refresh", rebuildAll)
       media.revert()

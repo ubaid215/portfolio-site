@@ -4,11 +4,10 @@ import Image from "next/image"
 import Link from "next/link"
 import type { CSSProperties, ReactNode } from "react"
 import { PROJECTS } from "@/lib/projects"
-import { TESTIMONIALS } from "@/lib/testimonials"
+import { publishedFeedback, TESTIMONIALS } from "@/lib/testimonials"
 import { AsciiField } from "./AsciiField"
 import { JourneyLine, JourneyPoint } from "./JourneyLine"
 import { Arrow, Pill } from "./Pill"
-import { RotatingHeadline } from "./RotatingHeadline"
 import s from "./Stack.module.css"
 
 /* The homepage as a deck of rounded panels that slide over each other while
@@ -28,7 +27,7 @@ function Label({ children }: { children: ReactNode }) {
 }
 
 /* An underlined link. On hover or focus its letters roll over one after
-   another, the same drum motion as the changing headline. The real text is
+   another. The real text is
    kept for screen readers; the rolling copies are hidden from them. */
 function TextLink({ href, children }: { href: string; children: ReactNode }) {
   if (typeof children !== "string") return <Link href={href} className={s.textLink}>{children}</Link>
@@ -67,31 +66,22 @@ function Panel({ tone, id, label, children, className, flow }: { tone: "ink" | "
 
 /* ── Hero ─────────────────────────────────────────────────────────────── */
 
-/* Business outcomes, one per service: local SEO, website, POS, dashboard,
-   and all of it together. Only the ending changes. */
-const HERO_LEAD = "Built to bring you"
-const HERO_ENDINGS = ["more calls", "more bookings", "faster checkouts", "your hours back", "repeat customers"]
-
 export function StackHero() {
   return (
     <Panel tone="paper" label="Introduction" className={s.heroPanel}>
       <div className={s.hero} data-hero>
         <AsciiField className={s.ascii} />
         <div className={s.heroText} data-hero-text>
-          <h1
-            className={s.heroTitle}
-            data-hero-title
-            aria-label={`${HERO_LEAD} ${HERO_ENDINGS.slice(0, -1).join(", ")} and ${HERO_ENDINGS.at(-1)}.`}
-          >
-            <RotatingHeadline lead={HERO_LEAD} endings={HERO_ENDINGS} />
+          <h1 className={s.heroTitle}>
+            Win more customers.<br />Spend less time on <span className={s.highlight}>admin.</span>
           </h1>
-          <p className={s.heroLead} data-hero-fade>
-            Get found on Google, turn visits into bookings, and run sales, stock and staff from one
-            screen. A straightforward process. A clearly defined investment.
+          <p className={s.heroLead}>
+            I help service businesses turn local searches into enquiries, follow up automatically
+            and manage bookings without copying details between tools.
           </p>
-          <div className={s.actions} data-hero-fade>
-            <Pill href="/contact">Get my free audit</Pill>
-            <TextLink href="/work">See what I build</TextLink>
+          <div className={s.actions}>
+            <Pill href="/audit">Get my free audit</Pill>
+            <TextLink href="/services#pricing">Compare packages</TextLink>
           </div>
         </div>
       </div>
@@ -134,10 +124,10 @@ const SERVICE_ICONS: Record<string, ReactNode> = {
 }
 
 const SERVICES = [
-  { id: "websites", title: "Websites", tag: "Turn visits into enquiries", body: "Designed and built to load fast on a phone and make the next step obvious: call, book or ask for a quote.", includes: ["Logo & brand", "Design & build", "Phone first", "Booking & quote forms"], href: "/services#services-build" },
-  { id: "seo", title: "SEO & AI search", tag: "Show up when they search", body: "Found on Google and in AI answers like ChatGPT: a complete Google profile, a page for every service and area you cover, and a simple way to collect reviews.", includes: ["Google Business Profile", "Service & area pages", "AI-ready content", "Reviews"], href: "/services#services-grow" },
-  { id: "dashboards", title: "Dashboards", tag: "See it all on one screen", body: "Sales, bookings, stock and staff in one place, so you stop chasing numbers across five spreadsheets.", includes: ["Live numbers", "Reports", "Staff access"], href: "/services#services-automate" },
-  { id: "pos", title: "POS systems", tag: "Sell faster at the counter", body: "A till made for how you sell: quick checkout, stock that updates itself and end-of-day totals that add up.", includes: ["Checkout", "Stock", "Receipts", "Daily reports"], href: "/services#services-automate" },
+  { id: "websites", title: "Websites", tag: "Turn visits into enquiries", body: "Designed and built to load fast on a phone and make the next step obvious: call, book or ask for a quote.", includes: ["Logo & brand", "Design & build", "Phone first", "Booking & quote forms"], href: "/services/website-development" },
+  { id: "seo", title: "SEO & AI search", tag: "Show up when they search", body: "Help nearby customers find the right service with a complete Google profile, local pages and a simple way to ask for reviews.", includes: ["Google Business Profile", "Service & area pages", "AI-ready content", "Reviews"], href: "/services#seo" },
+  { id: "dashboards", title: "Dashboards", tag: "See it all on one screen", body: "Sales, bookings, stock and staff in one place, so you stop chasing numbers across five spreadsheets.", includes: ["Live numbers", "Reports", "Staff access"], href: "/services/saas-development" },
+  { id: "pos", title: "POS systems", tag: "Sell faster at the counter", body: "A till made for how you sell: quick checkout, stock that updates itself and end-of-day totals that add up.", includes: ["Checkout", "Stock", "Receipts", "Daily reports"], href: "/restaurants" },
 ]
 
 /* Hover photos live at /public/images/services/{id}.webp (.jpg or .png
@@ -157,12 +147,20 @@ export function StackServices() {
     <div id="services" className={s.block}>
       <div className={s.head}>
         <div>
-          <h2 className={s.title} data-split>Found, chosen<br />and easy to run<Stop /></h2>
+          <h2 className={s.title} data-split>Where are you<br />losing work?<Stop /></h2>
         </div>
         <div className={s.aside} data-reveal>
-          <p>Each part works on its own and better together. The website brings the bookings, the bookings fill the dashboard, and the till keeps the numbers right.</p>
-          <TextLink href="/services">All services and prices</TextLink>
+          <p>A missed call, a buried quote request or an order copied twice. Start with the part of your day that costs you the most.</p>
+          <TextLink href="/services">See services and prices</TextLink>
         </div>
+      </div>
+      <div className={s.proof}>
+        <span>Explore client work</span>
+        <Link href="/work/tax-websites">Two tax firm websites</Link>
+        <Link href="/work/restaurant-pos">Table orders and kitchen tickets</Link>
+        <Link href="/work/ecommerce-platform">Product listings and stock</Link>
+        <Link href="/work/donation-dashboard">Donor follow-up</Link>
+        <Link href="/work/school-management">School portals</Link>
       </div>
       <ul className={s.serviceList} data-reveal-group data-service-list>
         {photos.length > 0 && (
@@ -207,10 +205,10 @@ export function StackServices() {
    you scroll (see StackMotion); on phones, and with reduced motion, it is a
    row you swipe. */
 const WORK = [
-  { name: "Palan IT Consultants", kind: "Brand and website for an IT consultancy in Canberra", image: "/images/mockups/palan-it.webp", href: "https://www.palanitconsultants.com.au/", external: true },
-  { name: "Tax Praxis", kind: "A tax firm website built to turn visits into enquiries", image: "/images/mockups/tax-websites.webp", href: "/work/tax-websites", external: false },
-  { name: "Restaurant POS", kind: "Ordering, a kitchen screen and daily takings in one system", image: "/images/mockups/restaurant-pos.webp", href: "/work/restaurant-pos", external: false },
-  { name: "School management", kind: "Attendance, fees and grades for staff, students and parents", image: "/images/mockups/school-management.webp", href: "/work/school-management", external: false },
+  { name: "Tax Praxis", kind: "Service pages and enquiry forms for two tax firms", image: "/images/mockups/tax-websites.webp", href: "/work/tax-websites" },
+  { name: "Restaurant POS", kind: "Ordering, a kitchen screen and daily takings in one system", image: "/images/mockups/restaurant-pos.webp", href: "/work/restaurant-pos" },
+  { name: "E-commerce platform", kind: "A storefront with connected orders and stock reporting", image: "/images/mockups/ecommerce-platform.webp", href: "/work/ecommerce-platform" },
+  { name: "School management", kind: "Attendance, fees and grades for staff, students and parents", image: "/images/mockups/school-management.webp", href: "/work/school-management" },
 ]
 
 export function StackWork() {
@@ -218,10 +216,10 @@ export function StackWork() {
     <div id="work" className={`${s.block} ${s.blockWide}`}>
       <div className={s.head}>
         <div>
-          <h2 className={s.title} data-split>Websites and systems<br />I designed and built<Stop /></h2>
+          <h2 className={s.title} data-split>Client projects<br />you can explore<Stop /></h2>
         </div>
         <div className={s.aside} data-reveal>
-          <p>Real projects for real businesses: websites that bring in enquiries, and the systems that run a restaurant and a school.</p>
+          <p>Open a project to see the brief, the screens I built and how the different parts work together.</p>
           <TextLink href="/work">All projects</TextLink>
         </div>
       </div>
@@ -229,8 +227,7 @@ export function StackWork() {
         <div className={s.workSticky} data-gallery>
           <div className={s.workTrack} data-work-track>
             {WORK.map((item) => (
-              <a key={item.name} href={item.href} className={s.shot} data-gallery-item
-                {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              <Link key={item.name} href={item.href} className={s.shot} data-gallery-item>
                 <span className={s.shotMedia} data-shot-media>
                   <span className={s.shotImage} data-shot-image>
                     <Image src={item.image} alt="" fill sizes="(max-width: 767px) 85vw, 60vw" />
@@ -238,7 +235,7 @@ export function StackWork() {
                 </span>
                 <span className={s.shotName}>{item.name}</span>
                 <span className={s.shotKind}>{item.kind}</span>
-              </a>
+              </Link>
             ))}
           </div>
           <div className={s.galleryMore}>
@@ -259,12 +256,12 @@ export function StackWork() {
 /* Each step's illustration is a flat 2D unDraw scene recoloured to jade
    (public/images/journey, MIT licence notes alongside). */
 const STEPS = [
-  { id: "audit", phase: "Discover", title: "Free business audit", body: "A fresh look at your online presence, Google visibility, website, and customer experience. You'll receive a practical report showing what's working, what's missing, and where opportunities exist." },
+  { id: "audit", phase: "Discover", title: "Free business audit", body: "I check your Google presence and try to contact you from a phone. You get three improvements in writing, in order of priority." },
   { id: "quote", phase: "Define", title: "Scope & fixed price", body: "A clear breakdown of what needs to be built, how it will work, and what it will cost. Everything is agreed in writing before development begins." },
   { id: "design", phase: "Design", title: "Plan the experience", body: "A design shaped around your brand, services, and customers. Every important page and screen is presented for your approval before moving forward." },
   { id: "build", phase: "Build", title: "Bring it to life", body: "Your website, booking experience, ordering system, or custom dashboard, developed to work smoothly across devices and fit the way your business operates." },
   { id: "found", phase: "Get found", title: "Build your visibility", body: "Your Google Business Profile, local search presence, and service pages are optimised to help the right customers discover your business." },
-  { id: "launch", phase: "Launch", title: "Go live with confidence", body: "Everything is tested, connected, and ready to go. After launch, support is available for updates, fixes, and ongoing improvements under an agreed arrangement." },
+  { id: "launch", phase: "Launch", title: "Go live with confidence", body: "We test the key tasks together. You get the agreed files, account access and instructions. Monthly support is optional." },
 ]
 
 export function StackJourney() {
@@ -275,9 +272,9 @@ export function StackJourney() {
       <div className={`${s.block} ${s.journeyProcess}`} data-process>
         <JourneyPoint className={s.journeyStart} />
         <div className={s.journeyIntro}>
-          <h2 className={s.title} data-split>From first conversation to launch<br />— one clear process<Stop /></h2>
-          <p data-reveal>A straightforward six-step process, one point of contact, and a fixed project price agreed upfront. No guesswork, no unnecessary complexity.</p>
-          <div data-reveal><TextLink href="/contact">Start with the free audit</TextLink></div>
+          <h2 className={s.title} data-split>From first call<br />to handover<Stop /></h2>
+          <p data-reveal>Work directly with me. You approve the scope, price and milestones before I build, then review the work as it takes shape.</p>
+          <div data-reveal><TextLink href="/audit">Start with the free audit</TextLink></div>
         </div>
         <ol className={s.journeySteps}>
           {STEPS.map((step, index) => (
@@ -312,7 +309,7 @@ export function StackWhy() {
   return (
     <div className={s.why} data-why>
       <figure className={`${s.whyPhoto} ${s.whyLeft}`} data-why-left>
-        <Image src="/images/home/palan-03-page-stack.webp" alt="Pages from the Palan IT Consultants website" fill sizes="(max-width: 767px) 60vw, 28vw" />
+        <Image src="/images/services/tax.webp" alt="Tax firm websites across devices" fill sizes="(max-width: 767px) 60vw, 28vw" />
       </figure>
       <figure className={`${s.whyPhoto} ${s.whyRight}`} data-why-right>
         <Image src="/images/home/hero-phone-leaves.webp" alt="" fill sizes="(max-width: 767px) 60vw, 28vw" />
@@ -377,14 +374,7 @@ export function StackAudience() {
 
 /* ── The jade panel: the work as a tilted wall ────────────────────────── */
 
-const WALL = [
-  "/images/home/palan-05-home-browser.webp",
-  ...PROJECTS.slice(0, 3).map((project) => project.coverImage),
-  "/images/home/palan-02-three-phones.webp",
-  "/images/home/palan-08-mobile-sections.webp",
-  ...PROJECTS.slice(3).map((project) => project.coverImage),
-  "/images/home/palan-03-page-stack.webp",
-]
+const WALL = [...WORK.map(item => item.image), ...PROJECTS.map(project => project.coverImage)]
 
 export function StackWall() {
   const columns = [0, 1, 2].map((column) => WALL.filter((_, index) => index % 3 === column))
@@ -393,7 +383,7 @@ export function StackWall() {
       <div className={s.wallText}>
         <Label>Recent work</Label>
         <h2 className={s.wallTitle} data-split>Real businesses,<br />running on what I built<Stop /></h2>
-        <p>Real projects for real businesses: websites that bring in enquiries, and the systems that run a restaurant and a school.</p>
+        <p>Open a project to see the brief, the screens I built and how the different parts work together.</p>
         <Pill href="/work">All projects</Pill>
       </div>
       <div className={s.wall} aria-hidden="true">
@@ -413,23 +403,25 @@ export function StackWall() {
 
 /* ── Client stories ───────────────────────────────────────────────────── */
 
+export const approvedFeedback = publishedFeedback(TESTIMONIALS)
+
 export function StackClients() {
   return (
     <div className={s.block}>
       <div className={s.head}>
         <div>
-          <h2 className={s.title} data-split>Client stories<Stop /></h2>
+          <h2 className={s.title} data-split>In my clients’ words<Stop /></h2>
         </div>
       </div>
       <div className={s.clientRow} data-reveal-group>
-        {TESTIMONIALS.map((client) => (
+        {approvedFeedback.map((client) => (
           <article key={client.id} className={s.clientCard} data-reveal>
             <span className={s.clientContext}>{client.context}</span>
             <h3>{client.name}</h3>
-            {client.quote ? <blockquote>{client.quote}</blockquote> : <p>{client.story}</p>}
+            <blockquote>{client.quote}</blockquote>
             {client.link
               ? <TextLink href={client.link.href}>{client.link.label}</TextLink>
-              : <span className={s.clientNote}>{client.product ? "My own product" : "Client work"}</span>}
+              : <span className={s.clientNote}>Client work</span>}
           </article>
         ))}
       </div>
@@ -449,7 +441,7 @@ export function StackContact() {
         you a short written plan. It&apos;s yours to keep, whether or not you hire me.
       </p>
       <div className={s.actions}>
-        <Pill href="/contact">Get my free audit</Pill>
+        <Pill href="/audit">Get my free audit</Pill>
         <TextLink href="/book">Or book a call</TextLink>
       </div>
     </div>

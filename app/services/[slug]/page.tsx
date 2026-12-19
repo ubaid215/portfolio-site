@@ -85,7 +85,7 @@ export default async function ServicePage({ params }: Props) {
         <section className={`${styles.container} ${styles.section}`} aria-labelledby="service-proof">
           <div className={styles.sectionHeader}>
             <h2 id="service-proof" className={styles.sectionTitle}>Work behind the offer.</h2>
-            <p>Delivered projects that use the same skills. Each case study separates what was built from results that still need client data to confirm.</p>
+            <p>See how I handled similar tasks for other businesses. Open a project to inspect the screens and follow the workflow.</p>
           </div>
           <div className={styles.proofList}>
             {proof.map(({ project, note }) => (

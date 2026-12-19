@@ -14,9 +14,9 @@ export function Analytics() {
   useEffect(() => {
     if (!GA_MEASUREMENT_ID) return
     const onClick = (event: MouseEvent) => {
-      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-track]") : null
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-track], a[href="/audit"]') : null
       if (!target) return
-      trackEvent(target.dataset.track as AnalyticsEvent, {
+      trackEvent((target.dataset.track ?? "audit_click") as AnalyticsEvent, {
         label: target.dataset.trackLabel ?? "",
         page: window.location.pathname,
       })

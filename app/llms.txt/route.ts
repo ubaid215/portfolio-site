@@ -1,3 +1,4 @@
+import { MONTHLY_PLANS, PROJECT_OFFERS } from "@/lib/offers"
 import { NICHES } from "@/lib/niches"
 import { PROJECTS } from "@/lib/projects"
 import { RESTAURANT_PACKAGES } from "@/lib/restaurant-packages"
@@ -26,16 +27,21 @@ export function GET() {
     "",
     `- Business name: ${BRAND_NAME}. Founder and developer: ${PERSON_NAME}. Website: ${SITE_URL}`,
     "- Location: Faisalabad, Pakistan. Works remotely with clients in any country.",
-    `- Websites start from $900; most service-business sites fall between $900 and $2,500. Dashboards and internal tools start from $900; product MVPs from $2,500.`,
+    `- Standalone dashboards and internal tools start from $900; product MVPs from $2,500.`,
     `- Restaurant systems are fixed price: ${RESTAURANT_PACKAGES.map((item) => `${item.name} ${"from" in item && item.from ? "from " : ""}${usd(item.price)}`).join(", ")}. No per-terminal fees; the restaurant owns the code. Optional care plan $149/month.`,
     `- Typical timelines: ${SERVICE_PAGES.map((page) => `${page.name.toLowerCase()} ${page.timing}`).join("; ")}.`,
     "- Every project gets a fixed written quote before work starts.",
-    `- Free 20-minute intro call: ${BOOKING_URL}. Email: ${CONTACT_EMAIL}. Enquiries get a reply within the hour.`,
+    `- Free 20-minute intro call: ${BOOKING_URL}. Email: ${CONTACT_EMAIL}. Enquiries get a reply within one business day.`,
     "",
     "## Who it is for",
     "",
     ...Object.values(NICHES).map((niche) => `- ${link(niche.label, `/${niche.slug}`)}: ${PAGE_SEO[niche.slug === "clinics" ? "clinics" : "homeServices"].description}`),
     `- ${link("Restaurants", "/restaurants")}: ${PAGE_SEO.restaurants.description}`,
+    "",
+    "## Packages and optional support (USD)",
+    "",
+    ...PROJECT_OFFERS.map(offer => `- ${link(offer.name, "/services#pricing")} ${offer.price} (${offer.time})`),
+    ...MONTHLY_PLANS.map(plan => `- ${link(plan.name, "/services#plans")} ${plan.price}`),
     "",
     "## Services",
     "",
@@ -44,7 +50,7 @@ export function GET() {
     "",
     "## Case studies",
     "",
-    ...PROJECTS.map((project) => `- ${link(project.title, `/work/${project.slug}`)} (${project.year}): ${project.shortDesc}`),
+    ...PROJECTS.map((project) => `- ${link(project.title, `/work/${project.slug}`)} (${project.year}): ${project.solution}`),
     "",
     "## About and contact",
     "",

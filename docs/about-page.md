@@ -7,10 +7,9 @@ The owner asked to present Muhammad Ubaidullah as a full stack developer, profes
 1. Hero: new white-background portrait (`public/images/about/portrait.webp`, from the owner-supplied "Professional Bearded Man Portrait.png"), the line "I build products. Then I make people feel them.", a low-commitment primary CTA (Book a free call → /book) and a Builder / Storyteller / Motion designer role rail.
 2. Pinned belief statement that paints letter by letter.
 3. "My story, in three chapters": builder → storyteller → motion designer, with a sticky intro and a scroll-linked progress bar.
-4. Case film: the owner's 30-second Palan IT Consultants film (`public/videos/palan-case-film.mp4`, re-encoded from `public/project-showcase/ubaid-showcase.mp4`), muted autoplay in view, visible play and sound controls, paused under reduced motion.
-5. Case-study rows, four capabilities (software, brand storytelling, motion & visual design, AI/search/growth), the four-step process and a closing invitation with a call, a message and a résumé link for hiring visitors.
+4. Case-study rows, four capabilities (software, brand storytelling, motion & visual design, AI/search/growth), the four-step process and a closing invitation with a call, a message and a résumé link for hiring visitors.
 
-The dark "quiet studio" photo band was replaced by the film band. No client-count, revenue, ranking or testimonial claims were added.
+No client-count, revenue, ranking or testimonial claims were added.
 
 Research basis: treat About as a conversion page for interested-but-unconvinced visitors, keep the story specific and short per section, back claims with real work, and end every section with one clear next step; 2026 trends favour oversized editorial type, scroll-led motion narrative and purposeful micro-interactions that respect reduced motion.
 

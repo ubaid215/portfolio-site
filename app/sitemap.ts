@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/home-services", priority: 0.9, changeFrequency: "monthly" },
     { path: "/restaurants", priority: 0.9, changeFrequency: "monthly" },
     ...SERVICE_PAGES.map((page) => ({ path: `/services/${page.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
+    { path: "/audit", priority: 0.8, changeFrequency: "monthly" },
     { path: "/book", priority: 0.6, changeFrequency: "yearly" },
     { path: "/work", priority: 0.8, changeFrequency: "monthly" },
     ...PROJECTS.map((project) => ({

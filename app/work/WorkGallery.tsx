@@ -100,14 +100,13 @@ export default function WorkGallery() {
       <section className={`${styles.hero} ${styles.container}`} aria-labelledby="work-heading">
         <p className={styles.chip} data-work-fade><span className={styles.dot} aria-hidden="true" />Selected work · 2025 to 2026</p>
         <h1 id="work-heading" className={styles.heading}>
-          <span className={styles.line} data-work-line><span>Real problems,</span></span>
-          <span className={styles.line} data-work-line><span><em>solved</em> for real</span></span>
-          <span className={styles.line} data-work-line><span>businesses.</span></span>
+          <span className={styles.line} data-work-line><span>Client work,</span></span>
+          <span className={styles.line} data-work-line><span><em>screen</em> by</span></span>
+          <span className={styles.line} data-work-line><span>screen.</span></span>
         </h1>
         <div className={styles.heroFoot}>
           <p className={styles.intro} data-work-fade>
-            Every project here started with something getting in the way: lost orders, paper registers,
-            donors in spreadsheets, enquiries that never arrived. Here is what was wrong, and what changed.
+            Follow a table order into the kitchen, check how a shop manages stock or see how a school shares grades. Each case study includes my role, the decisions I made and screens you can inspect.
           </p>
           <ul className={styles.sectors} aria-label="Sectors" data-work-fade>
             {SECTORS.map((sector) => <li key={sector}>{sector}</li>)}
@@ -173,7 +172,7 @@ export default function WorkGallery() {
                 <p className={styles.challenge}>{project.challenge}</p>
               </div>
               <div className={styles.caseBlock}>
-                <h3>What changed</h3>
+                <h3>What I built</h3>
                 <p>{project.solution}</p>
               </div>
               {project.results && project.results.length > 0 && (
@@ -184,7 +183,7 @@ export default function WorkGallery() {
                 </dl>
               )}
               <Link href={`/work/${project.slug}`} className={styles.caseLink}>
-                <span>Read the case study</span><ArrowUpRight size={18} aria-hidden="true" />
+                <span>Explore the case study</span><ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             </div>
           </article>

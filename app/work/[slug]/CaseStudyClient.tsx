@@ -53,11 +53,14 @@ function SectionLabel({ number, children }: { number: string; children: string }
 export function CaseStudyClient({ project, adjacent }: Props) {
   const [selectedShot, setSelectedShot] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const shots = [{ src: project.coverImage, alt: `${project.title}: interface overview` }, ...project.screenshots]
+  const shots: Project["screenshots"] = [
+    ...project.screenshots,
+    { src: project.mockupImage ?? project.coverImage, alt: "Project overview", caption: project.solution },
+  ]
   const viewerOpen = selectedShot !== null
   const currentShot = shots[selectedShot ?? 0]
   const next = adjacent.next ?? PROJECTS[0]
-  const marquee = [project.title, project.sector, "Problem solved", project.year]
+  const marquee = [project.title, project.sector, "Client project", project.year]
 
   useEffect(() => {
     if (!viewerOpen) return
@@ -97,12 +100,15 @@ export function CaseStudyClient({ project, adjacent }: Props) {
           <div className={styles.heroProblem} data-case-fade>
             <h2>The problem</h2>
             <p>{project.challenge}</p>
+            <button type="button" className={styles.tour} onClick={() => setSelectedShot(0)} aria-haspopup="dialog">
+              Explore the screens <ArrowRight size={17} aria-hidden="true" />
+            </button>
           </div>
         </div>
       </header>
 
       <section className={styles.heroMedia} aria-label={`${project.title} overview`} data-case-hero-media>
-        <button type="button" className={styles.heroFrame} data-case-hero-frame data-cursor="Inspect" onClick={() => setSelectedShot(0)} aria-label={`Inspect ${project.title} overview`}>
+        <button type="button" className={styles.heroFrame} data-case-hero-frame data-cursor="Inspect" onClick={() => setSelectedShot(shots.length - 1)} aria-label={`Inspect ${project.title} overview`}>
           <span className={styles.heroImage} data-case-hero-image>
             <ProjectImage src={project.mockupImage ?? project.coverImage} alt={`${project.title} interface`} sizes="100vw" eager />
           </span>
@@ -136,7 +142,7 @@ export function CaseStudyClient({ project, adjacent }: Props) {
       <section className={`${styles.container} ${styles.approach}`} aria-labelledby="approach-heading">
         <div className={styles.approachHead}>
           <SectionLabel number="02">The approach</SectionLabel>
-          <h2 id="approach-heading" data-split>How I solved it.</h2>
+          <h2 id="approach-heading" data-split>How it works.</h2>
           <p data-reveal>{project.approach}</p>
         </div>
         <div className={styles.stack}>
@@ -158,12 +164,12 @@ export function CaseStudyClient({ project, adjacent }: Props) {
         <div className={styles.container}>
           <div className={styles.collageHead}>
             <SectionLabel number="03">The product</SectionLabel>
-            <h2 id="product-heading" data-split>A closer look.</h2>
+            <h2 id="product-heading" data-split>Inside the product.</h2>
           </div>
           <ul className={styles.collageGrid}>
             {project.screenshots.slice(0, 4).map((shot, i) => (
               <li key={shot.src} className={styles.collageItem} data-depth={DEPTHS[i % DEPTHS.length]}>
-                <button type="button" data-cursor="View" onClick={() => setSelectedShot(i + 1)} aria-label={`Inspect ${shot.alt}`}>
+                <button type="button" data-cursor="View" onClick={() => setSelectedShot(i)} aria-label={`Inspect ${shot.alt}`}>
                   {shot.mockup ? (
                     <span className={styles.mockupImage} data-case-clip style={shot.mockupAspect ? { aspectRatio: shot.mockupAspect } : undefined}><ProjectImage src={shot.mockup} alt={shot.alt} sizes="(max-width: 900px) 92vw, 50vw" /></span>
                   ) : (
@@ -172,7 +178,7 @@ export function CaseStudyClient({ project, adjacent }: Props) {
                     </DeviceFrame>
                   )}
                 </button>
-                <p><span>{String(i + 1).padStart(2, "0")}</span>{shot.alt}</p>
+                <p><span>{String(i + 1).padStart(2, "0")}</span>{shot.caption}</p>
               </li>
             ))}
           </ul>
@@ -182,7 +188,7 @@ export function CaseStudyClient({ project, adjacent }: Props) {
       {/* ── 04 Outcome: a jade circle opens over the page ── */}
       <section className={styles.outcome} aria-labelledby="outcome-heading" data-case-outcome>
         <div className={`${styles.container} ${styles.outcomeInner}`}>
-          <SectionLabel number="04">The outcome</SectionLabel>
+          <SectionLabel number="04">What I delivered</SectionLabel>
           <h2 id="outcome-heading" className={styles.outcomeLead} data-scroll-words>{project.solution}</h2>
           <div className={styles.outcomeBody}>
             <p data-reveal>{project.outcome}</p>
@@ -194,8 +200,8 @@ export function CaseStudyClient({ project, adjacent }: Props) {
           </div>
           <div className={styles.outcomeFoot} data-reveal>
             <p className={styles.builtWith}><span>Built with</span>{project.stack.join(" · ")}</p>
-            <Link href="/contact" className={styles.outcomeAction} data-magnetic data-track="cta_click" data-track-label="case_study_outcome">
-              <span>Solve a problem like this</span><ArrowUpRight size={18} aria-hidden="true" />
+            <Link href={project.nextStep.href} className={styles.outcomeAction} data-magnetic data-track="service_cta_click" data-track-label={project.slug}>
+              <span>{project.nextStep.label}</span><ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -225,8 +231,16 @@ export function CaseStudyClient({ project, adjacent }: Props) {
           if (event.key === "ArrowRight") { event.preventDefault(); moveShot(1) }
         }}>
         <div className={styles.viewerHeader}><div><p>{project.title}</p><h2 id="case-viewer-title" aria-live="polite">{currentShot.alt}</h2></div><button type="button" autoFocus onClick={() => setSelectedShot(null)} aria-label="Close screenshot viewer"><X size={22} aria-hidden="true" /></button></div>
-        {viewerOpen && <div className={styles.viewerMedia}><ProjectImage key={currentShot.src} src={currentShot.src} alt={currentShot.alt} sizes="95vw" eager /></div>}
-        <div className={styles.viewerFooter}><a href={currentShot.src} target="_blank" rel="noopener noreferrer" className={styles.viewerLink}>Open original</a><div><button type="button" onClick={() => moveShot(-1)} aria-label="Previous screenshot"><ArrowLeft size={20} aria-hidden="true" /></button><span aria-live="polite">{(selectedShot ?? 0) + 1} / {shots.length}</span><button type="button" onClick={() => moveShot(1)} aria-label="Next screenshot"><ArrowRight size={20} aria-hidden="true" /></button></div></div>
+        <p className={styles.viewerCaption} aria-live="polite">{currentShot.caption}</p>
+        {viewerOpen && (
+          <div key={currentShot.src} className={styles.viewerMedia} tabIndex={currentShot.scrollAspect ? 0 : undefined}>
+            <div className={styles.viewerCanvas} style={{ aspectRatio: currentShot.scrollAspect }}>
+              <ProjectImage src={currentShot.src} alt={currentShot.alt} sizes="95vw" eager />
+            </div>
+          </div>
+        )}
+        <p className={styles.viewerNote}>Figures in these screens illustrate the interface. They don’t measure the project’s impact.</p>
+        <div className={styles.viewerFooter}><a href={currentShot.src} target="_blank" rel="noopener noreferrer" className={styles.viewerLink}>Open image</a><div><button type="button" onClick={() => moveShot(-1)} aria-label="Previous screenshot"><ArrowLeft size={20} aria-hidden="true" /></button><span aria-live="polite">{(selectedShot ?? 0) + 1} / {shots.length}</span><button type="button" onClick={() => moveShot(1)} aria-label="Next screenshot"><ArrowRight size={20} aria-hidden="true" /></button></div></div>
       </dialog>
     </CaseStudyMotion>
   )
