@@ -16,6 +16,7 @@ import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { Space_Grotesk } from "next/font/google"
 import { Navbar } from "@/components/layout/Navbar"
+import { SiteIntro } from "@/components/layout/SiteIntro"
 import { SmoothScroll } from "@/components/layout/SmoothScroll"
 import { PageTransition } from "@/components/layout/PageTransition"
 import { Footer } from "@/components/layout/Footer"
@@ -110,7 +111,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      data-site-intro="done"
+      data-site-intro="playing"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} ${spaceGrotesk.variable}`}
@@ -118,6 +119,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body className="flex min-h-screen flex-col">
         <JsonLd data={siteSchema} />
         <SmoothScroll />
+        <SiteIntro />
         <PageTransition />
         <Navbar />
         <main className="flex-1">{children}</main>

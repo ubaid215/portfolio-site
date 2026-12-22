@@ -1,8 +1,9 @@
+import { articles, articlePath } from "@/lib/articles"
 import { MONTHLY_PLANS, PROJECT_OFFERS } from "@/lib/offers"
 import { NICHES } from "@/lib/niches"
 import { PROJECTS } from "@/lib/projects"
 import { RESTAURANT_PACKAGES } from "@/lib/restaurant-packages"
-import { BRAND_NAME, PAGE_SEO, PERSON_NAME, SITE_URL, absoluteUrl } from "@/lib/seo"
+import { BRAND_NAME, BUSINESS_DESCRIPTION, PAGE_SEO, PERSON_NAME, SITE_URL, absoluteUrl } from "@/lib/seo"
 import { SERVICE_PAGES } from "@/lib/service-pages"
 import { BOOKING_URL, CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site"
 
@@ -21,22 +22,22 @@ export function GET() {
   const body = [
     `# ${BRAND_NAME}`,
     "",
-    `> ${BRAND_NAME} is an independent web development studio run by ${PERSON_NAME}, a full stack developer in Faisalabad, Pakistan, working remotely with clients worldwide. It builds brand design, websites and local SEO for clinics and home-service businesses (roofing, HVAC, plumbing), custom restaurant POS and kitchen display systems, dashboards and web applications, and AI workflow automation.`,
+    `> ${BUSINESS_DESCRIPTION}`,
     "",
     "## Key facts",
     "",
     `- Business name: ${BRAND_NAME}. Founder and developer: ${PERSON_NAME}. Website: ${SITE_URL}`,
     "- Location: Faisalabad, Pakistan. Works remotely with clients in any country.",
     `- Standalone dashboards and internal tools start from $900; product MVPs from $2,500.`,
-    `- Restaurant systems are fixed price: ${RESTAURANT_PACKAGES.map((item) => `${item.name} ${"from" in item && item.from ? "from " : ""}${usd(item.price)}`).join(", ")}. No per-terminal fees; the restaurant owns the code. Optional care plan $149/month.`,
+    `- Restaurant development prices in USD: ${RESTAURANT_PACKAGES.map((item) => `${item.name} ${"from" in item && item.from ? "from " : ""}${usd(item.price)}`).join(", ")}. No per-terminal fees; the restaurant owns the code. Optional care plan $149/month.`,
     `- Typical timelines: ${SERVICE_PAGES.map((page) => `${page.name.toLowerCase()} ${page.timing}`).join("; ")}.`,
     "- Every project gets a fixed written quote before work starts.",
     `- Free 20-minute intro call: ${BOOKING_URL}. Email: ${CONTACT_EMAIL}. Enquiries get a reply within one business day.`,
     "",
     "## Who it is for",
     "",
-    ...Object.values(NICHES).map((niche) => `- ${link(niche.label, `/${niche.slug}`)}: ${PAGE_SEO[niche.slug === "clinics" ? "clinics" : "homeServices"].description}`),
-    `- ${link("Restaurants", "/restaurants")}: ${PAGE_SEO.restaurants.description}`,
+    ...Object.values(NICHES).map((niche) => `- ${link(niche.label, `/${niche.slug}`)}: ${PAGE_SEO[niche.slug === "home-services" ? "homeServices" : niche.slug].description}`),
+    `- ${link("Restaurant POS", "/restaurants")}: ${PAGE_SEO.restaurants.description}`,
     "",
     "## Packages and optional support (USD)",
     "",
@@ -48,6 +49,11 @@ export function GET() {
     `- ${link("All services", "/services")}: ${PAGE_SEO.services.description}`,
     ...SERVICE_PAGES.map((page) => `- ${link(page.name, `/services/${page.slug}`)}: ${page.seoDescription} ${page.price}, ${page.timing}.`),
     "",
+    "## Articles",
+    "",
+    `- ${link("All articles", "/articles")}`,
+    ...articles.map(item => `- ${link(item.title, articlePath(item))} — ${item.description}`),
+    "",
     "## Case studies",
     "",
     ...PROJECTS.map((project) => `- ${link(project.title, `/work/${project.slug}`)} (${project.year}): ${project.solution}`),
@@ -56,6 +62,7 @@ export function GET() {
     "",
     `- ${link(`About ${PERSON_NAME}`, "/about")}: ${PAGE_SEO.about.description}`,
     `- ${link("Contact", "/contact")}: ${PAGE_SEO.contact.description}`,
+    `- ${link("Free visibility audit", "/audit")}: Get three written recommendations for Google visibility and mobile enquiries.`,
     `- ${link("Book a free call", "/book")}`,
     `- [GitHub](${GITHUB_URL})`,
     `- [LinkedIn](${LINKEDIN_URL})`,

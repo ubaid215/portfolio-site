@@ -17,6 +17,7 @@ const COLUMNS = [
     links: [
       { label: "Work", href: "/work" },
       { label: "Services", href: "/services" },
+      { label: "Articles", href: "/articles" },
       { label: "About", href: "/about" },
     ],
   },
@@ -33,7 +34,10 @@ const COLUMNS = [
     links: [
       { label: "Clinics", href: "/clinics" },
       { label: "Home services", href: "/home-services" },
-      { label: "Restaurants", href: "/restaurants" },
+      { label: "Roofing websites", href: "/roofing-website-design" },
+      { label: "HVAC websites", href: "/hvac-website-design" },
+      { label: "Restaurant websites", href: "/restaurant-website-design" },
+      { label: "Restaurant POS", href: "/restaurants" },
     ],
   },
   {
@@ -87,7 +91,7 @@ export function Footer() {
               <Link href="/" aria-label="Ubaid Dev home" className={styles.logoLink}>
                 <BrandLogo height={56} />
               </Link>
-              <p className={styles.tagline}>Websites, SEO &amp; AI search and business systems for clinics and home-service businesses.</p>
+              <p className={styles.tagline}>Websites for contractors, clinics and restaurants. Local SEO and custom restaurant POS systems.</p>
               <ul className={styles.socials} aria-label="Elsewhere">
                 {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
                   <li key={label}>

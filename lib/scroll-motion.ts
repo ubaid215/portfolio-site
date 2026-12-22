@@ -127,3 +127,18 @@ export function setupReveals(root: HTMLElement) {
 
   return () => splits.forEach((split) => split.revert())
 }
+
+// Animate the artwork alone. Its layout slot stays put, and the copy never moves.
+export function setupHeroDepth(root: HTMLElement) {
+  const art = root.querySelector<HTMLElement>("[data-hero-art]")
+  const trigger = art?.closest("section")
+  if (!art || !trigger) return
+  gsap.to(art, {
+    y: () => Math.min(42, art.offsetHeight * 0.08),
+    ease: "none",
+    scrollTrigger: {
+      trigger, start: "top top", end: "bottom top",
+      scrub: 0.45, invalidateOnRefresh: true,
+    },
+  })
+}

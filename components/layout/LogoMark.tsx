@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import { useId, type CSSProperties } from "react"
 import {
   ARROW,
@@ -70,12 +70,12 @@ export function LogoMark({
   style?: CSSProperties
 }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "")
-  const reduce = useReducedMotion()
   const { base, jade } = TONES[tone]
   const height = typeof size === "number" ? `${size}px` : size
   const svgStyle: CSSProperties = { height, width: "auto", aspectRatio: `${MARK_ASPECT}`, overflow: "visible", ...style }
 
-  if (!draw || reduce) {
+  // SiteIntro handles reduced motion. Keep the SVG identical during hydration.
+  if (!draw) {
     return (
       <svg viewBox={MARK_VIEWBOX} className={className} style={svgStyle} aria-hidden focusable="false">
         <path d={FRAME} style={{ fill: base }} />

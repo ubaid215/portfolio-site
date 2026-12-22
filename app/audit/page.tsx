@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { createMetadata, PAGE_SEO } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/JsonLd"
+import { consultationSchema, createMetadata, PAGE_SEO } from "@/lib/seo"
 import AuditForm from "./AuditForm"
 import styles from "../contact/page.module.css"
 
@@ -8,6 +9,7 @@ export const metadata = createMetadata(PAGE_SEO.audit)
 export default function AuditPage() {
   return (
     <div className={styles.page}>
+      <JsonLd data={consultationSchema("audit")} />
       <section className={styles.container + " " + styles.hero} aria-labelledby="audit-heading">
         <div className={styles.heroCopy}>
           <p className={styles.chip}><span className={styles.liveDot} aria-hidden="true" />Free visibility audit</p>

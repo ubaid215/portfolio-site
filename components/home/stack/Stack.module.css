@@ -740,3 +740,6 @@
 .proof span { color: var(--p-muted); }
 .proof a { color: inherit; text-decoration: underline; text-underline-offset: 0.3em; }
 .proof a:is(:hover,:focus-visible) { color: var(--jade-400); }
+
+.industryLink { color: var(--p-fg); text-decoration: underline; text-underline-offset: 0.2em; }
+.industryLink:is(:hover,:focus-visible) { color: var(--jade-400); }

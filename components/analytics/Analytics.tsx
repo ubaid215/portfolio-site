@@ -1,5 +1,6 @@
 "use client"
 
+import { getVisit } from "@/lib/attribution"
 import { useEffect } from "react"
 import { GoogleAnalytics } from "@next/third-parties/google"
 import { trackEvent, type AnalyticsEvent } from "@/lib/analytics"
@@ -12,6 +13,7 @@ import { GA_MEASUREMENT_ID } from "@/lib/site"
  */
 export function Analytics() {
   useEffect(() => {
+    getVisit()
     if (!GA_MEASUREMENT_ID) return
     const onClick = (event: MouseEvent) => {
       const target = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-track], a[href="/audit"]') : null

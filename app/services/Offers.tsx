@@ -27,7 +27,7 @@ export function Offers() {
           </article>
         ))}
       </div>
-      <p className={s.offerIntro}>Already have a website? <Link href="#services">Explore individual services</Link> or <Link href="/audit">request a free audit</Link> before deciding what to change. Running a restaurant? <Link href="/restaurants">See POS packages from $1,490</Link>.</p>
+      <p className={s.offerIntro}>Already have a website? <Link href="#services">Explore individual services</Link> or <Link href="/audit">request a free audit</Link> before deciding what to change. Explore websites for <Link href="/roofing-website-design">roofers</Link>, <Link href="/hvac-website-design">HVAC contractors</Link> and <Link href="/restaurant-website-design">restaurants</Link>, or compare <Link href="/restaurants">restaurant POS packages from $1,490</Link>.</p>
       <div className={s.plans} id="plans">
         <h2 className={s.sectionHeading}>After launch</h2>
         <p className={s.offerIntro}>Take the handover and manage things yourself, or choose monthly support. We agree on the workload, response times and any third-party costs in writing.</p>

@@ -98,3 +98,70 @@
 }
 @media (max-width: 800px) { .split { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .system { grid-template-columns: minmax(0, 1fr); } }
+
+/* Keep artwork in normal flow even before hydration or during a route change. */
+.editorial {
+  --forest: #093C30;
+  --forest-text: #DEEBE6;
+  --paper-warm: #F9E9D9;
+  --brass-light: #E9C88C;
+  --bg: #FAF7F0;
+  --bg-sub: #F1ECE2;
+  --fg: #10261F;
+  --action: var(--forest);
+}
+.editorial .cover {
+  display: grid;
+  grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.09fr);
+  gap: clamp(2rem, 4vw, 5rem);
+  align-items: center;
+  padding-block: clamp(7rem, 9vw, 9rem) clamp(3rem, 5vw, 5rem);
+  background: var(--paper-warm);
+  box-shadow: 0 0 0 100vmax var(--paper-warm);
+  clip-path: inset(0 -100vmax);
+}
+.copy { min-width: 0; }
+.art {
+  width: 100%;
+  aspect-ratio: 1.96;
+  overflow: hidden;
+  border-radius: clamp(1rem, 2vw, 2rem);
+  box-shadow: 0 1.25rem 2.5rem -1.5rem rgb(72 47 19 / 35%);
+}
+.art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.editorial .copy h1 {
+  font: 500 clamp(3rem,5.5vw,5.5rem)/1 var(--font-display);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.copy > p:first-of-type {
+  font: 500 1.05rem/1.35 var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-bottom: 0.75rem;
+}
+.copy > ul { gap: 0.75rem 1rem; }
+.copy > ul li { color: var(--fg-sub); }
+.editorial .four { gap: 0; border-block: 1px solid var(--border-strong); }
+.editorial .four li, .editorial .system li {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.75rem 1.25rem;
+}
+.editorial .four h3, .editorial .system h3 {
+  font: 500 1.42rem/1.14 var(--font-display);
+  letter-spacing: -0.022em;
+}
+.editorial .system { background: var(--forest); gap: 0; border-radius: 1rem; }
+.editorial .system h3 { color: var(--bg); }
+.editorial .system p { color: var(--forest-text); }
+.editorial .system li > span { background: transparent; border: none; color: var(--brass-light); justify-items: start; }
+@media (max-width: 900px) {
+  .editorial .cover { grid-template-columns: minmax(0, 1fr); padding-block: 6rem 2.5rem; gap: 2rem; }
+  .editorial .copy h1 { font-size: clamp(2.5rem,10vw,5rem); }
+  .copy > ul { margin-top: 1.25rem; }
+  .copy > ol { margin-bottom: 1rem; }
+  .copy > div { margin-top: 1.25rem; gap: 0.5rem 1rem; }
+}

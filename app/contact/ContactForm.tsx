@@ -10,6 +10,7 @@ import { FaWhatsapp } from "react-icons/fa"
 import type { LucideIcon } from "lucide-react"
 import { ContactMotion } from "@/components/contact/ContactMotion"
 import { validateContactPayload } from "@/lib/contact-validation"
+import { getVisit } from "@/lib/attribution"
 import { trackEvent } from "@/lib/analytics"
 import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_URL } from "@/lib/site"
 import styles from "./page.module.css"
@@ -136,10 +137,10 @@ export default function ContactForm({ offer }: { offer?: Offer }) {
     setFormError("")
     setLoading(true)
     try {
-      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(validation.data) })
+      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...validation.data, visit: getVisit() }) })
       const result = await response.json().catch(() => null)
       if (!response.ok || result?.success !== true) throw new Error(result?.error || `Your message could not be sent. Please email ${CONTACT_EMAIL} directly.`)
-      trackEvent("generate_lead", { project_type: validation.data.projectType, budget: validation.data.budget || "unspecified" })
+      trackEvent("generate_lead", { lead_type: isHiring ? "hiring" : "project", project_type: validation.data.projectType, budget: validation.data.budget || "unspecified" })
       setSubmitted(true)
     } catch (error) {
       trackEvent("contact_submit_error", { project_type: validation.data.projectType })

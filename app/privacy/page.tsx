@@ -18,6 +18,7 @@ export default function PrivacyPage() {
 
         <h2>Analytics</h2>
         <p>The site uses Google Analytics 4 to understand which pages are useful and how visitors find them. It records pages viewed, approximate location, device type, the website that referred you and actions such as booking a call or sending the contact form. It does not receive your name, email address or message.</p>
+        <p>For this browser tab we store the landing page path, referring site or campaign source, medium, campaign and content tags in session storage. These help us understand which links lead to enquiries. We include them in our internal enquiry emails and analytics events, and pass source and campaign tags to Cal.com when you open the calendar.</p>
         <p>Google Analytics sets cookies. You can block them in your browser settings or with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer" target="_blank">Google Analytics opt-out add-on</a>.</p>
 
         <h2>Contact form</h2>

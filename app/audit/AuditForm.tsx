@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react"
 import Link from "next/link"
 import { CheckCircle2, Send } from "lucide-react"
+import { getVisit } from "@/lib/attribution"
 import { trackEvent } from "@/lib/analytics"
 import { AUDIT_TYPE, validateContactPayload } from "@/lib/contact-validation"
 import { CONTACT_EMAIL } from "@/lib/site"
@@ -26,7 +27,7 @@ export default function AuditForm() {
     setStatus("sending")
     try {
       const response = await fetch("/api/contact", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, visit: getVisit() }),
       })
       const result = await response.json().catch(() => null)
       if (!response.ok || result?.success !== true) {
@@ -40,7 +41,7 @@ export default function AuditForm() {
       return
     }
     setStatus("sent")
-    trackEvent("generate_lead", { project_type: AUDIT_TYPE })
+    trackEvent("generate_lead", { lead_type: "audit", project_type: AUDIT_TYPE })
   }
 
   return (

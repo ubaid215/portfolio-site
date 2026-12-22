@@ -114,7 +114,7 @@ export default function AboutPage() {
               <span className={styles.heroLine}><span>deserves to</span></span>
               <span className={styles.heroLine}><span>be <em className={styles.heroAccent}>found</em>.</span></span>
             </h1>
-            <p className={styles.heroLead} data-about-split="hero">I design and build websites, search visibility and the software behind them, so the right people find your business, trust what they see and get in touch.</p>
+            <p className={styles.heroLead} data-about-split="hero">I founded Ubaid Dev in Faisalabad, Pakistan. I work remotely with business owners worldwide, building websites for roofers, HVAC teams and clinics, and order systems for restaurants.</p>
             <div className={styles.heroActions} data-about-hero-fade>
               <Link href="/book" className={styles.primaryAction}><RollingText text="Book a free call" /><ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link href="/work" className={styles.textLink}><RollingText text="See my work" /></Link>

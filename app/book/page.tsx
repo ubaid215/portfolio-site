@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { BookingCalendar } from "./BookingCalendar"
+import { BookingCalendar, CalendarLink } from "./BookingCalendar"
 import { Check } from "lucide-react"
-import { createMetadata, PAGE_SEO } from "@/lib/seo"
-import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/site"
+import { JsonLd } from "@/components/seo/JsonLd"
+import { consultationSchema, createMetadata, PAGE_SEO } from "@/lib/seo"
+import { CONTACT_EMAIL } from "@/lib/site"
 import styles from "@/components/marketing/Landing.module.css"
 
 export const metadata: Metadata = createMetadata(PAGE_SEO.book)
@@ -18,6 +19,7 @@ const AGENDA = [
 export default function BookPage() {
   return (
     <div className={styles.page}>
+      <JsonLd data={consultationSchema("book")} />
       <section className={`${styles.container} ${styles.hero}`} aria-labelledby="book-title">
         <div className={styles.bookLayout}>
           <div>
@@ -32,9 +34,9 @@ export default function BookPage() {
               If the calendar doesn’t load, <a href={"mailto:" + CONTACT_EMAIL + "?subject=20-minute%20call"}>email me two times that work for you</a> or <Link href="/contact">send your project details</Link>.
             </p>
             <div className={styles.actions}>
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={styles.secondary} data-track="book_call_click" data-track-label="book_page_external">
+              <CalendarLink target="_blank" rel="noopener noreferrer" className={styles.secondary} data-track="book_call_click" data-track-label="book_page_external">
                 Open the calendar in a new tab
-              </a>
+              </CalendarLink>
             </div>
           </div>
           <BookingCalendar className={styles.bookFrame} />

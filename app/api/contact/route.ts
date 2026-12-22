@@ -1,3 +1,4 @@
+import { visitNote } from "@/lib/attribution"
 import { NextResponse } from "next/server"
 import { validateContactPayload } from "@/lib/contact-validation"
 import { createContactTransport, deliverContactInquiry, getGmailConfiguration } from "@/lib/contact-mailer"
@@ -18,7 +19,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: `The form is temporarily unavailable. Please email ${CONTACT_EMAIL} directly.` }, { status: 503 })
   }
   try {
-    await deliverContactInquiry(createContactTransport(auth), auth.user, validation.data, CONTACT_EMAIL)
+    const note = visitNote((payload as { visit?: unknown }).visit)
+    const inquiry = { ...validation.data, message: validation.data.message + note }
+    await deliverContactInquiry(createContactTransport(auth), auth.user, inquiry, CONTACT_EMAIL)
     return NextResponse.json({ success: true })
   } catch (error) {
     // Log only the diagnostic code. Credentials and visitor messages stay out of logs.

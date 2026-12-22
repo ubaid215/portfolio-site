@@ -150,7 +150,7 @@ export function StackServices() {
           <h2 className={s.title} data-split>Where are you<br />losing work?<Stop /></h2>
         </div>
         <div className={s.aside} data-reveal>
-          <p>A missed call, a buried quote request or an order copied twice. Start with the part of your day that costs you the most.</p>
+          <p>See how I’d handle estimate requests on <Link href="/home-services" className={s.industryLink}>roofing and HVAC websites</Link> or connect the counter to the kitchen with a <Link href="/restaurants" className={s.industryLink}>restaurant POS system</Link>.</p>
           <TextLink href="/services">See services and prices</TextLink>
         </div>
       </div>

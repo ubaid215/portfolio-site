@@ -30,16 +30,19 @@ export const WEBSITE_ID = `${SITE_URL}/#website`
  * a stale or blanket date teaches crawlers to ignore it.
  */
 const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-12-18",
-  "/services": "2026-12-18",
+  "/": "2026-12-22",
+  "/services": "2026-12-22",
   "/services/website-development": "2026-12-18",
   "/services/saas-development": "2026-12-18",
   "/services/ai-automation": "2026-12-18",
-  "/clinics": "2026-12-18",
-  "/home-services": "2026-12-18",
-  "/restaurants": "2026-12-18",
+  "/clinics": "2026-12-22",
+  "/roofing-website-design": "2026-12-22",
+  "/hvac-website-design": "2026-12-22",
+  "/restaurant-website-design": "2026-12-22",
+  "/home-services": "2026-12-22",
+  "/restaurants": "2026-12-22",
   "/work": "2026-12-18",
-  "/about": "2026-12-18",
+  "/about": "2026-12-22",
   "/contact": "2026-12-18",
   "/book": "2026-12-18",
   "/privacy": "2026-12-18",
@@ -71,7 +74,7 @@ export interface PageSeo {
  * service + outcome language a buyer actually types when they are ready to hire,
  * and the vertical language the work can honestly support.
  */
-export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact" | "audit" | "restaurants" | "clinics" | "homeServices" | "book" | "privacy", PageSeo> = {
+export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact" | "audit" | "restaurants" | "clinics" | "homeServices" | "roofing-website-design" | "hvac-website-design" | "restaurant-website-design" | "book" | "privacy", PageSeo> = {
   clinics: {
     title: "Clinic Website Design & Local SEO | Dental, Skin, Physio",
     description:
@@ -86,10 +89,28 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
       "aesthetic clinic website",
     ],
   },
+  "roofing-website-design": {
+    title: "Roofing Website Design for Estimate Requests | Ubaid Dev",
+    description: "Roofing websites from $900 with repair and replacement pages, local project galleries and mobile estimate forms. See pricing and request a free audit.",
+    path: "/roofing-website-design",
+    keywords: ["roofing website design", "roofing contractor websites", "roof estimate forms"],
+  },
+  "hvac-website-design": {
+    title: "HVAC Website Design for Repairs & Installations | Ubaid Dev",
+    description: "HVAC websites from $900 with tap-to-call repair pages, dispatch hours and installation requests. Explore scheduling options and get a free audit.",
+    path: "/hvac-website-design",
+    keywords: ["HVAC website design", "heating and cooling websites", "AC repair website design"],
+  },
+  "restaurant-website-design": {
+    title: "Restaurant Website Design for Menus & Bookings | Ubaid Dev",
+    description: "Restaurant websites from $900 with mobile menus, reservation links, pickup and delivery options. Keep your existing ordering tools. Get a free website audit.",
+    path: "/restaurant-website-design",
+    keywords: ["restaurant website design", "mobile restaurant menus", "restaurant reservation websites"],
+  },
   homeServices: {
-    title: "Website Design & Local SEO for Roofing, HVAC & Plumbing",
+    title: "Home Service Contractor Websites & Local SEO | Ubaid Dev",
     description:
-      "Be the name they call first. Brand design, a website that shows your work and local SEO for roofing, HVAC, plumbing and electrical businesses.",
+      "Contractor websites from $900 with roof estimate forms, HVAC click-to-call links and enquiry tracking. Compare local SEO options or request a free audit.",
     path: "/home-services",
     keywords: [
       "roofing website design",
@@ -101,7 +122,7 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
     ],
   },
   restaurants: {
-    title: "Custom Restaurant POS Development & Kitchen Display",
+    title: "Custom Restaurant POS & Kitchen Display | From $1,490",
     description:
       "A restaurant POS, kitchen display, menu manager and sales dashboard in one system. Packages from $1,490, no per-terminal fees, you own the code.",
     path: "/restaurants",
@@ -130,7 +151,7 @@ export const PAGE_SEO: Record<"home" | "services" | "work" | "about" | "contact"
   home: {
     title: "Websites, Local SEO & Business Systems | Ubaid Dev",
     description:
-      "Independent developer building brand design, websites, local SEO, dashboards and POS systems for clinics, trades and restaurants. Free 20-minute call.",
+      "Ubaid Dev builds roofing and HVAC websites, local SEO campaigns and custom restaurant POS systems. Explore projects, compare prices or request a free audit.",
     path: "/",
     keywords: [
       "clinic website design",
@@ -351,16 +372,10 @@ export function caseStudyMetadata(slug: string) {
 /* ------------------------------------------------------------------ */
 
 const PERSON_DESCRIPTION =
-  "Muhammad Ubaidullah is a full stack developer in Faisalabad, Pakistan, and the founder of Ubaid Dev. He builds business websites, local SEO, custom dashboards, restaurant POS systems and AI automation for clinics, trades, restaurants and growing teams worldwide."
+  `${PERSON_NAME} is a full stack developer and the founder of ${BRAND_NAME} in Faisalabad, Pakistan. He designs websites for roofing companies, HVAC contractors and clinics, and builds restaurant POS systems and custom web applications.`
 
-const BUSINESS_DESCRIPTION =
-  "Ubaid Dev is an independent web development studio run by Muhammad Ubaidullah in Faisalabad, Pakistan. It builds brand design, websites and local SEO for clinics and home-service businesses, custom restaurant POS and kitchen display systems, dashboards, web applications and AI workflow automation, working remotely with clients worldwide."
-
-/**
- * Profiles that belong to this person and business. Add every real profile
- * here (Upwork, Clutch, YouTube...) once it uses the same name and links back.
- */
-const SAME_AS = [GITHUB_URL, LINKEDIN_URL]
+export const BUSINESS_DESCRIPTION =
+  `${BRAND_NAME} is an independent web development studio founded by ${PERSON_NAME} in Faisalabad, Pakistan. The studio works remotely with clients worldwide. Services include website design and local SEO for roofers, HVAC contractors and clinics, restaurant websites, point-of-sale (POS) systems and kitchen displays, custom dashboards and workflow automation.`
 
 const ADDRESS = {
   "@type": "PostalAddress",
@@ -384,7 +399,7 @@ export const personSchema = {
   telephone: PHONE_E164,
   address: ADDRESS,
   worksFor: { "@id": BUSINESS_ID },
-  sameAs: SAME_AS,
+  sameAs: [GITHUB_URL, LINKEDIN_URL],
   knowsAbout: [
     "Website development",
     "Business website development",
@@ -417,7 +432,7 @@ export const personSchema = {
 }
 
 export const businessSchema = {
-  "@type": "ProfessionalService",
+  "@type": "Organization",
   "@id": BUSINESS_ID,
   name: BRAND_NAME,
   alternateName: "ubaiddev.digital",
@@ -430,8 +445,11 @@ export const businessSchema = {
   address: ADDRESS,
   areaServed: "Worldwide",
   founder: { "@id": PERSON_ID },
-  employee: { "@id": PERSON_ID },
-  sameAs: SAME_AS,
+  makesOffer: ["/home-services", "/restaurants", "/clinics", "/roofing-website-design", "/hvac-website-design", "/restaurant-website-design"].map(path => ({
+    "@type": "Offer",
+    url: absoluteUrl(path),
+    itemOffered: { "@id": serviceId(path) },
+  })),
   knowsAbout: [
     "Clinic website design",
     "Local SEO",
@@ -722,16 +740,7 @@ export function servicesPageSchema(faqs: readonly { question: string; answer: st
         { name: "Home", path: "/" },
         { name: "Services", path: "/services" },
       ]),
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/services#faq`,
-        isPartOf: { "@id": `${SITE_URL}/services#webpage` },
-        mainEntity: faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: { "@type": "Answer", text: faq.answer },
-        })),
-      },
+      faqSchema("/services", faqs),
     ],
   }
 }
@@ -879,15 +888,12 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
   }
 }
 
-/**
- * Google no longer shows FAQ rich results (retired for all sites, May 2026).
- * The markup stays because it mirrors visible Q&A that answer engines read;
- * do not add FAQPage to new pages expecting a search feature.
- */
-function faqSchema(id: string, faqs: readonly { question: string; answer: string }[]) {
+// Use the same questions and answers rendered in the page's details elements.
+export function faqSchema(id: string, faqs: readonly { question: string; answer: string }[]) {
   return {
     "@type": "FAQPage",
     "@id": `${SITE_URL}${id}#faq`,
+    inLanguage: "en",
     isPartOf: { "@id": `${absoluteUrl(id)}#webpage` },
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
@@ -952,8 +958,8 @@ export function nichePageSchema(
       {
         "@type": "Service",
         "@id": serviceId(seo.path),
-        name: `Website design, brand design and local SEO for ${label.toLowerCase()}`,
-        serviceType: "Website design, brand design and local SEO",
+        name: seo.path.endsWith("-website-design") ? label : seo.path === "/home-services" ? "Home service contractor websites and local SEO" : `Website design, brand design and local SEO for ${label.toLowerCase()}`,
+        serviceType: seo.path.endsWith("-website-design") ? label : "Website design, brand design and local SEO",
         description: seo.description,
         url: absoluteUrl(seo.path),
         provider: { "@id": BUSINESS_ID },
@@ -970,7 +976,7 @@ export function nichePageSchema(
 }
 
 export function restaurantPageSchema(
-  packages: readonly { name: string; price: number; description: string }[],
+  packages: readonly { name: string; price: number; from?: boolean; description: string }[],
   faqs: readonly { question: string; answer: string }[],
 ) {
   return {
@@ -992,7 +998,9 @@ export function restaurantPageSchema(
           name: item.name,
           description: item.description,
           priceCurrency: "USD",
-          priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", minPrice: item.price },
+          ...(item.from
+            ? { priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", minPrice: item.price } }
+            : { price: item.price }),
           url: absoluteUrl("/restaurants"),
         })),
       },
@@ -1001,6 +1009,27 @@ export function restaurantPageSchema(
         { name: "Restaurants", path: "/restaurants" },
       ]),
       faqSchema("/restaurants", faqs),
+    ],
+  }
+}
+
+export function consultationSchema(key: "audit" | "book") {
+  const page = PAGE_SEO[key]
+  const name = key === "audit" ? "Free website visibility audit" : "Free 20-minute intro call"
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      webPageNode(page.path, page.title, page.description, serviceId(page.path)),
+      {
+        "@type": "Service",
+        "@id": serviceId(page.path),
+        name,
+        description: page.description,
+        url: absoluteUrl(page.path),
+        provider: { "@id": BUSINESS_ID },
+        offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: absoluteUrl(page.path) },
+      },
+      breadcrumbSchema([{ name: "Home", path: "/" }, { name, path: page.path }]),
     ],
   }
 }

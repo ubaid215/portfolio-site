@@ -1,6 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { calendarTags } from "@/lib/attribution"
+import { trackEvent } from "@/lib/analytics"
 import { BOOKING_URL } from "@/lib/site"
 
 const namespace = "intro-call"
@@ -27,7 +29,7 @@ function loadCal(onError: () => void) {
   api("init", namespace, { origin })
   const cal = Object.assign(queue(), {
     ns: { [namespace]: api },
-    config: { forwardQueryParams: true },
+    config: { forwardQueryParams: false },
     loaded: true,
   })
   cal("initNamespace", namespace)
@@ -44,6 +46,16 @@ function loadCal(onError: () => void) {
   return cal
 }
 
+export function CalendarLink(props: React.ComponentPropsWithoutRef<"a">) {
+  const ref = useRef<HTMLAnchorElement>(null)
+  useEffect(() => {
+    const url = new URL(BOOKING_URL)
+    for (const [key, value] of Object.entries(calendarTags())) url.searchParams.set(key, value)
+    if (ref.current) ref.current.href = url.href
+  }, [])
+  return <a {...props} ref={ref} href={BOOKING_URL} />
+}
+
 export function BookingCalendar({ className }: { className: string }) {
   const container = useRef<HTMLDivElement>(null)
   const [failed, setFailed] = useState(false)
@@ -51,13 +63,26 @@ export function BookingCalendar({ className }: { className: string }) {
   useEffect(() => {
     const element = container.current
     if (!element) return
+    let active = true
+    let unsubscribe: (() => void) | undefined
+    const seen = new Set<string>()
+    const onBooking = (event: CustomEvent<{ data?: { uid?: string; status?: string; paymentRequired?: boolean } }>) => {
+      const data = event.detail?.data
+      if (!active || !data || seen.has(data.uid || "anonymous")) return
+      seen.add(data.uid || "anonymous")
+      const accepted = data.status?.toUpperCase() === "ACCEPTED" && !data.paymentRequired
+      trackEvent(accepted ? "booking_confirmed" : "booking_submitted")
+    }
     const frame = requestAnimationFrame(() => {
       const cal = loadCal(() => setFailed(true))
       const event = cal.ns[namespace]
+      const listener = { action: "bookingSuccessfulV2", callback: onBooking }
+      event("on", listener)
+      unsubscribe = () => event("off", listener)
       event("inline", {
         elementOrSelector: element,
         calLink: BOOKING_URL.replace(/^https?:\/\/(?:app\.)?cal\.com\//, ""),
-        config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
+        config: { ...calendarTags(), layout: "month_view", useSlotsViewOnSmallScreen: "true" },
       })
       event("ui", {
         cssVarsPerTheme: { light: { "cal-brand": "#292929" }, dark: { "cal-brand": "#1f18f1" } },
@@ -66,13 +91,15 @@ export function BookingCalendar({ className }: { className: string }) {
       })
     })
     return () => {
+      active = false
+      unsubscribe?.()
       cancelAnimationFrame(frame)
       element.replaceChildren()
     }
   }, [])
 
   return failed ? (
-    <p role="status">Calendar unavailable. <a href={BOOKING_URL}>Open Cal.com directly</a>.</p>
+    <p role="status">Calendar unavailable. <CalendarLink data-track="book_call_click">Open Cal.com directly</CalendarLink>.</p>
   ) : (
     <div id="my-cal-inline-intro-call" ref={container} className={className}
       role="region" aria-label="Choose a time for a 20-minute call" />
